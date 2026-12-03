@@ -141,3 +141,25 @@ kbd{font:inherit; font-size:11px; border:1px solid currentColor; border-radius:4
   .session-side{grid-template-columns:1fr;}
 }
 @media (prefers-reduced-motion:reduce){ .phrase-chip.speaking,.study-card{animation:none;} }
+
+/* list + detail pages (grammar, confusable words) */
+.item-list{display:flex; flex-direction:column; gap:8px;}
+.item-card{display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:12px 14px; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); cursor:pointer; font:inherit; color:var(--ink); scroll-margin-top:80px; transition:border-color var(--dur),box-shadow var(--dur);}
+.item-card:hover{border-color:var(--ink-2);}
+.item-card.selected{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-wash);}
+.item-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+.item-title{font-weight:700; font-size:16px;}
+.item-title.han{font-family:var(--font-han); font-size:20px;}
+.item-sub{font-size:13px; color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.item-code{font-size:12px; color:var(--ink-2); font-weight:600; flex-shrink:0;}
+.list-actions{display:flex; gap:8px; flex-wrap:wrap;}
+.list-note{margin:0 0 12px;}
+.detail-box{display:flex; flex-direction:column; gap:6px;}
+.detail-title{font-size:20px; font-weight:800; line-height:1.3;}
+.detail-title.han{font-family:var(--font-han); font-size:30px;}
+.detail-box .gp-pattern{margin-top:4px;}
+.detail-box .wd-sentence .gp-pinyin{font-size:13px; color:var(--accent);}
+.detail-box .cp-tip{margin-top:10px;}
+@media (min-width:1024px){ .split.wide-side{grid-template-columns:minmax(0,1fr) 460px;} }
+.list-page .letter-tabs{margin-bottom:10px;}

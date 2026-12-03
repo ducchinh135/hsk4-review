@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import GrammarPoint from '../components/GrammarPoint.jsx';
-import LessonTabs from '../components/LessonTabs.jsx';
+import LessonSelect from '../components/LessonSelect.jsx';
+import Sheet from '../components/Sheet.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useMedia } from '../hooks/useMedia.js';
 import {
   GRAMMAR_FILTERS,
   POINT_BY_ID,
@@ -15,8 +17,8 @@ import {
   reviewPoints,
   saveGrammarFilter,
 } from '../grammar.js';
-import { VOCAB } from '../lessons.js';
 import { Link } from '../router.jsx';
+import { matchesText } from '../search.js';
 
 // The point named by the URL hash (/grammar#1.3), if it exists.
 function hashPoint() {
@@ -28,14 +30,17 @@ function hashPoint() {
   }
 }
 
-// The grammar points of the chosen lesson, filtered by mark. A /grammar#<id> link (from a practice
-// run) switches to that point's lesson, shows and opens it even if the filter hides it, and scrolls to it.
+// The grammar points of the chosen lesson as a list with search and a status filter; the picked point
+// shows beside it (a bottom sheet on phones). A /grammar#<id> link (from a practice run) switches to that
+// point's lesson and opens it even if the filter hides it.
 export default function GrammarPage() {
   const { lesson, selectLesson, marks, speech, viewVersion } = useApp();
   const { getMark, toggleMark, markRef } = marks;
   const [filter, setFilter] = useState(loadGrammarFilter);
   const [target, setTarget] = useState(hashPoint);
-  const [open, setOpen] = useState(() => new Set(target ? [target] : []));
+  const [picked, setPicked] = useState(target);
+  const [query, setQuery] = useState('');
+  const wide = useMedia('(min-width: 1024px)');
   const scrolled = useRef(false);
 
   useEffect(() => {
@@ -75,68 +80,77 @@ export default function GrammarPage() {
   };
   const pickLesson = (l) => {
     setTarget(null);
+    setPicked(null);
     selectLesson(l);
   };
-  const toggleOpen = (id) =>
-    setOpen((s) => {
-      const next = new Set(s);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  const shown = points.filter((p) => matchesText([p.title, p.pattern, p.meaning], query));
+  const current = POINT_BY_ID[picked] && lessonOf(picked) === lesson ? POINT_BY_ID[picked] : wide ? shown[0] : null;
+  const detail = current && <GrammarPoint point={current} mark={getMark(grammarKey(current.id))} onMark={(s) => toggleMark(grammarKey(current.id), s)} speech={speech} />;
 
   return (
-    <div className="panel">
-      <LessonTabs lesson={lesson} getMark={getMark} onSelect={pickLesson} progress={grammarProgress(getMark)} />
-      <div className="lesson-title">
-        {VOCAB[lesson].title}
+    <div className="list-page">
+      <div className="list-toolbar">
+        <label className="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm điểm ngữ pháp trong bài…" aria-label="Tìm điểm ngữ pháp" />
+        </label>
+        <LessonSelect lesson={lesson} getMark={getMark} onSelect={pickLesson} progress={grammarProgress(getMark)} />
       </div>
       {all.length > 0 && (
-        <div className="filter-bar">
+        <div className="list-filters">
           <div className="filter-chips" role="group" aria-label="Lọc điểm ngữ pháp theo trạng thái">
             {GRAMMAR_FILTERS.map(([f, label]) => (
-              <button key={f} className={'chip' + (f === filter ? ' active' : '')} onClick={() => pickFilter(f)}>
+              <button key={f} type="button" className={'chip' + (f === filter ? ' active' : '')} onClick={() => pickFilter(f)}>
                 {label}
                 <span className="n">{n[f]}</span>
               </button>
             ))}
           </div>
-          {fellBack && <div className="audio-note filter-note">Chưa có điểm nào ở mục này nên đang hiện cả bài.</div>}
-          <div className="filter-tools">
-            <span>
-              Đã nắm {counts.k}/{counts.n} điểm ngữ pháp của bài này
-            </span>
+          <div className="list-actions">
+            {reviewCount > 0 && (
+              <Link to="/grammar/review" className="btn secondary small">
+                🔁 Ôn điểm cần ôn ({reviewCount})
+              </Link>
+            )}
+            <Link to="/grammar/practice" className="btn small">
+              📝 Luyện tập bài này
+            </Link>
           </div>
         </div>
       )}
-      <div className="grammar-actions">
-        {all.length > 0 && (
-          <Link to="/grammar/practice" className="btn">
-            📝 Luyện tập bài này
-          </Link>
-        )}
-        {reviewCount > 0 && (
-          <Link to="/grammar/review" className="btn secondary">
-            🔁 Ôn các điểm cần ôn ({reviewCount})
-          </Link>
-        )}
-      </div>
+      {fellBack && <div className="audio-note filter-note">Chưa có điểm nào ở mục này nên đang hiện cả bài.</div>}
       {all.length === 0 ? (
-        <div className="grammar-empty">Nội dung bài này đang được soạn.</div>
+        <div className="empty-note">Nội dung bài này đang được soạn.</div>
       ) : (
-        <div className="grammar-list">
-          {points.map((p) => (
-            <GrammarPoint
-              key={p.id}
-              point={p}
-              mark={getMark(grammarKey(p.id))}
-              open={open.has(p.id)}
-              onToggleOpen={() => toggleOpen(p.id)}
-              onMark={(s) => toggleMark(grammarKey(p.id), s)}
-              speech={speech}
-            />
-          ))}
+        <div className="split">
+          <div className="split-main">
+            {!shown.length && <div className="empty-note">Không có điểm ngữ pháp nào khớp.</div>}
+            <div className="item-list">
+              {shown.map((p) => {
+                const m = getMark(grammarKey(p.id));
+                const sel = current && current.id === p.id;
+                return (
+                  <button key={p.id} id={p.id} type="button" className={'item-card' + (sel ? ' selected' : '')} aria-pressed={!!sel} onClick={() => setPicked(p.id)}>
+                    <span className={'dot' + (m ? ' dot-' + m : '')} aria-label={m === 'k' ? 'Đã nắm' : m === 'r' ? 'Cần ôn' : 'Chưa học'} />
+                    <span className="item-text">
+                      <span className="item-title">{p.title}</span>
+                      <span className="item-sub">{p.pattern}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="list-foot">
+              Đã nắm {counts.k}/{counts.n} điểm ngữ pháp của bài này
+            </div>
+          </div>
+          {wide && <aside className="split-side card">{detail || <div className="muted">Chọn một điểm ngữ pháp để xem chi tiết.</div>}</aside>}
         </div>
+      )}
+      {!wide && (
+        <Sheet open={!!picked && !!current} onClose={() => setPicked(null)} title="Ngữ pháp">
+          {detail}
+        </Sheet>
       )}
     </div>
   );

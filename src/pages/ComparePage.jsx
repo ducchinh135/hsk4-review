@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ComparePair from '../components/ComparePair.jsx';
 import LetterTabs from '../components/LetterTabs.jsx';
+import Sheet from '../components/Sheet.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useMedia } from '../hooks/useMedia.js';
 import {
   COMPARE_FILTERS,
   LETTERS,
@@ -21,8 +23,8 @@ import {
 import { Link } from '../router.jsx';
 
 // The confusable-word groups of the chosen letter, filtered by mark, or the search results over every
-// group. A /compare#<id> link (from a practice run) switches to that group's letter, shows and opens
-// it even if the filter hides it, and scrolls to it.
+// group, as a list; the picked group shows beside it (a bottom sheet on phones). A /compare#<id> link
+// (from a practice run) switches to that group's letter and opens it even if the filter hides it.
 export default function ComparePage() {
   const { marks, speech, viewVersion } = useApp();
   const { getMark, toggleMark, markRef } = marks;
@@ -31,7 +33,8 @@ export default function ComparePage() {
   const [query, setQuery] = useState('');
   const [target, setTarget] = useState(initial);
   const [letter, setLetter] = useState(() => (initial ? PAIR_BY_ID[initial].letter : loadCompareLetter()));
-  const [open, setOpen] = useState(() => new Set(initial ? [initial] : []));
+  const [picked, setPicked] = useState(initial);
+  const wide = useMedia('(min-width: 1024px)');
   const scrolled = useRef(false);
 
   useEffect(() => {
@@ -73,86 +76,82 @@ export default function ComparePage() {
   const pickLetter = (l) => {
     setTarget(null);
     setQuery('');
+    setPicked(null);
     setLetter(l);
   };
-  const toggleOpen = (id) =>
-    setOpen((s) => {
-      const next = new Set(s);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  const card = (p, showLetter) => (
-    <ComparePair
-      key={p.id}
-      pair={p}
-      mark={getMark(compareKey(p.id))}
-      open={open.has(p.id)}
-      onToggleOpen={() => toggleOpen(p.id)}
-      onMark={(s) => toggleMark(compareKey(p.id), s)}
-      speech={speech}
-      showLetter={showLetter}
-    />
-  );
+  const list = searching ? results : pairs;
+  const current = PAIR_BY_ID[picked] && list.some((p) => p.id === picked) ? PAIR_BY_ID[picked] : wide ? list[0] : null;
+  const detail = current && <ComparePair pair={current} mark={getMark(compareKey(current.id))} onMark={(s) => toggleMark(compareKey(current.id), s)} speech={speech} />;
+  const card = (p) => {
+    const m = getMark(compareKey(p.id));
+    const sel = current && current.id === p.id;
+    return (
+      <button key={p.id} id={p.id} type="button" className={'item-card' + (sel ? ' selected' : '')} aria-pressed={!!sel} onClick={() => setPicked(p.id)}>
+        <span className={'dot' + (m ? ' dot-' + m : '')} aria-label={m === 'k' ? 'Đã nắm' : m === 'r' ? 'Cần ôn' : 'Chưa học'} />
+        <span className="item-text">
+          <span className="item-title han">{p.words.map(([hz]) => hz).join(' ⇄ ')}</span>
+          <span className="item-sub">{p.words.map(([, py]) => py).join(' · ')}</span>
+        </span>
+        <span className="item-code">{searching ? `${p.letter} · ${p.id}` : p.id}</span>
+      </button>
+    );
+  };
 
   return (
-    <div className="panel">
-      {LETTERS.length > 0 && <LetterTabs letter={letter} getMark={getMark} onSelect={pickLetter} />}
-      <div className="cp-search">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Tìm từ trên cả 125 nhóm: 刚才, gangcai…"
-          aria-label="Tìm nhóm từ"
-        />
+    <div className="list-page">
+      <div className="list-toolbar">
+        <label className="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm trên cả 125 nhóm: 刚才, gangcai…" aria-label="Tìm nhóm từ" />
+        </label>
       </div>
+      {LETTERS.length > 0 && !searching && <LetterTabs letter={letter} getMark={getMark} onSelect={pickLetter} />}
       {searching ? (
-        <>
-          <div className="filter-note">
-            {results.length ? `${results.length} nhóm khớp “${query.trim()}” trên mọi chữ cái` : 'Không tìm thấy nhóm nào.'}
-          </div>
-          <div className="grammar-list">{results.map((p) => card(p, true))}</div>
-        </>
+        <div className="filter-note list-note">{results.length ? `${results.length} nhóm khớp “${query.trim()}” trên mọi chữ cái` : 'Không tìm thấy nhóm nào.'}</div>
       ) : (
-        <>
-          {all.length > 0 && <div className="lesson-title">Chữ {letter}</div>}
-          {all.length > 0 && (
-            <div className="filter-bar">
-              <div className="filter-chips" role="group" aria-label="Lọc nhóm từ theo trạng thái">
-                {COMPARE_FILTERS.map(([f, label]) => (
-                  <button key={f} type="button" className={'chip' + (f === filter ? ' active' : '')} onClick={() => pickFilter(f)}>
-                    {label}
-                    <span className="n">{n[f]}</span>
-                  </button>
-                ))}
-              </div>
-              {fellBack && <div className="audio-note filter-note">Chưa có nhóm nào ở mục này nên đang hiện cả chữ.</div>}
-              <div className="filter-tools">
-                <span>
-                  Đã nắm {counts.k}/{counts.n} nhóm từ của chữ {letter}
-                </span>
-              </div>
+        all.length > 0 && (
+          <div className="list-filters">
+            <div className="filter-chips" role="group" aria-label="Lọc nhóm từ theo trạng thái">
+              {COMPARE_FILTERS.map(([f, label]) => (
+                <button key={f} type="button" className={'chip' + (f === filter ? ' active' : '')} onClick={() => pickFilter(f)}>
+                  {label}
+                  <span className="n">{n[f]}</span>
+                </button>
+              ))}
             </div>
-          )}
-          <div className="grammar-actions">
-            {all.length > 0 && (
-              <Link to="/compare/practice" className="btn">
-                📝 Luyện tập chữ này
+            <div className="list-actions">
+              {reviewCount > 0 && (
+                <Link to="/compare/review" className="btn secondary small">
+                  🔁 Ôn nhóm cần ôn ({reviewCount})
+                </Link>
+              )}
+              <Link to="/compare/practice" className="btn small">
+                📝 Luyện tập chữ {letter}
               </Link>
-            )}
-            {reviewCount > 0 && (
-              <Link to="/compare/review" className="btn secondary">
-                🔁 Ôn các nhóm cần ôn ({reviewCount})
-              </Link>
+            </div>
+          </div>
+        )
+      )}
+      {!searching && fellBack && <div className="audio-note filter-note">Chưa có nhóm nào ở mục này nên đang hiện cả chữ.</div>}
+      {!searching && all.length === 0 ? (
+        <div className="empty-note">Nội dung đang được soạn.</div>
+      ) : (
+        <div className="split wide-side">
+          <div className="split-main">
+            <div className="item-list">{list.map(card)}</div>
+            {!searching && (
+              <div className="list-foot">
+                Đã nắm {counts.k}/{counts.n} nhóm từ của chữ {letter}
+              </div>
             )}
           </div>
-          {all.length === 0 ? (
-            <div className="grammar-empty">Nội dung đang được soạn.</div>
-          ) : (
-            <div className="grammar-list">{pairs.map((p) => card(p, false))}</div>
-          )}
-        </>
+          {wide && <aside className="split-side card">{detail || <div className="muted">Chọn một nhóm từ để xem chi tiết.</div>}</aside>}
+        </div>
+      )}
+      {!wide && (
+        <Sheet open={!!picked && !!current} onClose={() => setPicked(null)} title="Từ dễ nhầm">
+          {detail}
+        </Sheet>
       )}
     </div>
   );
