@@ -34,6 +34,8 @@ test('mistakesOf() skips unknown keys and items not marked needs-review', () => 
   assert.equal(Object.values(m).flat().length, 0);
   const noAttempt = mistakesOf(r(['x:3:58']), []);
   assert.equal(noAttempt.exam[0].link, '/exam/3/study', 'no attempt answered it: open the test');
+  const blank = mistakesOf(r(['x:3:58']), [{ id: 'z', test: 3, mode: 'real', at: 5, answers: {} }]);
+  assert.equal(blank.exam[0].link, '/exam/review/z#q58', 'left blank in a real exam: that attempt');
 });
 
 test('examCovers(): attempts and best real-exam score of each test', () => {

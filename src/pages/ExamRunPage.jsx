@@ -5,7 +5,7 @@ import Sheet from '../components/Sheet.jsx';
 import { useMedia } from '../hooks/useMedia.js';
 import { useApp } from '../context/AppContext.jsx';
 import { useRunXp } from '../hooks/useProgress.js';
-import { EXAM_MINUTES, SECTIONS, SECTION_NAME, TOTALS, WRITING_MINUTES, answeredCount, audioUrl, clipsOf, examKey, gapOf, getAttempt, gradeTest, isAnswered, isRight, listeningOf, mmss, newAttemptId, saveAttempt, saveResult, scaled, score300, scoresOf, screensOf, sectionQuestions, testByNo, testName } from '../exam.js';
+import { EXAM_MINUTES, SECTIONS, SECTION_NAME, TOTALS, WRITING_MINUTES, answeredCount, audioUrl, clipsOf, examKey, gapOf, getAttempt, gradeTest, isAnswered, isRight, listeningOf, mmss, newAttemptId, saveAttempt, loadExamDisplay, saveResult, scaled, score300, scoresOf, screensOf, sectionQuestions, testByNo, testName } from '../exam.js';
 import { Link } from '../router.jsx';
 
 const jump = (no) => document.getElementById('q' + no)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -200,21 +200,40 @@ function ExamRun({ test: testNo, mode, attempt }) {
   const paperProps = { test, answers, onAnswer, revealed, okOf };
   const writingProps = { ...paperProps, onCheck: real ? undefined : onCheck, selfMarks, onSelf };
   const wide = useMedia('(min-width: 1024px)');
-  const flat = useMemo(() => TABS.flatMap((sec) => screensOf(test, sec).map((nos) => ({ sec, nos }))), [test]);
+  // /exam/review/<id>#q58 (from the mistakes notebook) opens the saved attempt at that question
+  useEffect(() => {
+    const m = reviewing && /^#q(\d+)$/.exec(window.location.hash);
+    if (m) setTimeout(() => jump(Number(m[1])), 50);
+    // once, when the page opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // 'one': a screen per question (or shared word bank / passage); 'all': a screen per section
+  const [display] = useState(loadExamDisplay);
+  const flat = useMemo(
+    () => TABS.flatMap((sec) => (display === 'all' ? [{ sec, nos: sectionQuestions(test, sec).map((q) => q.no) }] : screensOf(test, sec).map((nos) => ({ sec, nos })))),
+    [test, display]
+  );
   const [at, setAt] = useState(0); // the screen on show, an index in `flat`
   const [flags, setFlags] = useState({}); // questions flagged to come back to
   const [boardOpen, setBoardOpen] = useState(false);
   const closeBoard = useCallback(() => setBoardOpen(false), []);
   // a real exam opens one section at a time; practice opens them all
   const canOpen = (sec) => !real || phase === sec;
+  // in the real listening section the audio sets the pace: no jumping between questions
+  const locked = real && phase === 'listening';
   const go = (i) => {
     setAt(i);
     setBoardOpen(false);
     window.scrollTo(0, 0);
   };
-  const goNo = (no) => {
+  const goNo = (no, follow = false) => {
+    if (locked && !follow) return;
     const i = flat.findIndex((x) => x.nos.includes(no));
-    if (i >= 0 && canOpen(flat[i].sec)) go(i);
+    if (i < 0 || !canOpen(flat[i].sec)) return;
+    if (i !== at) go(i);
+    else setBoardOpen(false);
+    // a whole section on one screen: bring the question into view
+    if (display === 'all') setTimeout(() => jump(no), 0);
   };
   const goNoRef = useRef(goNo);
   goNoRef.current = goNo;
@@ -223,7 +242,7 @@ function ExamRun({ test: testNo, mode, attempt }) {
     if (real && (phase === 'reading' || phase === 'writing')) goNoRef.current(sectionQuestions(test, phase)[0].no);
   }, [real, phase, test]);
   useEffect(() => {
-    if (real && phase === 'listening' && nowQ) goNoRef.current(nowQ);
+    if (real && phase === 'listening' && nowQ) goNoRef.current(nowQ, true);
   }, [real, phase, nowQ]);
   // graded state of a question for the board: true / false, or undefined while not graded
   const stateOf = (no) => {
@@ -275,8 +294,33 @@ function ExamRun({ test: testNo, mode, attempt }) {
     const wrongOf = (g) => Object.keys(g.byNo).filter((no) => !g.byNo[no]).map(Number);
     const free = sectionQuestions(test, 'writing').filter((q) => q.kind === 'free');
     const selfOk = free.filter((q) => selfMarks[q.no] === 'ok').length;
+    const s3 = score300({ scores: scoresOf(test, answers), selfMarks });
+    const C = 2 * Math.PI * 52;
     const bar = (
       <div className="fillblank-box quiz-done">
+        {s3 && (
+          <div className="result-score">
+            <svg className={'result-ring' + (s3.pass ? ' pass' : '')} viewBox="0 0 120 120" role="img" aria-label={`${s3.total} trên 300 điểm`}>
+              <circle cx="60" cy="60" r="52" className="rr-bg" />
+              <circle cx="60" cy="60" r="52" className="rr-fg" strokeDasharray={C} strokeDashoffset={C * (1 - s3.total / 300)} transform="rotate(-90 60 60)" />
+              <text x="60" y="58" textAnchor="middle" className="rr-num">{s3.total}</text>
+              <text x="60" y="78" textAnchor="middle" className="rr-of">/ 300</text>
+            </svg>
+            <div className="result-parts">
+              <div className={'result-verdict' + (s3.pass ? ' pass' : '')}>{s3.pass ? '🎉 Đạt (từ 180 điểm)' : `Chưa đạt · còn ${180 - s3.total} điểm nữa tới mốc 180`}</div>
+              {[['🎧 Nghe', s3.listening], ['📄 Đọc', s3.reading], ['✍️ Viết', s3.writing]].map(([label, v]) => (
+                <div key={label} className="result-part">
+                  <span>{label}</span>
+                  <span className="bar result-bar">
+                    <i style={{ width: (v ?? 0) + '%' }} />
+                    <em style={{ left: '60%' }} title="Trung bình cần 60/100 mỗi phần để đạt 180" />
+                  </span>
+                  <b>{v ?? '—'}</b>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         <h2>
           Kết quả: {l.score + r.score} / 85 câu (Nghe + Đọc)
         </h2>
@@ -311,6 +355,12 @@ function ExamRun({ test: testNo, mode, attempt }) {
               🔁 Thi lại đề này
             </button>
           )}
+          <button type="button" className="btn secondary" onClick={() => jump(1)}>
+            🔍 Xem lại bài
+          </button>
+          <Link to="/mistakes" className="btn secondary">
+            📕 Vào sổ lỗi sai
+          </Link>
           <Link to={`/exam/${test.test}/study`} className="btn secondary">
             📖 Ôn tập đề này
           </Link>
@@ -341,11 +391,11 @@ function ExamRun({ test: testNo, mode, attempt }) {
   const scr = flat[at] || flat[0];
   const only = new Set(scr.nos);
   const lastNo = scr.nos[scr.nos.length - 1];
-  const prev = at > 0 && canOpen(flat[at - 1].sec) ? at - 1 : -1;
-  const next = at < flat.length - 1 && canOpen(flat[at + 1].sec) ? at + 1 : -1;
+  const prev = !locked && at > 0 && canOpen(flat[at - 1].sec) ? at - 1 : -1;
+  const next = !locked && at < flat.length - 1 && canOpen(flat[at + 1].sec) ? at + 1 : -1;
   const flagged = scr.nos.some((no) => flags[no]);
   const toggleFlag = () => setFlags((f) => ({ ...f, ...Object.fromEntries(scr.nos.map((no) => [no, !flagged])) }));
-  const board = <ExamNav test={test} answers={answers} flags={flags} current={scr.nos} open={canOpen} stateOf={stateOf} onGo={goNo} />;
+  const board = <ExamNav test={test} answers={answers} flags={flags} current={scr.nos} open={(sec) => canOpen(sec) && !locked} stateOf={stateOf} onGo={(no) => goNo(no)} />;
 
   let action = null;
   if (real && phase === 'listening') {
@@ -362,7 +412,10 @@ function ExamRun({ test: testNo, mode, attempt }) {
     );
   } else if (real && phase === 'writing') {
     action = (
-      <button type="button" className="er-action" onClick={() => (done('writing') === COUNT.writing || window.confirm(`Mới viết ${done('writing')}/15 câu. Nộp bài?`)) && finish()}>
+      <button type="button" className="er-action" onClick={() => {
+          const left = 100 - done('listening') - done('reading') - done('writing');
+          if (!left || window.confirm(`Còn ${left} câu chưa làm (Viết: ${COUNT.writing - done('writing')}). Nộp bài?`)) finish();
+        }}>
         Nộp bài
       </button>
     );

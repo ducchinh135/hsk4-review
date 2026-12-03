@@ -84,6 +84,11 @@ has a client-made id, so devices add up and resends count once) and settings syn
 | `/words` | Vocabulary of the chosen lesson as a grid of cards with search (hanzi, pinyin without tones, meaning) and a status filter; the picked word's phrases, examples and marks show beside it (a bottom sheet on phones) |
 | `/review` | A flashcard session of 20 cards from the lesson (needs review + new, needs review only, or the whole lesson), each flipped and graded Quên / Khó / Nhớ (keys Space, 1, 2, 3), then a summary |
 | `/practice` | Pick an exercise type; `/practice/meaning`, `/hanzi`, `/listen`, `/pinyin`, `/fill` run one |
+| `/exam` | The tests as book covers (attempts, best real-exam score /300), filtered by Hanban / book / not done; a cover opens a dialog to pick Thi thật or Ôn tập and Từng câu (a screen at a time) or Cả phần (the whole section) |
+| `/exam/<n>/study`, `/exam/<n>/real` | The exam room; the real exam is full screen, opens one section at a time and cannot jump during listening; the result shows the score /300 against the 180 pass mark |
+| `/exam/history`, `/exam/review/<id>` | Every attempt; one attempt looked over again (`#q58` scrolls to a question) |
+| `/mistakes` | Sổ lỗi sai: every item marked "needs review", one tab per kind (vocabulary, grammar, confusable words, listening, reading, exam questions) with Đã hiểu, a link to where it comes from and a practice run |
+| `/mistakes/vocab` | A run (meaning choice, at most 30 questions) over the words marked "needs review" |
 | `/tree` | Cây chữ Hán: one leaf per known word (tap one to see it), a red fruit per real exam passed (180/300), the level and the next one |
 | `/badges` | Every badge, earned or not, with the longest streak, total XP and perfect runs |
 | `/settings` | Daily XP goal, exam date, sound, account |

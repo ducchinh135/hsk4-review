@@ -1,56 +1,143 @@
-import { TESTS, TOTALS, loadResults, scaled, testName } from '../exam.js';
-import { Link } from '../router.jsx';
+import { useEffect, useMemo, useState } from 'react';
+import Sheet from '../components/Sheet.jsx';
+import { EXAM_MINUTES, TESTS, WRITING_MINUTES, loadAttempts, loadExamDisplay, saveExamDisplay, subscribeAttempts, testName } from '../exam.js';
+import { useMedia } from '../hooks/useMedia.js';
+import { EXAM_FILTERS, examCovers, filterTests } from '../mistakes.js';
+import { Link, navigate } from '../router.jsx';
 
-const GROUPS = [
-  { source: 'hanban', title: 'Đề Hanban (đề chính thức của Hán Ban)' },
-  { source: 'book', title: 'Đề mô phỏng (sách 模拟试题集)' },
-];
+const FILTER_KEY = 'hsk4_exam_filter';
+const loadFilter = () => {
+  try {
+    const f = localStorage.getItem(FILTER_KEY);
+    return EXAM_FILTERS.some(([k]) => k === f) ? f : 'all';
+  } catch {
+    return 'all';
+  }
+};
 
-// The list of mock tests: for each, a practice mode (graded as you go, audio replayable) and a real-exam
-// mode (audio plays once at the exam's pace), with the last and best real-exam score.
-export default function ExamHubPage() {
-  const results = loadResults();
+// The mode dialog of one test: real exam or practice, one question per screen or the whole section.
+function ModeBox({ test, onClose }) {
+  const [mode, setMode] = useState('real');
+  const [display, setDisplay] = useState(loadExamDisplay);
+  const start = () => {
+    saveExamDisplay(display);
+    navigate(`/exam/${test.test}/${mode === 'real' ? 'real' : 'study'}`);
+  };
   return (
-    <div className="panel">
-      <div className="exercise-top">
-        <span className="exercise-summary">
-          Luyện đề · {TESTS.length} đề HSK 4 · Nghe {TOTALS.listening} + Đọc {TOTALS.reading} + Viết 15 câu
-        </span>
-        <Link to="/exam/history" className="btn secondary">
+    <div className="mode-box">
+      <div className="mode-row">
+        <span className="mode-label">Chế độ</span>
+        <div className="filter-chips" role="radiogroup" aria-label="Chế độ">
+          {[['real', '⏱ Thi thật'], ['study', '📖 Ôn tập']].map(([k, l]) => (
+            <button key={k} type="button" role="radio" aria-checked={mode === k} className={'chip' + (mode === k ? ' active' : '')} onClick={() => setMode(k)}>
+              {l}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="mode-row">
+        <span className="mode-label">Hiển thị</span>
+        <div className="filter-chips" role="radiogroup" aria-label="Hiển thị">
+          {[['one', 'Từng câu'], ['all', 'Cả phần']].map(([k, l]) => (
+            <button key={k} type="button" role="radio" aria-checked={display === k} className={'chip' + (display === k ? ' active' : '')} onClick={() => setDisplay(k)}>
+              {l}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul className="mode-facts">
+        <li>100 câu · Nghe 45 · Đọc 40 · Viết 15</li>
+        {mode === 'real' ? (
+          <li>Khoảng {30 + EXAM_MINUTES + WRITING_MINUTES + 5} phút: audio phát một lần, Đọc {EXAM_MINUTES} phút, Viết {WRITING_MINUTES} phút, chấm điểm cuối bài</li>
+        ) : (
+          <li>Chấm từng câu ngay, có đáp án, giải thích và nghe lại thoải mái</li>
+        )}
+      </ul>
+      <div className="controls mode-actions">
+        <button type="button" className="btn secondary" onClick={onClose}>
+          Huỷ
+        </button>
+        <button type="button" className="btn" onClick={start}>
+          Bắt đầu làm bài
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// The mock tests as book covers (Hanban papers and the book's tests), with attempts and the best real-exam
+// score out of 300; a filter; picking a cover opens the mode dialog.
+export default function ExamHubPage() {
+  const [attempts, setAttempts] = useState(loadAttempts);
+  useEffect(() => subscribeAttempts(() => setAttempts(loadAttempts())), []);
+  const covers = useMemo(() => examCovers(attempts), [attempts]);
+  const [filter, setFilter] = useState(loadFilter);
+  const [picked, setPicked] = useState(null);
+  const wide = useMedia('(min-width: 768px)');
+  const pickFilter = (f) => {
+    setFilter(f);
+    try {
+      localStorage.setItem(FILTER_KEY, f);
+    } catch {
+      /* ignore */
+    }
+  };
+  const shown = filterTests(TESTS, filter, covers);
+  const order = [...shown].sort((a, b) => (a.source === b.source ? a.test - b.test : a.source === 'hanban' ? -1 : 1));
+  const test = picked && TESTS.find((t) => t.test === picked);
+
+  return (
+    <div className="exam-hub">
+      <div className="list-filters">
+        <div className="filter-chips" role="group" aria-label="Lọc đề">
+          {EXAM_FILTERS.map(([f, label]) => (
+            <button key={f} type="button" className={'chip' + (f === filter ? ' active' : '')} onClick={() => pickFilter(f)}>
+              {label}
+              <span className="n">{filterTests(TESTS, f, covers).length}</span>
+            </button>
+          ))}
+        </div>
+        <Link to="/exam/history" className="btn secondary small">
           🕘 Lịch sử làm bài
         </Link>
       </div>
-      <div className="rd-note">
-        <b>📖 Ôn tập:</b> làm từng câu, có đáp án và giải thích ngay, nghe lại audio thoải mái. <b>⏱ Thi thật:</b> nghe một lần theo nhịp đề thi, rồi phần Đọc 40 phút và phần Viết 25 phút, chấm điểm ở cuối.
+      {!order.length && <div className="empty-note">Bạn đã làm hết các đề ở mục này. 🎉</div>}
+      <div className="cover-grid">
+        {order.map((t) => {
+          const c = covers[t.test];
+          return (
+            <button key={t.test} type="button" className={'cover' + (t.source === 'hanban' ? ' hanban' : '')} onClick={() => setPicked(t.test)}>
+              <span className="cover-bg han" aria-hidden="true">四</span>
+              <span className="cover-tag">{t.source === 'hanban' ? 'Hanban' : 'Sách mô phỏng'}</span>
+              <span className="cover-title">{t.source === 'hanban' ? t.code : `Đề ${t.test}`}</span>
+              <span className="cover-sub">HSK 4 · 100 câu</span>
+              <span className="cover-foot">
+                {c ? (
+                  <>
+                    <span>{c.count} lần làm</span>
+                    {c.best !== null && <b className={c.best >= 180 ? 'pass' : ''}>{c.best}/300</b>}
+                  </>
+                ) : (
+                  <span>Chưa làm</span>
+                )}
+              </span>
+            </button>
+          );
+        })}
       </div>
-      {GROUPS.map((g) => (
-        <div key={g.source}>
-          <h3 className="exam-group">{g.title}</h3>
-          <div className="panel practice-hub flush">
-            {TESTS.filter((t) => t.source === g.source).map((t) => {
-              const r = results[t.test];
-              return (
-                <div key={t.test} className="exercise-card">
-                  <div className="exercise-name">📝 {testName(t)}</div>
-                  <div className="exercise-count">
-                    {r
-                      ? `Thi thật lần cuối: Nghe ${r.last.listening}/${TOTALS.listening} (${scaled(r.last.listening, TOTALS.listening)}) · Đọc ${r.last.reading}/${TOTALS.reading} (${scaled(r.last.reading, TOTALS.reading)})${r.last.writing === undefined ? '' : ` · Viết ${r.last.writing}/${TOTALS.writing}`} · Nghe+Đọc cao nhất ${r.best}/85`
-                      : 'Chưa thi thật'}
-                  </div>
-                  <div className="controls exam-modes">
-                    <Link to={`/exam/${t.test}/study`} className="btn secondary">
-                      📖 Ôn tập
-                    </Link>
-                    <Link to={`/exam/${t.test}/real`} className="btn">
-                      ⏱ Thi thật
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
+      {test &&
+        (wide ? (
+          <div className="celebrate-backdrop" onClick={() => setPicked(null)}>
+            <div className="celebrate mode-dialog" role="dialog" aria-modal="true" aria-label={testName(test)} onClick={(e) => e.stopPropagation()}>
+              <h2>{testName(test)}</h2>
+              <ModeBox test={test} onClose={() => setPicked(null)} />
+            </div>
           </div>
-        </div>
-      ))}
+        ) : (
+          <Sheet open onClose={() => setPicked(null)} title={testName(test)}>
+            <ModeBox test={test} onClose={() => setPicked(null)} />
+          </Sheet>
+        ))}
     </div>
   );
 }

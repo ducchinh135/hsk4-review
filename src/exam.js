@@ -398,3 +398,20 @@ export function score300(attempt) {
 
 export const latestRealAttempt = (attempts) =>
   (attempts || []).filter((a) => a.mode === 'real').reduce((best, a) => (!best || a.at > best.at ? a : best), null);
+
+// How the exam room shows a test: 'one' (a screen at a time) or 'all' (the whole section scrolls).
+const DISPLAY_KEY = 'hsk4_exam_display';
+export function loadExamDisplay() {
+  try {
+    return localStorage.getItem(DISPLAY_KEY) === 'all' ? 'all' : 'one';
+  } catch {
+    return 'one';
+  }
+}
+export function saveExamDisplay(v) {
+  try {
+    localStorage.setItem(DISPLAY_KEY, v === 'all' ? 'all' : 'one');
+  } catch {
+    /* storage unavailable */
+  }
+}

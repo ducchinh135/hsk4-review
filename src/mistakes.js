@@ -41,9 +41,10 @@ function examItem(key, attempts) {
   const test = testByNo(t);
   if (!test || !/^\d+$/.test(no)) return null;
   const n = Number(no);
-  const latest = attempts
-    .filter((a) => a.test === test.test && !a.legacy && a.answers && a.answers[n] !== undefined)
-    .reduce((best, a) => (!best || (a.at || 0) > (best.at || 0) ? a : best), null);
+  // the latest attempt that answered it, else the latest real exam of the test (a blank there was graded wrong)
+  const newest = (list) => list.reduce((best, a) => (!best || (a.at || 0) > (best.at || 0) ? a : best), null);
+  const mine = attempts.filter((a) => a.test === test.test && !a.legacy && a.answers);
+  const latest = newest(mine.filter((a) => a.answers[n] !== undefined)) || newest(mine.filter((a) => a.mode === 'real'));
   const section = n <= 45 ? 'Nghe' : n <= 85 ? 'Đọc' : 'Viết';
   return { key, title: `${testName(test)} · câu ${n}`, sub: `Phần ${section}`, link: latest ? `/exam/review/${latest.id}#q${n}` : `/exam/${test.test}/study`, test: test.test, no: n };
 }
