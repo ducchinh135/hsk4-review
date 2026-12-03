@@ -45,3 +45,15 @@ test('sectionProgress() has a line for every section and no NaN for a new learne
   for (const l of lines) assert.doesNotMatch(l.line, /NaN|undefined/);
   assert.match(lines.find((l) => l.id === 'exam').line, /^0\/21 /);
 });
+
+test('last page survives a localStorage getter that throws (site data blocked)', () => {
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('SecurityError'); } });
+  try {
+    assert.equal(loadLastPage(), null);
+    assert.doesNotThrow(() => saveLastPage({ path: '/grammar', title: 'Ngữ pháp' }));
+  } finally {
+    if (had) Object.defineProperty(globalThis, 'localStorage', had);
+    else delete globalThis.localStorage;
+  }
+});

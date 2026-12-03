@@ -30,16 +30,19 @@ export function wordOfDay(day, getMark, words = ALL_WORDS) {
 }
 
 const LAST_KEY = 'hsk4_last_page';
-export function loadLastPage(storage = globalThis.localStorage) {
+// The storage is looked up inside the try: reading `localStorage` itself throws when site data is blocked.
+export function loadLastPage(storage) {
   try {
+    storage ??= globalThis.localStorage;
     const v = JSON.parse(storage.getItem(LAST_KEY));
     return v && typeof v.path === 'string' && typeof v.title === 'string' ? { path: v.path, title: v.title } : null;
   } catch {
     return null;
   }
 }
-export function saveLastPage({ path, title }, storage = globalThis.localStorage) {
+export function saveLastPage({ path, title }, storage) {
   try {
+    storage ??= globalThis.localStorage;
     storage.setItem(LAST_KEY, JSON.stringify({ path, title }));
   } catch {
     /* storage unavailable: the dashboard just offers Bài 1 */
