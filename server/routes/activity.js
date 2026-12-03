@@ -38,19 +38,36 @@ activity.post('/activity', requireUser, async (c) => {
   const top = maxDay();
   if (!body.events.every((e) => valid(e, top))) return c.json(INVALID, 400);
 
+  // ids kept: newly stored or already stored; an id dropped by the per-day cap stays in the client's queue
+  const accepted = [];
   if (body.events.length) {
-    // at most MAX_PER_DAY events per day: extra ones are dropped quietly
-    const dayList = [...new Set(body.events.map((e) => e.day))];
+    const ids = body.events.map((e) => e.id);
+    const stored = new Set();
+    for (let i = 0; i < ids.length; i += 90) {
+      const chunk = ids.slice(i, i + 90);
+      const { results } = await db.prepare(`SELECT id FROM activity WHERE user_id = ? AND id IN (${chunk.map(() => '?').join(',')})`).bind(uid, ...chunk).all();
+      for (const r of results) stored.add(r.id);
+    }
+    // at most MAX_PER_DAY events per day; a range query keeps the bound parameters few
+    const dayList = body.events.map((e) => e.day);
     const { results: counts } = await db
-      .prepare(`SELECT day, COUNT(*) AS n FROM activity WHERE user_id = ? AND day IN (${dayList.map(() => '?').join(',')}) GROUP BY day`)
-      .bind(uid, ...dayList)
+      .prepare('SELECT day, COUNT(*) AS n FROM activity WHERE user_id = ? AND day BETWEEN ? AND ? GROUP BY day')
+      .bind(uid, Math.min(...dayList), Math.max(...dayList))
       .all();
-    const room = Object.fromEntries(dayList.map((d) => [d, MAX_PER_DAY]));
-    for (const r of counts) room[r.day] -= r.n;
+    const room = {};
+    for (const r of counts) room[r.day] = MAX_PER_DAY - r.n;
     const now = Date.now();
     const stmts = [];
+    const seen = new Set();
     for (const e of body.events) {
-      if (room[e.day]-- <= 0) continue;
+      if (stored.has(e.id) || seen.has(e.id)) {
+        accepted.push(e.id);
+        continue;
+      }
+      if ((room[e.day] ?? MAX_PER_DAY) <= 0) continue;
+      room[e.day] = (room[e.day] ?? MAX_PER_DAY) - 1;
+      seen.add(e.id);
+      accepted.push(e.id);
       stmts.push(
         db
           .prepare('INSERT OR IGNORE INTO activity (user_id, id, day, kind, xp, n_correct, n_total, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
@@ -65,7 +82,7 @@ activity.post('/activity', requireUser, async (c) => {
     db.prepare(`SELECT COALESCE(SUM(xp), 0) AS total, COALESCE(SUM(CASE WHEN ${PERFECT} THEN 1 ELSE 0 END), 0) AS perfect FROM activity WHERE user_id = ?`).bind(uid),
   ]);
   const t = totals.results[0];
-  return c.json({ days: days.results.map((r) => [r.day, r.xp]), total: t.total, perfect: t.perfect });
+  return c.json({ days: days.results.map((r) => [r.day, r.xp]), total: t.total, perfect: t.perfect, accepted });
 });
 
 // The events of one day, so a new device can work out that day's quests.

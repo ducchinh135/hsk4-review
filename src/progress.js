@@ -24,7 +24,8 @@ export const DEFAULT_GOAL = 50;
 export const MAX_FREEZES = 2;
 
 // The XP of one run from its answers in order (true = right).
-export function runXp(results, { finished = false } = {}) {
+// `earlier`: answers of the same run already recorded before (they count toward the finish bonus).
+export function runXp(results, { finished = false, earlier = 0 } = {}) {
   let xp = 0;
   let nCorrect = 0;
   let row = 0;
@@ -38,7 +39,7 @@ export function runXp(results, { finished = false } = {}) {
   }
   const nTotal = results.length;
   const perfect = finished && nTotal >= 5 && nCorrect === nTotal;
-  if (finished && nTotal > 0) xp += XP.finish;
+  if (finished && nTotal + earlier > 0) xp += XP.finish;
   if (perfect) xp += XP.perfect;
   return { xp, nCorrect, nTotal, perfect };
 }
@@ -157,8 +158,9 @@ export const badgesOf = (stats) => BADGES.filter((b) => b.test(stats)).map((b) =
 // The events to record for one run. kind 'card': flashcards (1 XP each plus the finish bonus, all card
 // XP capped per day); 'game' with `hits`: meteors shot down; 'exam-real' with `score300`: a real exam
 // handed in; any other kind: answered questions (runXp). When the run completes the day's three quests,
-// a +10 bonus event follows, with an id fixed per day so that it counts once across devices.
-export function planRun({ kind, results, finished, hits, score300, day, todayEvents, quests, newId }) {
+// a +10 bonus event follows, with an id fixed per day so that it counts once across devices. `noPerfect`:
+// part of the run was saved earlier with a mistake in it, so no perfect bonus.
+export function planRun({ kind, results, finished, hits, score300, day, todayEvents, quests, newId, noPerfect = false, earlier = 0 }) {
   let ev;
   const n = results.length;
   const nCorrect = results.filter(Boolean).length;
@@ -171,11 +173,18 @@ export function planRun({ kind, results, finished, hits, score300, day, todayEve
   } else if (kind === 'exam-real') {
     ev = { xp: XP.real + (score300 >= 180 ? XP.realPass : 0), nCorrect, nTotal: n };
   } else {
-    const r = runXp(results, { finished });
-    ev = { xp: r.xp, nCorrect: r.nCorrect, nTotal: r.nTotal };
+    const r = runXp(results, { finished, earlier });
+    ev = { xp: r.xp - (noPerfect && r.perfect ? XP.perfect : 0), nCorrect: r.nCorrect, nTotal: r.nTotal };
   }
   if (!ev.xp && !ev.nTotal) return [];
-  const out = [{ id: newId(), day, kind, ...ev }];
+  // the server takes at most 100 XP per event: a bigger run becomes several events, counted once
+  const out = [];
+  let left = ev.xp;
+  do {
+    const xp = Math.min(left, 100);
+    out.push(out.length ? { id: newId(), day, kind, xp, nCorrect: 0, nTotal: 0 } : { id: newId(), day, kind, ...ev, xp });
+    left -= xp;
+  } while (left > 0);
   const bonusId = 'quests-' + day;
   const wasDone = questProgress(quests, todayEvents).every((q) => q.complete);
   const nowDone = questProgress(quests, [...todayEvents, ...out]).every((q) => q.complete);

@@ -58,10 +58,10 @@ export function useProgress({ marks, userKey }) {
   // Record a run's events. `celebrate`: open the celebration (a finished run); otherwise record quietly
   // (answers of a run left half way).
   const finishRun = useCallback(
-    ({ kind, results, finished = true, hits, score300: s300, start, celebrate = finished }) => {
+    ({ kind, results, finished = true, hits, score300: s300, start, celebrate = finished, noPerfect, earlier }) => {
       const before = latest.current;
       const day = studyDay();
-      const events = planRun({ kind, results, finished, hits, score300: s300, day, todayEvents: todayEventsOf(loadActivity(), day), quests: pickQuests(day, userKey), newId: newEventId });
+      const events = planRun({ kind, results, finished, hits, score300: s300, day, todayEvents: todayEventsOf(loadActivity(), day), quests: pickQuests(day, userKey), newId: newEventId, noPerfect, earlier });
       if (!events.length) return;
       const nextAct = events.length ? updateActivity((s) => addEvents(s, events)) : loadActivity();
       if (!celebrate) return;
@@ -104,10 +104,30 @@ export function useRunXp(progress, kind) {
   const begin = () => {
     if (!start.current) start.current = ref.current.snapshot();
   };
+  const earlier = useRef(0); // answers already saved by an early flush
+  const missed = useRef(false); // a mistake among answers already saved by an early flush
   const flush = () => {
-    if (!done.current && results.current.length) ref.current.finishRun({ kind, results: results.current, finished: false, celebrate: false });
+    if (!done.current && results.current.length) ref.current.finishRun({ kind, results: results.current, finished: false, celebrate: false, noPerfect: missed.current });
   };
-  useEffect(() => flush, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Save the answers so far when the page goes away (unmount, tab closed or hidden: unmount cleanups do not
+  // run on a tab close); the run carries on with the answers that follow.
+  useEffect(() => {
+    const save = () => {
+      if (done.current || !results.current.length) return;
+      flush();
+      if (results.current.includes(false)) missed.current = true;
+      earlier.current += results.current.length;
+      results.current = [];
+    };
+    const onHide = () => document.visibilityState === 'hidden' && save();
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.removeEventListener('pagehide', save);
+      document.removeEventListener('visibilitychange', onHide);
+      flush();
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return useMemo(
     () => ({
       answer(ok) {
@@ -120,13 +140,15 @@ export function useRunXp(progress, kind) {
         if (done.current) return;
         begin();
         done.current = true;
-        ref.current.finishRun({ kind, results: results.current, start: start.current, ...extra });
+        ref.current.finishRun({ kind, results: results.current, start: start.current, noPerfect: missed.current, earlier: earlier.current, ...extra });
       },
       reset() {
         flush();
         results.current = [];
         start.current = null;
         done.current = false;
+        missed.current = false;
+        earlier.current = 0;
       },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps

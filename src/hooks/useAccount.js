@@ -103,8 +103,9 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
       if (!userRef.current) return false;
       if (a.status === 404) return true; // an older server without Part 2
       if (!a.ok || !a.data) throw new Error('activity ' + a.status);
-      updateActivity((st) => mergeServerSummary(markSent(st, batch.map((x) => x.id)), a.data), true);
-      if (batch.length < 200) break;
+      const kept = Array.isArray(a.data.accepted) ? a.data.accepted : batch.map((x) => x.id);
+      updateActivity((st) => mergeServerSummary(markSent(st, kept), a.data), true);
+      if (batch.length < 200 || kept.length < batch.length) break; // events over the day cap stay queued
     }
     const day = studyDay();
     const t = await api('GET', `/api/activity/today?day=${day}`);

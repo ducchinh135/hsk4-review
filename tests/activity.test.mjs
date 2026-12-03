@@ -45,3 +45,8 @@ test('the queue survives only what the server has not confirmed', () => {
   assert.deepEqual(eventsToPush(s).map((x) => x.id), ['b']);
   assert.equal(eventsToPush(addEvents(s, Array.from({ length: 300 }, (_, i) => e('n' + i, 1, 1)))).length, 200);
 });
+
+test('unsent events are never dropped from the queue, however many', () => {
+  const s = addEvents(emptyActivity(), Array.from({ length: 3500 }, (_, i) => e('q' + i, 1, 1)));
+  assert.equal(s.queue.length, 3500);
+});

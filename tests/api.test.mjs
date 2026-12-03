@@ -221,3 +221,15 @@ test('settings: last write wins by updatedAt', async () => {
   const cross = await call('PUT', '/api/settings', { cookie: u.cookie, body: { data: {}, updatedAt: 4000 }, headers: { origin: 'https://evil.example' } });
   assert.equal(cross.status, 403, 'PUT is CSRF-guarded like POST');
 });
+
+test('activity: events spread over many days in one batch are accepted, and the answer lists the ids kept', async () => {
+  const u = await newUser();
+  const events = Array.from({ length: 150 }, (_, i) => ev('d' + i, { day: today() - i, xp: 1 }));
+  const r = await call('POST', '/api/activity', { cookie: u.cookie, body: { events } });
+  assert.equal(r.status, 200);
+  assert.equal(r.data.total, 150);
+  assert.equal(r.data.accepted.length, 150);
+  const again = await call('POST', '/api/activity', { cookie: u.cookie, body: { events: events.slice(0, 3) } });
+  assert.deepEqual(again.data.accepted.sort(), ['d0', 'd1', 'd2'], 'a resent id is kept, not counted twice');
+  assert.equal(again.data.total, 150);
+});

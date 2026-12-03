@@ -3,7 +3,6 @@
 // localStorage and tells listeners about changes.
 
 const RECENT_DAYS = 8; // whole events kept this long, for the daily quests
-const MAX_QUEUE = 3000;
 const PUSH_BATCH = 200;
 const isPerfect = (e) => e.nTotal >= 5 && e.nCorrect === e.nTotal && !['card', 'game', 'bonus', 'exam-real'].includes(e.kind);
 
@@ -21,7 +20,7 @@ export function addEvents(s, events) {
     ...s,
     days,
     recent: [...s.recent, ...events].filter((e) => e.day > top - RECENT_DAYS),
-    queue: [...s.queue, ...events].slice(-MAX_QUEUE),
+    queue: [...s.queue, ...events], // never trimmed: unsent XP must not be lost
     perfect: s.perfect + events.filter(isPerfect).length,
   };
 }

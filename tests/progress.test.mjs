@@ -155,3 +155,25 @@ test('planRun(): finishing the third quest adds the +10 bonus once a day', () =>
   const again = plan({ kind: 'vocab', results: Array(5).fill(true), todayEvents: [...before, ...out], quests });
   assert.equal(again.length, 1);
 });
+
+test('planRun(): a run worth more than 100 XP is split into events of at most 100 (the server limit)', () => {
+  const out = plan({ kind: 'exam', results: Array(45).fill(true), finished: false });
+  const total = runXp(Array(45).fill(true), { finished: false }).xp;
+  assert.ok(total > 100);
+  assert.ok(out.every((e) => e.xp <= 100 && e.xp >= 0));
+  assert.equal(out.reduce((n, e) => n + e.xp, 0), total);
+  assert.equal(out[0].nTotal, 45);
+  assert.equal(out.reduce((n, e) => n + e.nTotal, 0), 45, 'counts once');
+  assert.equal(new Set(out.map((e) => e.id)).size, out.length);
+});
+
+test('planRun(): the rest of a run whose first part (with a mistake) was saved early earns no perfect bonus', () => {
+  const full = plan({ kind: 'vocab', results: Array(5).fill(true) })[0].xp;
+  assert.equal(plan({ kind: 'vocab', results: Array(5).fill(true), noPerfect: true })[0].xp, full - XP.perfect);
+});
+
+test('planRun(): finishing a run whose answers were all saved earlier still earns the finish bonus', () => {
+  const [e] = plan({ kind: 'vocab', results: [], earlier: 4 });
+  assert.equal(e.xp, XP.finish);
+  assert.equal(e.nTotal, 0);
+});
