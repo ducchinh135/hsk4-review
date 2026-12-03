@@ -175,7 +175,7 @@ export default function GrammarPracticePage({ scope }) {
   }
 
   return (
-    <div className="panel">
+    <div className="panel practice-room">
       {!review && <LessonTabs lesson={lesson} getMark={getMark} onSelect={selectLesson} progress={grammarProgress(getMark)} />}
       <div className="exercise-top">
         <Link to="/grammar" className="link-btn">

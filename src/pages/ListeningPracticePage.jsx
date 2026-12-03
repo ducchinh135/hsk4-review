@@ -248,7 +248,7 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
   }
 
   return (
-    <div className="panel">
+    <div className="panel practice-room">
       <div className="exercise-top">
         <Link to={hub} className="link-btn">
           ← Part {part.id.slice(1)}

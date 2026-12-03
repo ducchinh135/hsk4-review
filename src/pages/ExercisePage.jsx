@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ChoiceQuestion from '../components/ChoiceQuestion.jsx';
+import WordChoiceQuestion from '../components/WordChoiceQuestion.jsx';
 import { FILTER_LABELS } from '../components/FilterBar.jsx';
 import PinyinQuestion from '../components/PinyinQuestion.jsx';
 import { useApp } from '../context/AppContext.jsx';
@@ -118,7 +118,7 @@ export default function ExercisePage({ type }) {
         {q.type === 'pinyin' ? (
           <PinyinQuestion key={index} q={q} answered={answered} onAnswer={answer} />
         ) : (
-          <ChoiceQuestion key={index} q={q} answered={answered} onAnswer={answer} speech={speech} />
+          <WordChoiceQuestion key={index} q={q} answered={answered} onAnswer={answer} speech={speech} />
         )}
         {answered && (
           <div className={'quiz-reveal ' + (answered.ok ? 'ok' : 'bad')}>
@@ -208,7 +208,7 @@ export default function ExercisePage({ type }) {
   };
 
   return (
-    <div className="panel">
+    <div className="panel practice-room">
       <div className="exercise-top">
         <Link to="/vocab/practice" className="link-btn">
           ← Chọn dạng khác

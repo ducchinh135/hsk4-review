@@ -95,3 +95,21 @@ select.rd-blank.bad{ background:var(--bad-wash); }
   .er-foot .er-lbl{ display:none; }
   .er-board-btn{ flex:1; }
 }
+
+/* practice rooms (vocabulary, grammar, confusable words, listening, reading drills): same frame as the
+   exam room — a dark title bar, the question card, and the question board beside it on wide screens */
+.practice-room{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; align-items:start; max-width:1180px; margin:0 auto; }
+.practice-room > *{ min-width:0; }
+.practice-room > .exercise-top{ margin:0; background:var(--ink); color:#fff; padding:10px 16px; border-radius:var(--radius); box-shadow:var(--shadow); }
+.practice-room > .exercise-top .link-btn{ color:#fff; opacity:.85; text-decoration:none; background:rgba(255,255,255,.12); border-radius:8px; padding:6px 10px; }
+.practice-room > .exercise-top .link-btn:hover{ opacity:1; background:rgba(255,255,255,.22); }
+.practice-room > .exercise-top .exercise-summary{ color:#fff; opacity:.85; }
+.practice-room > .question-grid-wrap{ margin:0; }
+.practice-room .fillblank-box{ box-shadow:var(--shadow); }
+@media (min-width:1024px){
+  .practice-room{ grid-template-columns:minmax(0,1fr) 250px; }
+  .practice-room > *{ grid-column:1; }
+  .practice-room > .exercise-top{ grid-column:1 / -1; }
+  .practice-room > .question-grid-wrap{ grid-column:2; grid-row:2 / span 20; position:sticky; top:72px; max-height:calc(100vh - 90px); overflow-y:auto; }
+  .practice-room .question-grid{ grid-template-columns:repeat(5,1fr); }
+}

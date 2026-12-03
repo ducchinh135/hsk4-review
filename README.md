@@ -37,10 +37,10 @@ words that decide it are marked in the passage, and the translation opens once e
 answered. Wrong answers are marked "needs review" per question.
 
 A full-test section (Luyện đề) holds the listening (Q1-45), reading (Q46-85) and writing (Q86-100) parts of the 10
-mock tests of 汉语水平考试模拟试题集 HSK 四级 (第2版), each in two modes. **Ôn tập** (practice): a tab per
-section, every question is graded as soon as it is answered (writing: when you press the button) with the
+mock tests of 汉语水平考试模拟试题集 HSK 四级 (第2版), each in two modes, both in an exam room that shows one screen at a time (a question, or a shared word bank or
+passage) beside a question board with flags. **Ôn tập** (practice): every question is graded as soon as it is answered (writing: when you press the button) with the
 transcript, translation and explanation, and the audio of each question can be replayed. **Thi thật** (real
-exam): the 45 listening clips play once, one after the other, with the exam's answering time after each (10 s in
+exam, full screen, one section open at a time): the 45 listening clips play once, one after the other, with the exam's answering time after each (10 s in
 part 1, 17 s after), then the reading section on a 40-minute clock, then writing on a 25-minute clock; all three
 are graded at the end (listening + reading out of 85, and per section out of 100). Writing part 1 (Q86-95: put
 word groups in order, typed or tapped) is graded against every sentence the book lists; part 2 (Q96-100: a
@@ -72,13 +72,13 @@ the word "needs review"; a correct answer never changes a mark.
 | Path | Page |
 |---|---|
 | `/`, `/dashboard` | Tổng quan: continue where you left off, the word of the day, progress numbers (known words, needs review, latest real exam out of 300) and a shortcut to every section |
-| `/words` | Vocabulary list of the chosen lesson: pinyin, meaning, example sentence, marks |
-| `/review` | Flip through the lesson's cards in order or shuffled |
+| `/words` | Vocabulary of the chosen lesson as a grid of cards with search (hanzi, pinyin without tones, meaning) and a status filter; the picked word's phrases, examples and marks show beside it (a bottom sheet on phones) |
+| `/review` | A flashcard session of 20 cards from the lesson (needs review + new, needs review only, or the whole lesson), each flipped and graded Quên / Khó / Nhớ (keys Space, 1, 2, 3), then a summary |
 | `/practice` | Pick an exercise type; `/practice/meaning`, `/hanzi`, `/listen`, `/pinyin`, `/fill` run one |
-| `/grammar` | Grammar points of the chosen lesson, filtered by mark; `/grammar#1.3` opens and scrolls to a point |
+| `/grammar` | Grammar points of the chosen lesson as a searchable list, filtered by mark, with the picked point beside it; `/grammar#1.3` opens a point |
 | `/grammar/practice` | A practice run over the chosen lesson's points (under the grammar filter) |
 | `/grammar/review` | A practice run over every "needs review" grammar point (at most 30 questions) |
-| `/compare` | Confusable-word groups of the chosen letter, filtered by mark, with a search over every group; `/compare#096` opens and scrolls to a group |
+| `/compare` | Confusable-word groups of the chosen letter as a list, filtered by mark, with a search over every group and the picked group beside it; `/compare#096` opens a group |
 | `/compare/practice` | A practice run over the chosen letter's groups (under the compare filter) |
 | `/compare/review` | A practice run over every "needs review" group (at most 30 questions) |
 | `/listening/p1` | Part I hub: tips, the three question types, mixed run, review (`/listening` redirects here) |
@@ -134,7 +134,7 @@ that when `dist/` has no `404.html`; `/api/*` still goes to the Functions.
 | `functions/api/[[route]].js` | Mounts the Hono app on Cloudflare Pages Functions |
 | `migrations/` | D1 schema: `0001_init.sql` (`users`, `progress`, `attempts`), `0002_srs.sql` (`srs`, no longer used by the frontend) |
 | `tests/api.test.mjs` | Integration tests for the API |
-| `tests/dashboard.test.mjs`, `tests/quiz.test.mjs`, `tests/router.test.mjs`, `tests/grammar.test.mjs`, `tests/compare.test.mjs`, `tests/listening.test.mjs`, `tests/reading.test.mjs`, `tests/games.test.mjs`, `tests/voice.test.mjs` | Unit tests for the quiz, URL matching, grammar, confusable-words, listening, reading and games logic and data, and the choice of the browser voice (no server needed) |
+| `tests/dashboard.test.mjs`, `tests/session.test.mjs`, `tests/quiz.test.mjs`, `tests/router.test.mjs`, `tests/grammar.test.mjs`, `tests/compare.test.mjs`, `tests/listening.test.mjs`, `tests/reading.test.mjs`, `tests/games.test.mjs`, `tests/voice.test.mjs` | Unit tests for the quiz, URL matching, grammar, confusable-words, listening, reading and games logic and data, and the choice of the browser voice (no server needed) |
 
 ### Listening data and audio
 

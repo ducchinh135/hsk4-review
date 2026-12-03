@@ -183,7 +183,7 @@ function PracticeRun({ scope, letter }) {
   }
 
   return (
-    <>
+    <div className="practice-room">
       <div className="exercise-top">
         <Link to="/compare" className="link-btn">
           ← So sánh
@@ -215,6 +215,6 @@ function PracticeRun({ scope, letter }) {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
