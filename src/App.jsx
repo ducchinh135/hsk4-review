@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import AccountBar from './components/AccountBar.jsx';
 import AuthModal from './components/AuthModal.jsx';
+import BottomNav from './components/BottomNav.jsx';
 import CompareNav from './components/CompareNav.jsx';
 import GrammarNav from './components/GrammarNav.jsx';
 import ListeningNav from './components/ListeningNav.jsx';
 import NavBar from './components/NavBar.jsx';
 import ReadingNav from './components/ReadingNav.jsx';
 import Sidebar from './components/Sidebar.jsx';
+import TopBar from './components/TopBar.jsx';
 import { AppProvider, useApp } from './context/AppContext.jsx';
 import PracticeHub from './components/PracticeHub.jsx';
 import ComparePage from './pages/ComparePage.jsx';
@@ -29,7 +30,7 @@ import ReadingTipsPage from './pages/ReadingTipsPage.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
 import WordsPage from './pages/WordsPage.jsx';
 import { useRoute } from './router.jsx';
-import { PAGE_TITLES, sectionOf } from './routes.js';
+import { PAGE_TITLES, sectionOf, showsBottomNav } from './routes.js';
 
 // The study pages are remounted (via `key`) when the lesson, filter or account data changes, so
 // their lists and positions are rebuilt.
@@ -82,17 +83,15 @@ function Shell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.path]);
 
+  const login = () => setAuthMode('login');
+  const bottom = showsBottomNav(route.page);
   return (
-    <>
-      <AccountBar account={account} onLogin={() => setAuthMode('login')} />
-
-      <header>
-        <h1>📇 Thẻ Từ Vựng HSK4</h1>
-      </header>
-      <div className="layout">
-        <Sidebar page={route.page} />
+    <div className={'app' + (bottom ? ' has-bottomnav' : '')}>
+      <Sidebar page={route.page} />
+      <div className="app-main">
+        <TopBar account={account} onLogin={login} />
         <div className="content">
-          {section === 'games' || section === 'exam' ? null : section === 'grammar' ? (
+          {section === 'games' || section === 'exam' || section === 'dashboard' ? null : section === 'grammar' ? (
             <GrammarNav page={route.page} />
           ) : section === 'compare' ? (
             <CompareNav page={route.page} />
@@ -108,11 +107,10 @@ function Shell() {
           </main>
         </div>
       </div>
+      {bottom && <BottomNav page={route.page} account={account} onLogin={login} />}
 
       {authMode && <AuthModal initialMode={authMode} onClose={() => setAuthMode(null)} authenticate={account.authenticate} />}
-
-      <footer>Được biên soạn từ nội dung HSK Standard Course 4 — Bài 1–20</footer>
-    </>
+    </div>
   );
 }
 
