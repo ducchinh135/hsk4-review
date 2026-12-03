@@ -15,7 +15,7 @@ import {
   reviewPoints,
   saveGrammarFilter,
 } from '../grammar.js';
-import { LESSON_COLORS, VOCAB } from '../lessons.js';
+import { VOCAB } from '../lessons.js';
 import { Link } from '../router.jsx';
 
 // The point named by the URL hash (/grammar#1.3), if it exists.
@@ -88,7 +88,7 @@ export default function GrammarPage() {
   return (
     <div className="panel">
       <LessonTabs lesson={lesson} getMark={getMark} onSelect={pickLesson} progress={grammarProgress(getMark)} />
-      <div className="lesson-title" style={{ color: LESSON_COLORS[lesson].a }}>
+      <div className="lesson-title">
         {VOCAB[lesson].title}
       </div>
       {all.length > 0 && (

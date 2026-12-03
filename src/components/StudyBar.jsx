@@ -1,5 +1,5 @@
 import { useApp } from '../context/AppContext.jsx';
-import { LESSON_COLORS, VOCAB } from '../lessons.js';
+import { VOCAB } from '../lessons.js';
 import AudioBar from './AudioBar.jsx';
 import FilterBar from './FilterBar.jsx';
 import LessonTabs from './LessonTabs.jsx';
@@ -10,7 +10,7 @@ export default function StudyBar() {
   return (
     <>
       <LessonTabs lesson={lesson} getMark={marks.getMark} onSelect={selectLesson} />
-      <div className="lesson-title" style={{ color: LESSON_COLORS[lesson].a }}>
+      <div className="lesson-title">
         {VOCAB[lesson].title}
       </div>
       <AudioBar speech={speech} />

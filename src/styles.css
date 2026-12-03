@@ -1,33 +1,10 @@
-:root{
-  --ink:#232333; --card-radius:26px;
-}
-*{box-sizing:border-box;}
-body{
-  margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
-  background:linear-gradient(135deg,#f4f0ff 0%, #eafcff 50%, #fff5ec 100%);
-  color:var(--ink); min-height:100vh; padding-bottom:60px;
-}
-header{
-  text-align:center; padding:34px 16px 20px;
-}
-header h1{
-  font-size:clamp(28px,5vw,44px); margin:0 0 6px;
-  background:linear-gradient(90deg,#ff5e78,#3d8bff,#12b886,#ff9800);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  font-weight:900;
-}
-header p{ font-size:18px; color:#555; margin:0; }
 
 .lesson-tabs{
   display:flex; justify-content:center; gap:12px; flex-wrap:wrap; padding:0 12px 18px;
 }
-.lesson-tab{
-  border:none; cursor:pointer; padding:12px 20px; border-radius:999px;
-  font-size:18px; font-weight:800; color:#fff; box-shadow:0 6px 0 rgba(0,0,0,0.12);
-  transition:transform .12s ease; opacity:.55;
-}
-.lesson-tab:hover{ transform:translateY(-2px); }
-.lesson-tab.active{ opacity:1; transform:translateY(-3px) scale(1.04); }
+.lesson-tab{ border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; padding:8px 16px; border-radius:999px; font-size:15px; font-weight:700; }
+.lesson-tab:hover{ border-color:var(--accent); }
+.lesson-tab.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
 
 .lesson-title{
   text-align:center; font-size:clamp(20px,3.2vw,28px); font-weight:800; margin:6px 0 22px;
@@ -102,7 +79,6 @@ header p{ font-size:18px; color:#555; margin:0; }
 .fb-opt.wrong{ background:#ffe3e3; border-color:#e03131; color:#e03131; }
 .fb-score{ font-size:18px; font-weight:800; color:#555; margin-top:10px; }
 
-footer{ text-align:center; color:#999; font-size:14px; margin-top:40px; }
 
 @media (max-width:480px){
   .hanzi-big{ font-size:88px; }

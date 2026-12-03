@@ -1,8 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { useAccount } from '../hooks/useAccount.js';
 import { useMarks } from '../hooks/useMarks.js';
 import { useSpeech } from '../hooks/useSpeech.js';
-import { LESSON_COLORS, LESSON_ORDER, VOCAB } from '../lessons.js';
+import { LESSON_ORDER, VOCAB } from '../lessons.js';
 
 const FILTER_KEY = 'hsk4_filter';
 const FILTERS = ['all', 'new', 'r', 'k'];
@@ -75,14 +75,6 @@ export function AppProvider({ children }) {
     return { n: lessonWords.length, k, r, fresh: lessonWords.length - k - r };
   }, [lessonWords, marks.getMark]);
 
-  const color = LESSON_COLORS[lesson];
-  useEffect(() => {
-    const s = document.documentElement.style;
-    s.setProperty('--accent-a', color.a);
-    s.setProperty('--accent-b', color.b);
-    s.setProperty('--accent-bg', color.bg);
-    s.setProperty('--accent', color.a);
-  }, [color]);
 
   const selectLesson = (l) => {
     speech.cancel();
