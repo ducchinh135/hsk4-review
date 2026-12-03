@@ -1,0 +1,82 @@
+/* Listening and reading: tips, audio, choices, reading parts I–III. */
+.lp-tip{ text-align:left; display:flex; flex-direction:column; gap:14px; }
+.lp-tip h3{ margin:6px 0 2px; }
+.lp-tip-section{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding-top:10px; border-top:1px solid var(--line); }
+
+/* listening practice */
+.lp-audio{ display:flex; align-items:center; gap:10px; justify-content:center; margin:6px 0 4px; flex-wrap:wrap; }
+.lp-track{ flex:0 1 380px; min-width:80px; height:6px; border-radius:3px; background:var(--line); position:relative; }
+.lp-track i{ position:absolute; left:0; top:0; bottom:0; border-radius:3px; background:var(--accent); }
+.lp-time{ font-variant-numeric:tabular-nums; font-weight:700; color:var(--ink-2); }
+.lp-star{ font-size:clamp(22px,4.5vw,30px); font-weight:700; margin:14px 0 18px; text-align:center; overflow-wrap:anywhere; }
+.lp-tf{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.lp-tf .fb-opt{ min-width:150px; }
+.lp-trans{ text-align:left; margin-top:10px; background:var(--gold-wash); border-radius:var(--radius-sm); padding:10px 14px; font-weight:600; color:var(--ink); }
+.lp-trans .hz{ font-size:20px; }
+.lp-trans .py{ color:var(--ink-2); font-size:14px; }
+.lp-trans .quiz-label{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.link-btn.small{ font-size:13px; }
+
+/* listening: choice questions */
+.lp-peek{ text-align:center; margin:8px 0 0; min-height:22px; }
+.lp-peek-text{ font-size:20px; font-weight:700; }
+.lp-choices{ display:flex; flex-direction:column; gap:10px; margin:14px 0; width:100%; }
+.lp-choices .fb-opt{ width:100%; text-align:left; font-size:clamp(18px,3.8vw,24px); padding:14px 18px; }
+.lp-letter{ display:inline-block; min-width:28px; font-weight:700; opacity:.7; }
+.lp-line{ display:flex; gap:10px; align-items:flex-start; margin-top:8px; }
+.lp-speaker{ flex:0 0 auto; min-width:42px; text-align:center; font-size:12px; font-weight:700; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:3px 6px; color:var(--ink-2); }
+.lp-options{ margin-top:10px; padding-top:8px; border-top:1px dashed var(--line); display:flex; flex-direction:column; gap:4px; font-size:15px; }
+.lp-option.right{ color:var(--ok); font-weight:700; }
+
+/* Reading: 选词填空 sets */
+.rd-set{ text-align:left; }
+.rd-words{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0 14px; }
+.rd-word{ border:1px solid var(--line); background:var(--bg); cursor:pointer; padding:8px 14px; border-radius:var(--radius-sm); font-size:20px; font-weight:700; font-family:inherit; color:inherit; }
+.rd-word b{ opacity:.6; margin-right:2px; }
+.rd-word.used{ opacity:.35; }
+.rd-word:disabled{ cursor:default; }
+.rd-line{ display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--line); font-size:clamp(17px,3.6vw,21px); line-height:2; }
+.rd-line.example{ color:var(--ink-2); border-top:0; }
+.rd-num{ flex:0 0 auto; min-width:34px; font-weight:700; color:var(--ink-2); font-size:15px; line-height:2.4; }
+.rd-text-line{ overflow-wrap:anywhere; }
+.rd-blank{ display:inline-block; min-width:84px; margin:0 4px; padding:0 8px; border:0; border-bottom:3px solid var(--ink-2); border-radius:6px 6px 0 0; background:transparent; font:inherit; font-weight:700; text-align:center; cursor:pointer; color:inherit; line-height:1.6; }
+.rd-blank.sel{ border-color:var(--accent); background:var(--accent-wash); }
+.rd-blank.ok{ color:var(--ok); border-color:var(--ok); cursor:default; }
+.rd-blank.bad{ color:var(--bad); border-color:var(--bad); cursor:default; }
+.rd-fix{ color:var(--ok); }
+.rd-item-explain{ margin-top:6px; background:var(--gold-wash); border-radius:var(--radius-sm); padding:8px 12px; font-size:15px; line-height:1.6; font-weight:600; color:var(--ink); }
+.rd-item-explain .hz{ font-size:18px; white-space:pre-line; }
+.rd-item-explain .py{ color:var(--ink-2); font-size:14px; white-space:pre-line; }
+.rd-item-explain .quiz-reveal-sub{ white-space:pre-line; }
+.rd-set .quiz-reveal{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+@media (max-width:480px){ .rd-word{ font-size:17px; padding:6px 10px; } .rd-blank{ min-width:64px; } }
+.rd-tip .word-sentence-item .zh, .rd-tip .word-sentence-item .gp-pinyin, .rd-tip .word-sentence-item .vi{ white-space:pre-line; }
+.rd-note{ text-align:center; font-size:13px; font-weight:600; color:var(--ink-2); margin:-6px 0 8px; }
+
+/* Reading: 排列顺序 questions */
+.rd-slots{ display:flex; flex-direction:column; gap:8px; margin:12px 0; }
+.rd-slot{ display:block; width:100%; text-align:left; border:1px solid var(--accent); background:var(--accent-wash); border-radius:var(--radius-sm); padding:10px 14px; font:inherit; font-size:clamp(17px,3.6vw,20px); font-weight:700; color:inherit; cursor:pointer; overflow-wrap:anywhere; }
+.rd-slot.empty{ border:2px dashed var(--line); background:transparent; color:var(--ink-2); cursor:default; font-size:15px; }
+.rd-pool{ display:flex; flex-direction:column; gap:8px; margin:6px 0 4px; }
+.rd-sent{ display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--bg); border-radius:var(--radius-sm); padding:10px 14px; font:inherit; font-size:clamp(17px,3.6vw,20px); font-weight:700; color:inherit; cursor:pointer; overflow-wrap:anywhere; }
+.rd-letter{ display:inline-block; min-width:24px; opacity:.6; }
+.rd-para{ font-size:clamp(18px,3.8vw,22px); line-height:1.9; margin:12px 0; overflow-wrap:anywhere; }
+.rd-clue{ background:var(--gold-wash); color:inherit; border-radius:4px; padding:0 2px; font-weight:700; }
+.rd-sent-explain{ margin-bottom:6px; }
+.rd-sent-explain .py{ margin-left:4px; }
+
+/* Reading: 阅读理解 passages */
+.rd-passage-tools{ display:flex; gap:14px; justify-content:flex-end; margin:4px 0 6px; }
+.rd-passage-tools .link-btn:disabled{ opacity:.4; cursor:default; text-decoration:none; }
+.rd-passage{ background:var(--bg); border-radius:var(--radius-sm); padding:12px 16px; text-align:left; }
+.rd-passage .hz{ font-size:clamp(18px,3.8vw,21px); line-height:1.9; overflow-wrap:anywhere; }
+.rd-passage .py{ color:var(--ink-2); font-size:14px; line-height:1.6; margin-top:8px; }
+.rd-passage .vi{ font-size:15px; font-weight:600; color:var(--ink-2); line-height:1.6; margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); }
+.rd-q{ margin-top:16px; text-align:left; }
+.rd-q-text{ font-size:clamp(17px,3.6vw,20px); font-weight:700; }
+.rd-q .lp-trans .py{ display:block; }
+.rd-q .lp-option .py{ display:inline; }
+.rd-q .quiz-reveal{ display:block; }
+
+.lp-tip{ max-width:72ch; margin:0 auto; }
+.rd-word:hover,.rd-sent:hover,.order-tile:hover{ border-color:var(--accent); }

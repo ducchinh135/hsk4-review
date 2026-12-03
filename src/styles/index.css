@@ -3,5 +3,7 @@
 @import './shell.css';
 @import './components.css';
 @import './vocab.css';
+@import './grammar.css';
+@import './skills.css';
 @import './dashboard.css';
 @import '../styles.css';
