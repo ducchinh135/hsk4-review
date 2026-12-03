@@ -11,14 +11,19 @@ import { Link } from '../router.jsx';
 const TYPE_LABEL = Object.fromEntries(QUIZ_TYPES);
 
 // One practice run of a single exercise type with all questions of the lesson and a numbered grid to jump between questions.
-export default function ExercisePage({ type }) {
-  const { lesson, filter, words, lessonWords, marks, speech, progress } = useApp();
+// `review`: the mistakes notebook's run instead, over the words marked "needs review" (at most 30 questions).
+export default function ExercisePage({ type, review = false }) {
+  const app = useApp();
+  const { lesson, filter, marks, speech, progress } = app;
+  const [reviewWords] = useState(() => ALL_WORDS.filter((w) => marks.getMark(w[0]) === 'r'));
+  const words = review ? reviewWords : app.words;
+  const lessonWords = review ? ALL_WORDS : app.lessonWords;
   const { getMark, setMark } = marks;
   const canSpeak = speech.supported;
 
   // state: { questions, index, answers: { [i]: { given, ok, result, hanzi, type } }, showDone }
   const fresh = (pool) => ({
-    questions: buildQuiz(pool, { types: [type], count: 'all' }, lessonWords, ALL_WORDS, { canSpeak }),
+    questions: buildQuiz(pool, { types: [type], count: review ? 30 : 'all', scope: review ? 'core' : 'all' }, lessonWords, ALL_WORDS, { canSpeak }),
     index: 0,
     answers: {},
     showDone: false,
@@ -44,9 +49,11 @@ export default function ExercisePage({ type }) {
   const answeredCount = answerList.length;
   const score = answerList.filter((r) => r.ok).length;
 
+  const backTo = review ? '/mistakes' : '/vocab/practice';
+  const backLabel = review ? '← Sổ lỗi sai' : '← Chọn dạng khác';
   const back = (
-    <Link to="/vocab/practice" className="btn secondary">
-      ← Chọn dạng khác
+    <Link to={backTo} className="btn secondary">
+      {backLabel}
     </Link>
   );
 
@@ -217,11 +224,11 @@ export default function ExercisePage({ type }) {
   return (
     <div className="panel practice-room">
       <div className="exercise-top">
-        <Link to="/vocab/practice" className="link-btn">
-          ← Chọn dạng khác
+        <Link to={backTo} className="link-btn">
+          {backLabel}
         </Link>
         <span className="exercise-summary">
-          {TYPE_LABEL[type]} · {LESSON_LABELS[lesson]} · {FILTER_LABELS[filter]} · {words.length} từ · {n} câu
+          {review ? `Ôn từ cần ôn · ${TYPE_LABEL[type]} · ${words.length} từ · ${n} câu` : `${TYPE_LABEL[type]} · ${LESSON_LABELS[lesson]} · ${FILTER_LABELS[filter]} · ${words.length} từ · ${n} câu`}
         </span>
       </div>
       {body}

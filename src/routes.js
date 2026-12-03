@@ -13,6 +13,7 @@ export const SECTIONS = [
   { id: 'listening', path: '/listening/p1', label: '🎧 Nghe hiểu', group: 'Kỹ năng' },
   { id: 'reading', path: '/reading/p1', label: '📄 Đọc hiểu', group: 'Kỹ năng' },
   { id: 'exam', path: '/exam', label: '📝 Luyện đề', group: 'Thi' },
+  { id: 'mistakes', path: '/mistakes', label: '📕 Sổ lỗi sai', group: 'Thi' },
   { id: 'games', path: '/games', label: '🎮 Game phản xạ', group: 'Khác' },
   { id: 'tree', path: '/tree', label: '🌳 Cây chữ Hán', group: 'Tôi' },
   { id: 'badges', path: '/badges', label: '🏅 Huy hiệu', group: 'Tôi' },
@@ -29,12 +30,13 @@ export const BOTTOM_TABS = [
   { id: 'dashboard', path: '/dashboard', icon: '🏠', label: 'Tổng quan' },
   { id: 'learn', icon: '📚', label: 'Học' },
   { id: 'exam', path: '/exam', icon: '📝', label: 'Phòng thi' },
+  { id: 'mistakes', path: '/mistakes', icon: '📕', label: 'Sổ lỗi' },
   { id: 'me', icon: '👤', label: 'Tôi' },
 ];
 // Sections listed in the "Học" sheet.
 export const LEARN_SECTIONS = ['vocab', 'grammar', 'compare', 'listening', 'reading', 'games'];
 
-export const bottomTabOf = (page) => (page === 'dashboard' ? 'dashboard' : page.startsWith('exam') ? 'exam' : SINGLE.includes(page) ? 'me' : 'learn');
+export const bottomTabOf = (page) => (page === 'dashboard' ? 'dashboard' : page.startsWith('mistakes') ? 'mistakes' : page.startsWith('exam') ? 'exam' : SINGLE.includes(page) ? 'me' : 'learn');
 // Full-screen or timed pages where a tap on the bar would ruin the run.
 export const showsBottomNav = (page) => page !== 'game-meteor' && page !== 'exam-real';
 // The real exam room takes the whole screen: no sidebar or top bar to tap out of a timed run.
@@ -63,6 +65,8 @@ export const COMPARE_PAGES = [
 
 export const PAGE_TITLES = {
   dashboard: 'Tổng quan',
+  mistakes: 'Sổ lỗi sai',
+  'mistakes-vocab': 'Ôn từ cần ôn',
   tree: 'Cây chữ Hán',
   badges: 'Huy hiệu',
   settings: 'Cài đặt',
@@ -95,7 +99,7 @@ export const PAGE_TITLES = {
 };
 
 export const sectionOf = (page) =>
-  page === 'dashboard' || SINGLE.includes(page) ? page : page.startsWith('game') ? 'games' : page.startsWith('exam') ? 'exam' : page.startsWith('reading') ? 'reading' : page.startsWith('listening') ? 'listening' : page.startsWith('compare') ? 'compare' : page.startsWith('grammar') ? 'grammar' : 'vocab';
+  page === 'dashboard' || SINGLE.includes(page) ? page : page.startsWith('mistakes') ? 'mistakes' : page.startsWith('game') ? 'games' : page.startsWith('exam') ? 'exam' : page.startsWith('reading') ? 'reading' : page.startsWith('listening') ? 'listening' : page.startsWith('compare') ? 'compare' : page.startsWith('grammar') ? 'grammar' : 'vocab';
 
 const EXERCISE_TYPES = QUIZ_TYPES.map(([t]) => t);
 const SIMPLE = ['words', 'review'];
@@ -167,6 +171,7 @@ function matchParts(section, findPart, parts) {
 export function matchRoute(pathname) {
   const parts = String(pathname).split('/').filter(Boolean);
   if (!parts.length || parts[0] === 'dashboard') return { page: 'dashboard', params: {}, path: '/dashboard' };
+  if (parts[0] === 'mistakes') return parts[1] === 'vocab' && !parts[2] ? { page: 'mistakes-vocab', params: {}, path: '/mistakes/vocab' } : { page: 'mistakes', params: {}, path: '/mistakes' };
   if (SINGLE.includes(parts[0])) return { page: parts[0], params: {}, path: '/' + parts[0] };
   if (parts[0] === 'listening') return matchParts('listening', partById, parts.slice(1));
   if (parts[0] === 'reading') return matchParts('reading', readingPartById, parts.slice(1));

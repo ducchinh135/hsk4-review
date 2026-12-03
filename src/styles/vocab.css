@@ -163,3 +163,13 @@ kbd{font:inherit; font-size:11px; border:1px solid currentColor; border-radius:4
 .detail-box .cp-tip{margin-top:10px;}
 @media (min-width:1024px){ .split.wide-side{grid-template-columns:minmax(0,1fr) 460px;} }
 .list-page .letter-tabs{margin-bottom:10px;}
+
+/* mistakes notebook */
+.mistakes-page{max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:14px;}
+.mistakes-head{padding:16px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+.mistakes-total{font-size:34px; font-weight:800; color:var(--accent); line-height:1;}
+.mistakes-help{flex:1; min-width:200px; margin:0; font-size:14px;}
+.mistakes-tabs{justify-content:flex-start;}
+.item-card.mistake{cursor:default;}
+.mistake-link{text-decoration:none; color:inherit;}
+.mistake-link:hover .item-title{color:var(--accent);}

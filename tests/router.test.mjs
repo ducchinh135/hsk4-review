@@ -87,7 +87,7 @@ test('matchRoute() sends an unknown or over-long practice path to /vocab/practic
 
 test('PAGES and SECTIONS list the navigation entries in order', () => {
   assert.deepEqual(PAGES.map((p) => p.path), ['/vocab/words', '/vocab/review', '/vocab/practice']);
-  assert.deepEqual(SECTIONS.map((s) => s.id), ['dashboard', 'vocab', 'grammar', 'compare', 'listening', 'reading', 'exam', 'games', 'tree', 'badges', 'settings']);
+  assert.deepEqual(SECTIONS.map((s) => s.id), ['dashboard', 'vocab', 'grammar', 'compare', 'listening', 'reading', 'exam', 'mistakes', 'games', 'tree', 'badges', 'settings']);
   for (const s of SECTIONS) assert.equal(matchRoute(s.path).path, s.path);
 });
 
@@ -224,7 +224,7 @@ test('the old root-level vocabulary URLs still work', () => {
 test('sections carry their sidebar group', () => {
   assert.deepEqual(SECTIONS.map((s) => [s.id, s.group]), [
     ['dashboard', null], ['vocab', 'Học'], ['grammar', 'Học'], ['compare', 'Học'],
-    ['listening', 'Kỹ năng'], ['reading', 'Kỹ năng'], ['exam', 'Thi'], ['games', 'Khác'],
+    ['listening', 'Kỹ năng'], ['reading', 'Kỹ năng'], ['exam', 'Thi'], ['mistakes', 'Thi'], ['games', 'Khác'],
     ['tree', 'Tôi'], ['badges', 'Tôi'], ['settings', 'Tôi'],
   ]);
   for (const s of SECTIONS) assert.ok(s.group === null || SECTION_GROUPS.includes(s.group));
@@ -259,4 +259,14 @@ test('the motivation pages: /tree, /badges and /settings, in the "Tôi" sidebar 
   assert.deepEqual(matchRoute('/tree/x'), { page: 'tree', params: {}, path: '/tree' });
   for (const p of ['tree', 'badges', 'settings']) assert.equal(isResumable(p), false, 'not offered as "Tiếp tục"');
   assert.equal(bottomTabOf('tree'), 'me');
+});
+
+test('the mistakes notebook: /mistakes and its vocabulary run, a bottom-bar tab, a sidebar entry', () => {
+  assert.deepEqual(matchRoute('/mistakes'), { page: 'mistakes', params: {}, path: '/mistakes' });
+  assert.deepEqual(matchRoute('/mistakes/vocab'), { page: 'mistakes-vocab', params: {}, path: '/mistakes/vocab' });
+  assert.deepEqual(matchRoute('/mistakes/zzz'), { page: 'mistakes', params: {}, path: '/mistakes' });
+  assert.equal(sectionOf('mistakes-vocab'), 'mistakes');
+  assert.equal(SECTIONS.find((s) => s.id === 'mistakes').group, 'Thi');
+  assert.equal(bottomTabOf('mistakes'), 'mistakes');
+  assert.ok(PAGE_TITLES.mistakes && PAGE_TITLES['mistakes-vocab']);
 });
