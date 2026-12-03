@@ -71,6 +71,7 @@ the word "needs review"; a correct answer never changes a mark.
 
 | Path | Page |
 |---|---|
+| `/`, `/dashboard` | Tổng quan: continue where you left off, the word of the day, progress numbers (known words, needs review, latest real exam out of 300) and a shortcut to every section |
 | `/words` | Vocabulary list of the chosen lesson: pinyin, meaning, example sentence, marks |
 | `/review` | Flip through the lesson's cards in order or shuffled |
 | `/practice` | Pick an exercise type; `/practice/meaning`, `/hanzi`, `/listen`, `/pinyin`, `/fill` run one |
@@ -105,7 +106,11 @@ that when `dist/` has no `404.html`; `/api/*` still goes to the Functions.
 
 | Path | What |
 |---|---|
-| `index.html`, `src/` | Vite + React frontend (`App.jsx`, `pages/`, `components/`, `hooks/`, `styles.css`) |
+| `index.html`, `src/` | Vite + React frontend (`App.jsx`, `pages/`, `components/`, `hooks/`, `styles/`) |
+| `src/styles/` | The "Son đỏ & giấy kem" look: `tokens.css` (colours, fonts, radii — every colour comes from here), `base.css`, `shell.css` (sidebar, top bar, phone bottom bar and sheets), `components.css` (shared tabs, chips, quiz options, modal), then one file per area (`vocab`, `grammar`, `skills`, `dashboard`, `games`, `exam`), all imported by `index.css` |
+| `src/components/Sidebar.jsx`, `TopBar.jsx`, `BottomNav.jsx`, `Sheet.jsx`, `AccountBlock.jsx` | The navigation shell: grouped sidebar (≥ 768px, icons only below 1024px), sticky top bar with the account, and on phones a bottom bar whose "Học" and "Tôi" tabs open sheets |
+| `src/day.js` | `studyDay()`: the learner's day number, starting at 4am local time |
+| `src/dashboard.js` | Dashboard numbers from the marks and attempts (`markSummary`, `wordOfDay`, `sectionProgress`) and the remembered last page |
 | `src/routes.js`, `src/router.jsx` | URL → page matching (pure, unit-tested) and the History API router (`useRoute`, `Link`) |
 | `src/context/AppContext.jsx` | `AppProvider` / `useApp()`: marks, speech, account sync, chosen lesson and filter |
 | `src/quiz.js` | Quiz question building, pinyin normalisation and checking |
@@ -129,7 +134,7 @@ that when `dist/` has no `404.html`; `/api/*` still goes to the Functions.
 | `functions/api/[[route]].js` | Mounts the Hono app on Cloudflare Pages Functions |
 | `migrations/` | D1 schema: `0001_init.sql` (`users`, `progress`, `attempts`), `0002_srs.sql` (`srs`, no longer used by the frontend) |
 | `tests/api.test.mjs` | Integration tests for the API |
-| `tests/quiz.test.mjs`, `tests/router.test.mjs`, `tests/grammar.test.mjs`, `tests/compare.test.mjs`, `tests/listening.test.mjs`, `tests/reading.test.mjs`, `tests/games.test.mjs`, `tests/voice.test.mjs` | Unit tests for the quiz, URL matching, grammar, confusable-words, listening, reading and games logic and data, and the choice of the browser voice (no server needed) |
+| `tests/dashboard.test.mjs`, `tests/quiz.test.mjs`, `tests/router.test.mjs`, `tests/grammar.test.mjs`, `tests/compare.test.mjs`, `tests/listening.test.mjs`, `tests/reading.test.mjs`, `tests/games.test.mjs`, `tests/voice.test.mjs` | Unit tests for the quiz, URL matching, grammar, confusable-words, listening, reading and games logic and data, and the choice of the browser voice (no server needed) |
 
 ### Listening data and audio
 
