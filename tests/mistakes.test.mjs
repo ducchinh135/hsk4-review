@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PAIR_BY_ID } from '../src/compare.js';
-import { TESTS } from '../src/exam.js';
+import { TESTS, sectionQuestions, testByNo } from '../src/exam.js';
 import { ALL_WORDS } from '../src/lessons.js';
 import { EXAM_FILTERS, MISTAKE_KINDS, examCovers, filterTests, mistakesOf } from '../src/mistakes.js';
 
@@ -59,4 +59,26 @@ test('filterTests(): all, Hanban, the book, not done yet', () => {
   assert.ok(filterTests(TESTS, 'hanban', covers).every((t) => t.source === 'hanban'));
   assert.ok(filterTests(TESTS, 'book', covers).every((t) => t.source === 'book'));
   assert.ok(!filterTests(TESTS, 'todo', covers).some((t) => t.test === 1));
+});
+
+test('mistakesOf(): an exam question links to the latest attempt where it was wrong', () => {
+  const q = sectionQuestions(testByNo(3), 'reading').find((x) => x.no === 70);
+  const wrong = (q.answer + 1) % q.options.length;
+  const m = mistakesOf(r(['x:3:70']), [
+    { id: 'wrong', test: 3, mode: 'real', at: 1, answers: { 70: wrong } },
+    { id: 'right', test: 3, mode: 'real', at: 2, answers: { 70: q.answer } },
+  ]);
+  assert.equal(m.exam[0].link, '/exam/review/wrong#q70');
+});
+
+test('mistakesOf(): reading passage questions start with the passage, so they tell apart', () => {
+  const m = mistakesOf(r(['r:p3-001.1', 'r:p3-002.1']), []);
+  assert.notEqual(m.reading[0].title, m.reading[1].title);
+});
+
+test('examCovers(): a legacy best-score stub does not count as an attempt; pass is kept', () => {
+  const legacy = { test: 7, mode: 'real', legacy: true, scores: { listening: { score: 30, total: 45 }, reading: { score: 30, total: 40 } } };
+  const covers = examCovers([legacy, { test: 7, mode: 'real', legacy: true, bestTotal: 70, scores: null }]);
+  assert.equal(covers[7].count, 1);
+  assert.equal(covers[7].pass, true);
 });

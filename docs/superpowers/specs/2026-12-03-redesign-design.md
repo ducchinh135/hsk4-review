@@ -446,6 +446,7 @@ Gom mọi mục có dấu **"cần ôn" (`r`)** về một chỗ, chia tab theo 
   vựng, ngữ pháp, từ dễ nhầm, nghe, đọc). Builder có thể làm ở dạng đơn giản nhất: chạy lần lượt từng loại,
   dùng lại component câu hỏi hiện có.
 - Dữ liệu chỉ đọc từ dấu đánh dấu hiện có, **không cần bảng mới**.
+- **Đã làm (2026-12-04):** bản đầu thay "Ôn trộn 20 mục" bằng nút **Ôn ngay** mở lượt ôn của loại có nhiều mục nhất (dạng đơn giản nhất mà mục này cho phép). Lượt trộn nhiều loại để sau.
 
 ## 8. Phần 4: Tra từ toàn web
 

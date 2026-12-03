@@ -51,7 +51,7 @@ export default function MistakesPage() {
       : tab === 'reading'
         ? partRuns(items, READING_PARTS, 'reading')
         : kind.retry && items.length
-          ? [{ to: kind.retry, label: `Làm lại ${Math.min(items.length, 30)} mục` }]
+          ? [{ to: kind.retry, label: `Làm lại (${items.length} mục)` }]
           : [];
   const biggest = [...MISTAKE_KINDS].filter((k) => k.id !== 'exam').sort((a, b) => all[b.id].length - all[a.id].length)[0];
 
@@ -62,7 +62,7 @@ export default function MistakesPage() {
           <div className="mistakes-total">{total}</div>
           <div className="muted">mục đang cần ôn</div>
         </div>
-        <p className="muted mistakes-help">Mỗi câu làm sai ở mọi phần đều được ghi vào đây. Làm lại cho đúng, hoặc bấm “Đã hiểu” khi đã nắm.</p>
+        <p className="muted mistakes-help">Mỗi câu làm sai ở mọi phần đều được ghi vào đây. Làm lại để ôn, rồi bấm “Đã hiểu” khi đã nắm để bỏ khỏi sổ.</p>
         {all[biggest.id].length > 0 && (
           <Link to={biggest.id === 'listening' || biggest.id === 'reading' ? partRuns(all[biggest.id], biggest.id === 'listening' ? LISTENING_PARTS : READING_PARTS, biggest.id)[0].to : biggest.retry} className="btn">
             ▶ Ôn ngay: {biggest.label} ({all[biggest.id].length})

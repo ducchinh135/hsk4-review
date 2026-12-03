@@ -1,11 +1,11 @@
 // The mistakes notebook (every item marked "needs review", by kind) and the exam list's covers. Pure
 // functions over the marks and exam attempts (no React), unit-tested in tests/mistakes.test.mjs.
 import { PAIR_BY_ID, pairTitle } from './compare.js';
-import { TESTS, score300, testByNo, testName } from './exam.js';
+import { TESTS, isRight, score300, sectionQuestions, testByNo, testName } from './exam.js';
 import { POINT_BY_ID } from './grammar.js';
 import { WORD_BY_HANZI } from './lessons.js';
 import { QUESTION_BY_ID, promptOf, partById as listeningPart } from './listening.js';
-import { PARTS as READING_PARTS, unitsOf } from './reading.js';
+import { PARTS as READING_PARTS, numbered, questionLabel, unitsOf } from './reading.js';
 
 export const MISTAKE_KINDS = [
   { id: 'vocab', label: 'Từ vựng', icon: '📚', retry: '/mistakes/vocab' },
@@ -30,7 +30,7 @@ function readingItem(key) {
   if (part.format === 'read') {
     const q = unit.questions[Number(n) - 1];
     if (!q) return null;
-    title = q.text;
+    title = questionLabel(numbered(unit), { ...q, n: Number(n) });
   } else if (part.format === 'order') title = unit.sentences.join(' / ');
   else title = unit.items.map((it) => it.text).join(' · ');
   return { key, title: cut(title), sub: `Đọc ${part.id.toUpperCase()} · ${unitId}${n ? ' câu ' + n : ''}`, link: `/reading/${part.id}/review` };
@@ -41,10 +41,14 @@ function examItem(key, attempts) {
   const test = testByNo(t);
   if (!test || !/^\d+$/.test(no)) return null;
   const n = Number(no);
-  // the latest attempt that answered it, else the latest real exam of the test (a blank there was graded wrong)
+  // the latest attempt where it was wrong, else the latest that answered it, else the latest real exam
+  // of the test (a blank there was graded wrong)
+  const q = ['listening', 'reading', 'writing'].flatMap((sec) => sectionQuestions(test, sec)).find((x) => x.no === n);
   const newest = (list) => list.reduce((best, a) => (!best || (a.at || 0) > (best.at || 0) ? a : best), null);
   const mine = attempts.filter((a) => a.test === test.test && !a.legacy && a.answers);
-  const latest = newest(mine.filter((a) => a.answers[n] !== undefined)) || newest(mine.filter((a) => a.mode === 'real'));
+  const answered = mine.filter((a) => a.answers[n] !== undefined);
+  const latest =
+    newest(answered.filter((a) => q && q.kind !== 'free' && !isRight(q, a.answers[n]))) || newest(answered) || newest(mine.filter((a) => a.mode === 'real'));
   const section = n <= 45 ? 'Nghe' : n <= 85 ? 'Đọc' : 'Viết';
   return { key, title: `${testName(test)} · câu ${n}`, sub: `Phần ${section}`, link: latest ? `/exam/review/${latest.id}#q${n}` : `/exam/${test.test}/study`, test: test.test, no: n };
 }
@@ -84,14 +88,17 @@ export function mistakesOf(allMarks, attempts = []) {
   return out;
 }
 
-// { [test]: { count, best } }: attempts of each test, and its best real-exam score out of 300 (null if none).
+// { [test]: { count, best, pass } }: attempts of each test, its best real-exam score out of 300 (null if
+// none) and whether a real exam passed (an old attempt without writing passes at 120/200).
 export function examCovers(attempts) {
   const out = {};
   for (const a of attempts || []) {
-    const c = (out[a.test] ||= { count: 0, best: null });
+    if (a.bestTotal !== undefined && !a.scores) continue; // an old best-score record, not an attempt
+    const c = (out[a.test] ||= { count: 0, best: null, pass: false });
     c.count++;
     const s = a.mode === 'real' ? score300(a) : null;
     if (s && (c.best === null || s.total > c.best)) c.best = s.total;
+    if (s && s.pass) c.pass = true;
   }
   return out;
 }

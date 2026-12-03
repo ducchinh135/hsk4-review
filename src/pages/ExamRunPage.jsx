@@ -413,8 +413,8 @@ function ExamRun({ test: testNo, mode, attempt }) {
   } else if (real && phase === 'writing') {
     action = (
       <button type="button" className="er-action" onClick={() => {
-          const left = 100 - done('listening') - done('reading') - done('writing');
-          if (!left || window.confirm(`Còn ${left} câu chưa làm (Viết: ${COUNT.writing - done('writing')}). Nộp bài?`)) finish();
+          const blank = 100 - done('listening') - done('reading') - done('writing');
+          if (!blank || window.confirm(`Còn ${blank} câu chưa làm (Viết: ${COUNT.writing - done('writing')}). Nộp bài?`)) finish();
         }}>
         Nộp bài
       </button>

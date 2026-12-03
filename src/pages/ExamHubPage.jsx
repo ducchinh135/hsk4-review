@@ -115,7 +115,7 @@ export default function ExamHubPage() {
                 {c ? (
                   <>
                     <span>{c.count} lần làm</span>
-                    {c.best !== null && <b className={c.best >= 180 ? 'pass' : ''}>{c.best}/300</b>}
+                    {c.best !== null && <b className={c.pass ? 'pass' : ''}>{c.best}/300</b>}
                   </>
                 ) : (
                   <span>Chưa làm</span>
