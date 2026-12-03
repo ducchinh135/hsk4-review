@@ -11,6 +11,7 @@ import TopBar from './components/TopBar.jsx';
 import { AppProvider, useApp } from './context/AppContext.jsx';
 import PracticeHub from './components/PracticeHub.jsx';
 import ComparePage from './pages/ComparePage.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
 import ComparePracticePage from './pages/ComparePracticePage.jsx';
 import ExamHubPage from './pages/ExamHubPage.jsx';
 import ExamHistoryPage from './pages/ExamHistoryPage.jsx';
@@ -30,11 +31,13 @@ import ReadingTipsPage from './pages/ReadingTipsPage.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
 import WordsPage from './pages/WordsPage.jsx';
 import { useRoute } from './router.jsx';
-import { PAGE_TITLES, sectionOf, showsBottomNav } from './routes.js';
+import { PAGE_TITLES, isResumable, sectionOf, showsBottomNav } from './routes.js';
+import { saveLastPage } from './dashboard.js';
 
 // The study pages are remounted (via `key`) when the lesson, filter or account data changes, so
 // their lists and positions are rebuilt.
 function Page({ route, viewVersion }) {
+  if (route.page === 'dashboard') return <DashboardPage key={viewVersion} />;
   if (route.page === 'exam') return <ExamHubPage key={viewVersion} />;
   if (route.page === 'exam-history') return <ExamHistoryPage key={viewVersion} />;
   if (route.page === 'exam-review') return <ExamRunPage key={'review:' + route.params.id} attemptId={route.params.id} />;
@@ -79,6 +82,7 @@ function Shell() {
   useEffect(() => {
     speech.cancel();
     document.title = `${PAGE_TITLES[route.page]} · HSK4`;
+    if (isResumable(route.page)) saveLastPage({ path: route.path, title: PAGE_TITLES[route.page] });
     // only when the page changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.path]);
