@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { clearActivity, eventsToPush, loadActivity, markSent, mergeServerSummary, mergeServerToday, subscribeActivity, updateActivity } from '../activity.js';
+import { studyDay } from '../day.js';
 import { attemptsToPush, clearAttempts, mergeServerAttempts, subscribeAttempts } from '../exam.js';
+import { clearSettings, loadSettings, mergeServerSettings, saveSeen, subscribeSettings } from '../settings.js';
 
 async function api(method, path, body) {
   const res = await fetch(path, {
@@ -72,6 +75,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
         if (!userRef.current) return false;
         if (e.ok && e.data && Array.isArray(e.data.attempts)) mergeServerAttempts(e.data.attempts);
         else if (e.status !== 404) throw new Error('exam-sync ' + e.status);
+        if (!(await syncProgress())) return false;
         if (first) deps.current.onReplaced();
         say('☁ Đã đồng bộ');
         clearTimeout(retry.current);
@@ -90,6 +94,29 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
     return run.current;
   };
 
+  // XP events (in batches until the queue is empty), today's events from other devices, and settings.
+  // Resolves false when logged out meanwhile; throws on a server error.
+  const syncProgress = async () => {
+    for (let round = 0; round < 20; round++) {
+      const batch = eventsToPush(loadActivity());
+      const a = await api('POST', '/api/activity', { events: batch });
+      if (!userRef.current) return false;
+      if (a.status === 404) return true; // an older server without Part 2
+      if (!a.ok || !a.data) throw new Error('activity ' + a.status);
+      updateActivity((st) => mergeServerSummary(markSent(st, batch.map((x) => x.id)), a.data), true);
+      if (batch.length < 200) break;
+    }
+    const day = studyDay();
+    const t = await api('GET', `/api/activity/today?day=${day}`);
+    if (!userRef.current) return false;
+    if (t.ok && t.data && Array.isArray(t.data.events)) updateActivity((st) => mergeServerToday(st, day, t.data.events), true);
+    const local = loadSettings();
+    const st = local.updatedAt ? await api('PUT', '/api/settings', local) : await api('GET', '/api/settings');
+    if (!userRef.current) return false;
+    if (st.ok && st.data) mergeServerSettings(st.data);
+    return true;
+  };
+
   // Debounced push after a local edit.
   const scheduleSync = useCallback(() => {
     if (!userRef.current) return;
@@ -100,6 +127,9 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
 
   // a practice or exam attempt saved or deleted here is pushed like any other local edit
   useEffect(() => subscribeAttempts((fromServer) => !fromServer && scheduleSync()), [scheduleSync]);
+  // so is a new XP event or a settings change
+  useEffect(() => subscribeActivity((fromServer) => !fromServer && scheduleSync()), [scheduleSync]);
+  useEffect(() => subscribeSettings((fromServer) => !fromServer && scheduleSync()), [scheduleSync]);
 
   useEffect(() => {
     let cancelled = false;
@@ -163,6 +193,9 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
     say('');
     deps.current.clearMarks(); // do not leave this account's progress on a shared browser
     clearAttempts();
+    clearActivity();
+    clearSettings();
+    saveSeen({ badges: [], level: 0, started: false });
     deps.current.onReplaced();
   }, []);
 
