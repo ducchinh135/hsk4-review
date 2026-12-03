@@ -1,0 +1,59 @@
+const MARKS = [
+  ['k', '✅ Đã thuộc'],
+  ['r', '🔁 Cần ôn'],
+];
+
+// Everything about one word: pinyin, meaning, marks, phrases and example sentences.
+export default function WordDetail({ word, mark, onMark, speech }) {
+  const [hanzi, pinyin, meaning, zh, vi, phrases = [], extraSentences = []] = word;
+  const id = 'wd-' + hanzi;
+  const speaking = (x) => (speech.speakingId === x ? ' speaking' : '');
+  const sentences = [[zh, vi], ...extraSentences].filter(([s]) => s);
+  return (
+    <div className="word-detail-box">
+      <div className="wd-head">
+        <div className="wd-hanzi">{hanzi}</div>
+        {speech.supported && (
+          <button type="button" className={'speak-btn mini' + speaking(id)} aria-label={'Nghe ' + hanzi} onClick={() => speech.speak(hanzi, id)}>
+            🔊
+          </button>
+        )}
+      </div>
+      <div className="wd-pinyin">{pinyin}</div>
+      <div className="wd-meaning">{meaning}</div>
+      <div className="wd-marks">
+        {MARKS.map(([s, label]) => (
+          <button key={s} type="button" className={'mark-btn' + (mark === s ? ' active' : '')} data-s={s} onClick={() => onMark(s)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {phrases.length > 0 && (
+        <>
+          <div className="wd-label">Cụm từ</div>
+          <div className="word-phrases">
+            {phrases.map(([ph, py, m], i) => (
+              <button key={ph} type="button" className={'phrase-chip' + speaking(id + 'p' + i)} onClick={() => speech.supported && speech.speak(ph, id + 'p' + i)}>
+                <b>{ph}</b> ({py}) — {m}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {sentences.length > 0 && <div className="wd-label">Ví dụ</div>}
+      {sentences.map(([sZh, sVi], i) => (
+        <div key={i} className="wd-sentence">
+          <div className="zh">
+            {sZh}{' '}
+            {speech.supported && (
+              <button type="button" className={'link-btn' + speaking(id + 's' + i)} aria-label="Nghe câu" onClick={() => speech.speak(sZh, id + 's' + i)}>
+                🔊
+              </button>
+            )}
+          </div>
+          <div className="vi">{sVi}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
