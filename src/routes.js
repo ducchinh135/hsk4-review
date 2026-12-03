@@ -32,6 +32,8 @@ export const LEARN_SECTIONS = ['vocab', 'grammar', 'compare', 'listening', 'read
 export const bottomTabOf = (page) => (page === 'dashboard' ? 'dashboard' : page.startsWith('exam') ? 'exam' : 'learn');
 // Full-screen or timed pages where a tap on the bar would ruin the run.
 export const showsBottomNav = (page) => page !== 'game-meteor' && page !== 'exam-real';
+// The real exam room takes the whole screen: no sidebar or top bar to tap out of a timed run.
+export const showsShell = (page) => page !== 'exam-real';
 // Pages worth offering as "Tiếp tục" on the dashboard.
 export const isResumable = (page) => page !== 'dashboard';
 

@@ -106,6 +106,19 @@ export function writingOf(test) {
 
 export const sectionQuestions = (test, section) => (section === 'listening' ? listeningOf(test) : section === 'writing' ? writingOf(test) : questionsOf(test));
 
+// The exam room shows one screen at a time: a single question, or the questions that share a word bank
+// (reading part 1) or a passage (reading part 3). Each screen is the list of its question numbers.
+export function screensOf(test, section) {
+  const out = [];
+  for (const q of sectionQuestions(test, section)) {
+    const group = q.set || q.passage;
+    const last = out[out.length - 1];
+    if (group && last && last.group === group) last.nos.push(q.no);
+    else out.push({ group, nos: [q.no] });
+  }
+  return out.map((s) => s.nos);
+}
+
 // A typed sentence without spaces and punctuation, so that 你最好换一个密码 and "你最好 换一个密码。" match.
 export const normalizeSentence = (s) => String(s || '').replace(/[\s\u3000，。？！、；：“”‘’（）《》…—·,.?!;:'"()-]/g, '');
 // Number of Chinese characters in a text (the word count shown under a writing box).

@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ListeningPaper, ReadingPaper, WritingPaper } from '../components/ExamPaper.jsx';
+import ExamNav from '../components/ExamNav.jsx';
+import Sheet from '../components/Sheet.jsx';
+import { useMedia } from '../hooks/useMedia.js';
 import { useApp } from '../context/AppContext.jsx';
-import { EXAM_MINUTES, SECTIONS, SECTION_NAME, TOTALS, WRITING_MINUTES, answeredCount, audioUrl, clipsOf, examKey, gapOf, getAttempt, gradeTest, isAnswered, isRight, listeningOf, mmss, newAttemptId, saveAttempt, saveResult, scaled, scoresOf, sectionQuestions, testByNo, testName } from '../exam.js';
+import { EXAM_MINUTES, SECTIONS, SECTION_NAME, TOTALS, WRITING_MINUTES, answeredCount, audioUrl, clipsOf, examKey, gapOf, getAttempt, gradeTest, isAnswered, isRight, listeningOf, mmss, newAttemptId, saveAttempt, saveResult, scaled, scoresOf, screensOf, sectionQuestions, testByNo, testName } from '../exam.js';
 import { Link } from '../router.jsx';
 
 const jump = (no) => document.getElementById('q' + no)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-const ICON = { listening: '🎧', reading: '📄', writing: '✍️' };
 const COUNT = { listening: 45, reading: 40, writing: 15 };
 const TABS = [...SECTIONS, 'writing'];
 
@@ -80,7 +82,7 @@ function ExamAudio({ test, onNow, onEnd }) {
   );
 }
 
-// One mock test in one of two modes. "study" (Ôn tập): a tab per section, every question is graded the
+// One mock test in one of two modes, shown one screen at a time beside a question board. "study" (Ôn tập): every question is graded the
 // moment it is answered (writing: when you press the button), with the transcript, translation and
 // explanation, and the audio can be replayed at will. "real" (Thi thật): the whole listening section plays
 // once at the exam's pace, then reading on a 40-minute clock, then writing on a 25-minute clock, and
@@ -102,7 +104,6 @@ function ExamRun({ test: testNo, mode, attempt }) {
   const [shown, setShown] = useState({}); // study: questions already graded
   const [selfMarks, setSelfMarks] = useState(attempt ? attempt.selfMarks || {} : {}); // writing part 2: 'ok' | 'bad' chosen by the learner
   const [phase, setPhase] = useState(reviewing ? 'result' : real ? 'ready' : 'study'); // real: ready | listening | reading | writing | result
-  const [tab, setTab] = useState('listening');
   const [nowQ, setNowQ] = useState(0);
   const [result, setResult] = useState(attempt ? gradeAll(test, attempt.answers) : null);
   const attemptRef = useRef({ id: attempt ? attempt.id : newAttemptId(), at: attempt ? attempt.at : Date.now() });
@@ -188,28 +189,39 @@ function ExamRun({ test: testNo, mode, attempt }) {
   const okOf = (no) => (real ? !!result?.byNo[no] : isRight(qOf(no), answers[no]));
   const paperProps = { test, answers, onAnswer, revealed, okOf };
   const writingProps = { ...paperProps, onCheck: real ? undefined : onCheck, selfMarks, onSelf };
-  const section = real ? (phase === 'writing' ? 'writing' : phase === 'reading' ? 'reading' : 'listening') : tab;
-
-  const grid = (sec) => (
-    <div className="question-grid">
-      {sectionQuestions(test, sec).map((q) => {
-        const has = isAnswered(q, answers[q.no]);
-        let cls = has ? ' correct' : '';
-        if (revealed(q.no)) cls = q.kind === 'free' ? (selfMarks[q.no] === 'ok' ? ' correct' : selfMarks[q.no] === 'bad' ? ' wrong' : '') : okOf(q.no) ? ' correct' : ' wrong';
-        return (
-          <button key={q.no} type="button" className={'q-num' + cls + (nowQ === q.no ? ' current' : '')} onClick={() => jump(q.no)} aria-label={`Câu ${q.no}`}>
-            {q.no}
-          </button>
-        );
-      })}
-    </div>
-  );
-  const gridBox = (sec) => (
-    <details className="exam-grid">
-      <summary>Bảng số câu</summary>
-      {grid(sec)}
-    </details>
-  );
+  const wide = useMedia('(min-width: 1024px)');
+  const flat = useMemo(() => TABS.flatMap((sec) => screensOf(test, sec).map((nos) => ({ sec, nos }))), [test]);
+  const [at, setAt] = useState(0); // the screen on show, an index in `flat`
+  const [flags, setFlags] = useState({}); // questions flagged to come back to
+  const [boardOpen, setBoardOpen] = useState(false);
+  const closeBoard = useCallback(() => setBoardOpen(false), []);
+  // a real exam opens one section at a time; practice opens them all
+  const canOpen = (sec) => !real || phase === sec;
+  const go = (i) => {
+    setAt(i);
+    setBoardOpen(false);
+    window.scrollTo(0, 0);
+  };
+  const goNo = (no) => {
+    const i = flat.findIndex((x) => x.nos.includes(no));
+    if (i >= 0 && canOpen(flat[i].sec)) go(i);
+  };
+  const goNoRef = useRef(goNo);
+  goNoRef.current = goNo;
+  // a new section of the real exam starts on its first screen; the listening screen follows the audio
+  useEffect(() => {
+    if (real && (phase === 'reading' || phase === 'writing')) goNoRef.current(sectionQuestions(test, phase)[0].no);
+  }, [real, phase, test]);
+  useEffect(() => {
+    if (real && phase === 'listening' && nowQ) goNoRef.current(nowQ);
+  }, [real, phase, nowQ]);
+  // graded state of a question for the board: true / false, or undefined while not graded
+  const stateOf = (no) => {
+    if (!revealed(no)) return undefined;
+    const q = qOf(no);
+    if (q.kind === 'free') return selfMarks[no] === 'ok' ? true : selfMarks[no] === 'bad' ? false : undefined;
+    return okOf(no);
+  };
 
   const studyDone = Object.keys(shown).length;
   const studyRight = Object.keys(shown).filter((no) => isRight(qOf(Number(no)), answers[no])).length;
@@ -248,13 +260,12 @@ function ExamRun({ test: testNo, mode, attempt }) {
 
   const done = (sec) => answeredCount(test, answers, sec);
 
-  let bar;
   if (phase === 'result') {
     const [l, r, w] = [result.listening, result.reading, result.writing];
     const wrongOf = (g) => Object.keys(g.byNo).filter((no) => !g.byNo[no]).map(Number);
     const free = sectionQuestions(test, 'writing').filter((q) => q.kind === 'free');
     const selfOk = free.filter((q) => selfMarks[q.no] === 'ok').length;
-    bar = (
+    const bar = (
       <div className="fillblank-box quiz-done">
         <h2>
           Kết quả: {l.score + r.score} / 85 câu (Nghe + Đọc)
@@ -302,88 +313,118 @@ function ExamRun({ test: testNo, mode, attempt }) {
         </div>
       </div>
     );
-  } else if (real && phase === 'listening') {
-    bar = (
-      <div className="fillblank-box exam-bar">
-        <ExamAudio test={test} onNow={setNowQ} onEnd={() => setPhase('reading')} />
-        <div className="progress">Đã trả lời {done('listening')} / 45 câu</div>
-        {gridBox('listening')}
-      </div>
-    );
-  } else if (real) {
-    const reading = phase === 'reading';
-    bar = (
-      <div className="fillblank-box exam-bar">
-        <div className="progress">
-          Phần {reading ? 'Đọc' : 'Viết'} · Đã trả lời {done(phase)} / {COUNT[phase]} câu · ⏱ {mmss(reading ? left : leftW)}
-        </div>
-        {gridBox(phase)}
-      </div>
-    );
-  } else {
-    bar = (
-      <div className="fillblank-box exam-bar">
-        <div className="exam-tabs">
-          {TABS.map((s) => (
-            <button key={s} type="button" className={'btn' + (tab === s ? '' : ' secondary')} onClick={() => setTab(s)}>
-              {ICON[s]} {SECTION_NAME[s]} ({COUNT[s]} câu)
-            </button>
-          ))}
-        </div>
-        <div className="progress">
-          Đã làm {studyDone} / 100 câu · Đúng {studyRight}
-        </div>
-        {gridBox(tab)}
+    return (
+      <div className="panel">
+        {top}
+        {bar}
+        <h2 className="quiz-label">🎧 Phần Nghe</h2>
+        <ListeningPaper {...paperProps} audio current={0} />
+        <h2 className="quiz-label">📄 Phần Đọc</h2>
+        <ReadingPaper {...paperProps} />
+        <h2 className="quiz-label">✍️ Phần Viết</h2>
+        <WritingPaper {...writingProps} />
       </div>
     );
   }
 
-  const showL = phase === 'result' || section === 'listening';
-  const showR = phase === 'result' || section === 'reading';
-  const showW = phase === 'result' || section === 'writing';
+  // ---- the exam room: one screen at a time, the question board beside it
+  const scr = flat[at] || flat[0];
+  const only = new Set(scr.nos);
+  const lastNo = scr.nos[scr.nos.length - 1];
+  const prev = at > 0 && canOpen(flat[at - 1].sec) ? at - 1 : -1;
+  const next = at < flat.length - 1 && canOpen(flat[at + 1].sec) ? at + 1 : -1;
+  const flagged = scr.nos.some((no) => flags[no]);
+  const toggleFlag = () => setFlags((f) => ({ ...f, ...Object.fromEntries(scr.nos.map((no) => [no, !flagged])) }));
+  const board = <ExamNav test={test} answers={answers} flags={flags} current={scr.nos} open={canOpen} stateOf={stateOf} onGo={goNo} />;
+
+  let action = null;
+  if (real && phase === 'listening') {
+    action = (
+      <button type="button" className="er-action" onClick={() => window.confirm('Bỏ qua phần Nghe còn lại và sang phần Đọc?') && setPhase('reading')}>
+        Bỏ qua phần Nghe
+      </button>
+    );
+  } else if (real && phase === 'reading') {
+    action = (
+      <button type="button" className="er-action" onClick={() => (done('reading') === TOTALS.reading || window.confirm(`Mới trả lời ${done('reading')}/40 câu phần Đọc. Sang phần Viết?`)) && setPhase('writing')}>
+        Sang phần Viết →
+      </button>
+    );
+  } else if (real && phase === 'writing') {
+    action = (
+      <button type="button" className="er-action" onClick={() => (done('writing') === COUNT.writing || window.confirm(`Mới viết ${done('writing')}/15 câu. Nộp bài?`)) && finish()}>
+        Nộp bài
+      </button>
+    );
+  }
+
   return (
-    <div className="panel">
-      {top}
-      {bar}
-      {showL && (
-        <>
-          {phase === 'result' && <h2 className="quiz-label">🎧 Phần Nghe</h2>}
-          <ListeningPaper {...paperProps} audio={!real || phase === 'result'} current={real && phase === 'listening' ? nowQ : 0} />
-        </>
-      )}
-      {showR && (
-        <>
-          {phase === 'result' && <h2 className="quiz-label">📄 Phần Đọc</h2>}
-          <ReadingPaper {...paperProps} />
-        </>
-      )}
-      {showW && (
-        <>
-          {phase === 'result' && <h2 className="quiz-label">✍️ Phần Viết</h2>}
-          <WritingPaper {...writingProps} />
-        </>
-      )}
-      {real && phase === 'listening' && (
-        <div className="controls">
-          <button type="button" className="btn secondary" onClick={() => window.confirm('Bỏ qua phần Nghe còn lại và sang phần Đọc?') && setPhase('reading')}>
-            Bỏ qua phần Nghe → sang phần Đọc
-          </button>
+    <div className={'exam-room' + (real ? ' real' : '')}>
+      <div className="er-top">
+        <Link
+          to="/exam"
+          className="er-exit"
+          aria-label="Thoát phòng thi"
+          title="Thoát phòng thi"
+          onClick={(e) => real && !window.confirm('Thoát khỏi bài thi? Bài đang làm sẽ không được lưu.') && e.preventDefault()}
+        >
+          ✕
+        </Link>
+        <div className="er-title">
+          <b>{testName(test)}</b>
+          <span>
+            {real ? 'Thi thật' : 'Ôn tập'} · Phần {SECTION_NAME[scr.sec]} · câu {scr.nos[0]}
+            {lastNo !== scr.nos[0] ? '–' + lastNo : ''}/100
+          </span>
         </div>
-      )}
-      {real && phase === 'reading' && (
-        <div className="controls">
-          <button type="button" className="btn" onClick={() => (done('reading') === TOTALS.reading || window.confirm(`Mới trả lời ${done('reading')}/40 câu phần Đọc. Sang phần Viết?`)) && setPhase('writing')}>
-            Xong phần Đọc → sang phần Viết ({done('reading')}/40)
-          </button>
+        <span className="er-spacer" />
+        {real && phase !== 'listening' && <span className={'er-timer' + ((phase === 'reading' ? left : leftW) < 300 ? ' low' : '')}>⏱ {mmss(phase === 'reading' ? left : leftW)}</span>}
+        {real && phase === 'listening' && <span className="er-stat">Đã trả lời {done('listening')}/45</span>}
+        {!real && (
+          <span className="er-stat">
+            Đã làm {studyDone}/100 · Đúng {studyRight}
+          </span>
+        )}
+        {action}
+      </div>
+      <div className="er-body">
+        <div className="er-main">
+          {real && phase === 'listening' && (
+            <div className="card er-audio">
+              <ExamAudio test={test} onNow={setNowQ} onEnd={() => setPhase('reading')} />
+            </div>
+          )}
+          <div className="card er-paper" key={at}>
+            {scr.sec === 'listening' && <ListeningPaper {...paperProps} only={only} audio={!real} current={real ? nowQ : 0} />}
+            {scr.sec === 'reading' && <ReadingPaper {...paperProps} only={only} />}
+            {scr.sec === 'writing' && <WritingPaper {...writingProps} only={only} />}
+          </div>
+          <div className="er-foot">
+            <button type="button" className="btn secondary" disabled={prev < 0} onClick={() => go(prev)}>
+              ← <span className="er-lbl">Câu trước</span>
+            </button>
+            <button type="button" className={'btn secondary' + (flagged ? ' flagged' : '')} onClick={toggleFlag} aria-pressed={flagged}>
+              🚩 <span className="er-lbl">{flagged ? 'Bỏ đánh dấu' : 'Đánh dấu'}</span>
+            </button>
+            {!wide && (
+              <button type="button" className="btn secondary er-board-btn" onClick={() => setBoardOpen(true)}>
+                ☰ {scr.nos[0]}/100
+              </button>
+            )}
+            <span className="er-spacer" />
+            <button type="button" className="btn" disabled={next < 0} onClick={() => go(next)}>
+              <span className="er-lbl">Câu sau</span> →
+            </button>
+          </div>
         </div>
-      )}
-      {real && phase === 'writing' && (
-        <div className="controls">
-          <button type="button" className="btn" onClick={() => (done('writing') === COUNT.writing || window.confirm(`Mới viết ${done('writing')}/15 câu. Nộp bài?`)) && finish()}>
-            Nộp bài ({done('writing')}/15)
-          </button>
-        </div>
-      )}
+        {wide ? (
+          <aside className="card er-side">{board}</aside>
+        ) : (
+          <Sheet open={boardOpen} onClose={closeBoard} title="Bảng số câu">
+            {board}
+          </Sheet>
+        )}
+      </div>
     </div>
   );
 }

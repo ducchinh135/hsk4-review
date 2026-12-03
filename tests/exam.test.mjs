@@ -282,3 +282,17 @@ test('score300() scales each section to 100 and handles attempts without writing
   assert.equal(latestRealAttempt([a, old, { mode: 'study', at: 9 }]), old);
   assert.equal(latestRealAttempt([]), null);
 });
+
+import { screensOf } from '../src/exam.js';
+
+test('screensOf() splits each section into exam-room screens: one question, or one shared word bank or passage', () => {
+  for (const t of TESTS) {
+    const l = screensOf(t, 'listening');
+    assert.equal(l.length, 45, `test ${t.test} listening`);
+    assert.ok(l.every((s) => s.length === 1));
+    const r = screensOf(t, 'reading');
+    assert.deepEqual(r.flat(), sectionQuestions(t, 'reading').map((q) => q.no), `test ${t.test} reading covers 46-85 in order`);
+    assert.equal(r.length, t.reading.part1.sets.length + 10 + t.reading.part3.passages.length);
+    assert.equal(screensOf(t, 'writing').length, 15);
+  }
+});

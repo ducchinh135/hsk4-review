@@ -239,3 +239,10 @@ test('bottom bar: active tab and where it is hidden', () => {
   assert.equal(isResumable('dashboard'), false);
   assert.equal(isResumable('grammar'), true);
 });
+
+import { showsShell } from '../src/routes.js';
+
+test('showsShell() hides the sidebar and top bar only in the real exam room', () => {
+  assert.equal(showsShell('exam-real'), false);
+  for (const p of ['exam-study', 'exam', 'review', 'dashboard', 'game-meteor']) assert.equal(showsShell(p), true, p);
+});

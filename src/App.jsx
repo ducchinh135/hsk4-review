@@ -31,7 +31,7 @@ import ReadingTipsPage from './pages/ReadingTipsPage.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
 import WordsPage from './pages/WordsPage.jsx';
 import { useRoute } from './router.jsx';
-import { PAGE_TITLES, isResumable, sectionOf, showsBottomNav } from './routes.js';
+import { PAGE_TITLES, isResumable, sectionOf, showsBottomNav, showsShell } from './routes.js';
 import { saveLastPage } from './dashboard.js';
 
 // The study pages are remounted (via `key`) when the lesson, filter or account data changes, so
@@ -89,11 +89,12 @@ function Shell() {
 
   const login = () => setAuthMode('login');
   const bottom = showsBottomNav(route.page);
+  const shell = showsShell(route.page);
   return (
     <div className={'app' + (bottom ? ' has-bottomnav' : '')}>
-      <Sidebar page={route.page} />
+      {shell && <Sidebar page={route.page} />}
       <div className="app-main">
-        <TopBar account={account} onLogin={login} />
+        {shell && <TopBar account={account} onLogin={login} />}
         <div className="content">
           {section === 'games' || section === 'exam' || section === 'dashboard' ? null : section === 'grammar' ? (
             <GrammarNav page={route.page} />

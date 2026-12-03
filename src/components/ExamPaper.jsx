@@ -1,6 +1,11 @@
 import { LETTERS, audioUrl, clipsOf, filledText, hanCount, listeningOf, orderedSentences, toggleLetter, usedWords, writingOf } from '../exam.js';
 import AudioPlayer from './AudioPlayer.jsx';
 
+// `only` (a Set of question numbers) limits a paper to one exam-room screen; without it every question shows.
+const shows = (only) => (no) => !only || only.has(no);
+// A part heading, left out when none of the part's questions is on screen.
+const Part = ({ nos, show, children }) => (nos.some(show) ? <h3 className="quiz-label">{children}</h3> : null);
+
 const arrow = (s) => [...s].join(' → ');
 const BLANK = '___';
 const WHO = { M: '男', F: '女', N: '', Q: '❓' };
@@ -33,9 +38,12 @@ function WithBlank({ text, blank }) {
 //   answers {no: value}, onAnswer(no, value), revealed(no), okOf(no) -> graded state of each question,
 //   audio: show the clips (practice and review) or hide them (the real exam plays them itself),
 //   current: the question the exam audio is on (highlighted).
-export function ListeningPaper({ test, answers, onAnswer, revealed, okOf, audio, current }) {
+export function ListeningPaper({ test, answers, onAnswer, revealed, okOf, audio, current, only }) {
+  const show = shows(only);
   const questions = listeningOf(test);
-  const part = (n) => questions.filter((q) => q.part === n);
+  const all = (n) => questions.filter((q) => q.part === n);
+  const part = (n) => all(n).filter((q) => show(q.no));
+  const nos = (n) => all(n).map((q) => q.no);
   const card = (q) => {
     const given = answers[q.no];
     const shown = revealed(q.no);
@@ -95,11 +103,11 @@ export function ListeningPaper({ test, answers, onAnswer, revealed, okOf, audio,
   };
   return (
     <>
-      <h3 className="quiz-label">第一部分 · Câu 1–10 · Nghe và chọn đúng (√) hay sai (×)</h3>
+      <Part nos={nos(1)} show={show}>第一部分 · Câu 1–10 · Nghe và chọn đúng (√) hay sai (×)</Part>
       {part(1).map(card)}
-      <h3 className="quiz-label">第二部分 · Câu 11–25 · Nghe đoạn hội thoại ngắn</h3>
+      <Part nos={nos(2)} show={show}>第二部分 · Câu 11–25 · Nghe đoạn hội thoại ngắn</Part>
       {part(2).map(card)}
-      <h3 className="quiz-label">第三部分 · Câu 26–45 · Nghe hội thoại và đoạn văn dài</h3>
+      <Part nos={nos(3)} show={show}>第三部分 · Câu 26–45 · Nghe hội thoại và đoạn văn dài</Part>
       {part(3).map(card)}
     </>
   );
@@ -107,11 +115,12 @@ export function ListeningPaper({ test, answers, onAnswer, revealed, okOf, audio,
 
 // The reading section: part 1 word banks and blanks, part 2 order three sentences, part 3 passages.
 // Same props as ListeningPaper (no audio).
-export function ReadingPaper({ test, answers, onAnswer, revealed, okOf }) {
+export function ReadingPaper({ test, answers, onAnswer, revealed, okOf, only }) {
+  const show = shows(only);
   const r = test.reading;
   const cls = (no) => (revealed(no) ? (okOf(no) ? ' ok' : ' bad') : '');
 
-  const part1 = r.part1.sets.map((s) => {
+  const part1 = r.part1.sets.filter((s) => s.items.some((it) => show(it.no))).map((s) => {
     const used = usedWords(s, answers);
     return (
       <div key={s.range[0]} className="rd-set">
@@ -168,7 +177,7 @@ export function ReadingPaper({ test, answers, onAnswer, revealed, okOf }) {
     );
   });
 
-  const part2 = r.part2.questions.map((q) => {
+  const part2 = r.part2.questions.filter((q) => show(q.no)).map((q) => {
     const order = answers[q.no] || '';
     const shown = revealed(q.no);
     return (
@@ -210,7 +219,7 @@ export function ReadingPaper({ test, answers, onAnswer, revealed, okOf }) {
     );
   });
 
-  const part3 = r.part3.passages.map((p) => (
+  const part3 = r.part3.passages.filter((p) => p.questions.some((q) => show(q.no))).map((p) => (
     <div key={p.range[0]} className="rd-set">
       <div className="rd-passage">
         <div className="hz">{p.text}</div>
@@ -251,11 +260,11 @@ export function ReadingPaper({ test, answers, onAnswer, revealed, okOf }) {
 
   return (
     <>
-      <h3 className="quiz-label">第一部分 · Câu 46–55 · Chọn từ điền vào chỗ trống</h3>
+      <Part nos={r.part1.sets.flatMap((s) => s.items.map((it) => it.no))} show={show}>第一部分 · Câu 46–55 · Chọn từ điền vào chỗ trống</Part>
       {part1}
-      <h3 className="quiz-label">第二部分 · Câu 56–65 · Sắp xếp ba câu thành đoạn văn</h3>
+      <Part nos={r.part2.questions.map((q) => q.no)} show={show}>第二部分 · Câu 56–65 · Sắp xếp ba câu thành đoạn văn</Part>
       {part2}
-      <h3 className="quiz-label">第三部分 · Câu 66–85 · Đọc hiểu</h3>
+      <Part nos={r.part3.passages.flatMap((p) => p.questions.map((q) => q.no))} show={show}>第三部分 · Câu 66–85 · Đọc hiểu</Part>
       {part3}
     </>
   );
@@ -265,10 +274,13 @@ export function ReadingPaper({ test, answers, onAnswer, revealed, okOf }) {
 // type the whole sentence. Part 2 (Q96-100): a picture and a word, write a sentence. Props as for the
 // other papers plus: onCheck(no) (practice mode: grade this question now), selfMarks {no: 'ok' | 'bad'} and
 // onSelf(no, mark) for part 2, which only the learner can judge against the book's sample.
-export function WritingPaper({ test, answers, onAnswer, revealed, okOf, onCheck, selfMarks, onSelf }) {
+export function WritingPaper({ test, answers, onAnswer, revealed, okOf, onCheck, selfMarks, onSelf, only }) {
+  const show = shows(only);
   const questions = writingOf(test);
-  const part1 = questions.filter((q) => q.kind === 'sentence');
-  const part2 = questions.filter((q) => q.kind === 'free');
+  const nos1 = questions.filter((q) => q.kind === 'sentence').map((q) => q.no);
+  const nos2 = questions.filter((q) => q.kind === 'free').map((q) => q.no);
+  const part1 = questions.filter((q) => q.kind === 'sentence' && show(q.no));
+  const part2 = questions.filter((q) => q.kind === 'free' && show(q.no));
 
   const checkBtn = (q, label) =>
     onCheck && !revealed(q.no) ? (
@@ -279,7 +291,7 @@ export function WritingPaper({ test, answers, onAnswer, revealed, okOf, onCheck,
 
   return (
     <>
-      <h3 className="quiz-label">第一部分 · Câu 86–95 · Sắp xếp các từ thành câu hoàn chỉnh</h3>
+      <Part nos={nos1} show={show}>第一部分 · Câu 86–95 · Sắp xếp các từ thành câu hoàn chỉnh</Part>
       {part1.map((q) => {
         const shown = revealed(q.no);
         const text = answers[q.no] || '';
@@ -324,7 +336,7 @@ export function WritingPaper({ test, answers, onAnswer, revealed, okOf, onCheck,
           </div>
         );
       })}
-      <h3 className="quiz-label">第二部分 · Câu 96–100 · Nhìn tranh, dùng từ cho sẵn để viết câu</h3>
+      <Part nos={nos2} show={show}>第二部分 · Câu 96–100 · Nhìn tranh, dùng từ cho sẵn để viết câu</Part>
       {part2.map((q) => {
         const shown = revealed(q.no);
         const text = answers[q.no] || '';
