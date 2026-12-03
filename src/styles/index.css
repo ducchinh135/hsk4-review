@@ -1,5 +1,7 @@
 @import './tokens.css';
 @import './base.css';
 @import './shell.css';
+@import './components.css';
+@import './vocab.css';
 @import './dashboard.css';
 @import '../styles.css';

@@ -69,7 +69,7 @@ export default function ExamHistoryPage() {
       </div>
       <Trend attempts={attempts} />
       {!shown.length && <div className="rd-note">Chưa có lần làm nào. Làm một đề ở mục “Luyện đề” và bài sẽ được lưu ở đây.</div>}
-      <div className="panel practice-hub" style={{ padding: 0 }}>
+      <div className="panel practice-hub flush">
         {shown.map((a) => {
           const t = testByNo(a.test);
           if (!t) return null;

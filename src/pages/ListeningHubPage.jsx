@@ -39,7 +39,7 @@ export default function ListeningHubPage({ part: partId }) {
           Part {part.id.slice(1)} · {part.label} · {part.desc} · {total} câu · {reviewN} câu cần ôn
         </span>
       </div>
-      <div className="panel practice-hub" style={{ padding: 0 }}>
+      <div className="panel practice-hub flush">
         {card('tips', base + '/tips', '📘 Mẹo làm bài', 'Cách làm part này, các bẫy hay gặp và ví dụ nghe được.', 'Đọc 5 phút')}
         {part.types.map((t) =>
           card(

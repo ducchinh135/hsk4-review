@@ -26,7 +26,7 @@ export default function ExamHubPage() {
       {GROUPS.map((g) => (
         <div key={g.source}>
           <h3 className="exam-group">{g.title}</h3>
-          <div className="panel practice-hub" style={{ padding: 0 }}>
+          <div className="panel practice-hub flush">
             {TESTS.filter((t) => t.source === g.source).map((t) => {
               const r = results[t.test];
               return (
