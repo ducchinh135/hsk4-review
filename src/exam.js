@@ -368,3 +368,20 @@ export const mmss = (sec) => {
   const s = Math.max(0, Math.round(sec));
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
+
+// An attempt's score on the real exam's scale: each section out of 100, 300 in all, pass from 180. Writing
+// counts Q86-95 (auto-graded) and the Q96-100 the learner marked "ok", out of 15. An attempt with no writing
+// (older ones) passes at 120/200 for listening + reading.
+export function score300(attempt) {
+  const sc = attempt && attempt.scores;
+  if (!sc || !sc.listening || !sc.reading) return null;
+  const listening = scaled(sc.listening.score, TOTALS.listening);
+  const reading = scaled(sc.reading.score, TOTALS.reading);
+  const ok = Object.values(attempt.selfMarks || {}).filter((v) => v === 'ok').length;
+  const writing = sc.writing ? scaled(sc.writing.score + ok, TOTALS.writing + 5) : null;
+  const total = listening + reading + (writing ?? 0);
+  return { total, listening, reading, writing, pass: writing === null ? listening + reading >= 120 : total >= 180 };
+}
+
+export const latestRealAttempt = (attempts) =>
+  (attempts || []).filter((a) => a.mode === 'real').reduce((best, a) => (!best || a.at > best.at ? a : best), null);

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { TESTS, TOTAL, TOTALS, hanCount, isRight, normalizeSentence, writingOf, answeredCount, audioUrl, clipsOf, gapOf, isAnswered, listeningOf, sectionQuestions, examKey, filledText, gradeTest, mmss, orderedSentences, questionsOf, scaled, testByNo, toggleLetter, usedWords } from '../src/exam.js';
+import { TESTS, TOTAL, TOTALS, hanCount, latestRealAttempt, score300, isRight, normalizeSentence, writingOf, answeredCount, audioUrl, clipsOf, gapOf, isAnswered, listeningOf, sectionQuestions, examKey, filledText, gradeTest, mmss, orderedSentences, questionsOf, scaled, testByNo, toggleLetter, usedWords } from '../src/exam.js';
 
 // Every test, the Hanban papers included, has a Vietnamese translation and explanation for each question.
 const needsVi = () => true;
@@ -270,4 +270,15 @@ test('attempt sync: pushes only what the server lacks, newer side wins, deletion
   mergeServerAttempts([{ id: 'b', test: 2, mode: 'real', at: 2, upd: 1, deleted: false, data: { answers: {}, selfMarks: {}, scores: {} } }]);
   assert.deepEqual(getAttempt('b').answers, { 5: true });
   assert.equal(attemptsToPush().length, 1, 'the newer edit is still to be pushed');
+});
+
+test('score300() scales each section to 100 and handles attempts without writing', () => {
+  const a = { mode: 'real', at: 1, selfMarks: { 96: 'ok', 97: 'bad', 98: 'ok' },
+    scores: { listening: { score: 45, total: 45 }, reading: { score: 20, total: 40 }, writing: { score: 7, total: 10 } } };
+  assert.deepEqual(score300(a), { total: 100 + 50 + 60, listening: 100, reading: 50, writing: 60, pass: true });
+  const old = { mode: 'real', at: 2, scores: { listening: { score: 27, total: 45 }, reading: { score: 24, total: 40 } } };
+  assert.deepEqual(score300(old), { total: 120, listening: 60, reading: 60, writing: null, pass: true });
+  assert.equal(score300({ mode: 'real', at: 3 }), null);
+  assert.equal(latestRealAttempt([a, old, { mode: 'study', at: 9 }]), old);
+  assert.equal(latestRealAttempt([]), null);
 });
