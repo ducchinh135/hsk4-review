@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { GoalChoices, QuestList, WeekStrip, XpRing } from '../components/ProgressBits.jsx';
+import TreeSvg from '../components/TreeSvg.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { loadLastPage, markSummary, sectionProgress, wordOfDay } from '../dashboard.js';
 import { studyDay } from '../day.js';
@@ -6,6 +8,8 @@ import { latestRealAttempt, loadAttempts, score300, subscribeAttempts } from '..
 import { ALL_HANZI } from '../lessons.js';
 import { Link } from '../router.jsx';
 import { SECTIONS } from '../routes.js';
+import { loadSeen, saveSeen } from '../settings.js';
+import { daysUntil } from './SettingsPage.jsx';
 import { splitLabel } from '../components/Sidebar.jsx';
 
 const MARKS = [
@@ -21,7 +25,17 @@ function useAttempts() {
 
 // Tổng quan: continue where you left off, the word of the day, progress numbers and shortcuts.
 export default function DashboardPage() {
-  const { marks, speech, account } = useApp();
+  const { marks, speech, account, progress } = useApp();
+  const { todayXp, goal, streak, dayXp, today, quests, tree, leafList, settings } = progress;
+  // the first visit after the motivation update: a one-line welcome instead of a burst of celebrations
+  const [welcome] = useState(() => !loadSeen().started && leafList.length > 0);
+  useEffect(() => {
+    const seen = loadSeen();
+    if (!seen.started) saveSeen({ badges: [...new Set([...seen.badges, ...progress.badges])], level: Math.max(seen.level, tree.level), started: true });
+    // once, on the first visit
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const left = daysUntil(settings.examDate);
   const all = marks.marks;
   const attempts = useAttempts();
   const last = useMemo(loadLastPage, []);
@@ -43,6 +57,43 @@ export default function DashboardPage() {
           {last ? '▶ Học tiếp' : '▶ Bắt đầu'}
         </Link>
       </section>
+
+      {welcome && <div className="card dash-welcome">🌳 Cây của bạn đã có {leafList.length} lá từ những từ bạn đã thuộc.</div>}
+
+      <section className="card dash-today" aria-label="Hôm nay">
+        <div className="dash-today-top">
+          <XpRing value={todayXp} max={goal} size={76} />
+          <div>
+            <div className="dash-card-title">Hôm nay</div>
+            <div className="dash-today-xp">
+              <b>{todayXp}</b> / {goal} XP
+            </div>
+            <div className="muted small-text">{todayXp >= goal ? '💧 Đã tưới cây hôm nay' : `Còn ${goal - todayXp} XP để tưới cây`}</div>
+          </div>
+          <div className={'dash-streak' + (streak.studiedToday ? ' on' : '')}>
+            <span className="dash-streak-num">🔥 {streak.streak}</span>
+            <span className="muted small-text">ngày liên tiếp</span>
+            {streak.freezes > 0 && <span className="small-text">🧊 {streak.freezes} thẻ giữ chuỗi</span>}
+          </div>
+        </div>
+        <WeekStrip dayXp={dayXp} today={today} frozen={streak.frozen} />
+        {!streak.studiedToday && streak.streak > 0 && <div className="dash-nudge">Học hôm nay để giữ chuỗi {streak.streak} ngày!</div>}
+        {left !== null && left >= 0 && <div className="muted small-text">📅 Còn {left} ngày đến ngày thi</div>}
+      </section>
+
+      <section className="card dash-quests" aria-label="Nhiệm vụ hôm nay">
+        <div className="dash-card-title">Nhiệm vụ hôm nay</div>
+        <QuestList quests={quests} />
+        <div className="muted small-text">Xong cả 3 nhiệm vụ: +10 XP</div>
+      </section>
+
+      <Link to="/tree" className="card dash-tree" aria-label={`Cây chữ Hán: ${tree.name}`}>
+        <div className="dash-card-title">Cây chữ Hán · {tree.name}</div>
+        <TreeSvg tree={tree} leaves={leafList} labelled={10} className="small" />
+        <div className="muted small-text">
+          {tree.leaves} lá · {tree.fruits} quả{tree.next ? ` · còn ${tree.next - tree.leaves} lá lên cấp` : ''}
+        </div>
+      </Link>
 
       <section className="card dash-word" aria-label="Từ hôm nay">
         <div className="dash-card-title">Từ hôm nay</div>
@@ -97,6 +148,15 @@ export default function DashboardPage() {
           );
         })}
       </section>
+      {!settings.goalChosen && (
+        <div className="celebrate-backdrop">
+          <div className="celebrate goal-dialog" role="dialog" aria-modal="true" aria-label="Chọn mục tiêu mỗi ngày">
+            <h2>Mỗi ngày bạn muốn học bao nhiêu?</h2>
+            <p className="muted">Mỗi câu đúng được 2 XP. Đạt mục tiêu thì cây chữ Hán được tưới. Đổi lại lúc nào cũng được trong Cài đặt.</p>
+            <GoalChoices goal={goal} onPick={progress.setGoal} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

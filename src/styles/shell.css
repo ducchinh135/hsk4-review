@@ -72,3 +72,4 @@
   .bn-item.active{color:var(--accent);}
   .topbar .account .sync-status{display:none;}
 }
+.me-links{margin-bottom:14px;}

@@ -1,8 +1,12 @@
 import { Link } from '../router.jsx';
+import { useApp } from '../context/AppContext.jsx';
 import AccountBlock from './AccountBlock.jsx';
+import { XpRing } from './ProgressBits.jsx';
 
-// Sticky bar above the content: the logo on phones, the account on the right.
+// Sticky bar above the content: the logo on phones; the streak, today's XP ring and the account on the right.
 export default function TopBar({ account, onLogin }) {
+  const { progress } = useApp();
+  const { streak, todayXp, goal } = progress;
   return (
     <div className="topbar">
       <Link to="/dashboard" className="brand topbar-brand" title="HSK4">
@@ -10,6 +14,13 @@ export default function TopBar({ account, onLogin }) {
         <span className="brand-text">HSK4</span>
       </Link>
       <div className="topbar-right">
+        <Link to="/dashboard" className={'topbar-streak' + (streak.studiedToday ? ' on' : '')} title={streak.studiedToday ? `Chuỗi ${streak.streak} ngày` : 'Học hôm nay để giữ chuỗi'}>
+          <span aria-hidden="true">🔥</span> {streak.streak}
+          {streak.freezes > 0 && <span className="topbar-ice" title={`${streak.freezes} thẻ giữ chuỗi`}>🧊{streak.freezes}</span>}
+        </Link>
+        <Link to="/dashboard" className="topbar-xp" title={`Hôm nay ${todayXp} / ${goal} XP`}>
+          <XpRing value={todayXp} max={goal} size={34} />
+        </Link>
         <AccountBlock account={account} onLogin={onLogin} />
       </div>
     </div>

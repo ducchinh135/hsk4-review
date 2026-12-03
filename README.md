@@ -67,6 +67,15 @@ the word "needs review"; a correct answer never changes a mark.
 - With the Cloudflare backend, users sign in (username + password, invite code to register) and
   their marks sync across devices (last write wins per word).
 
+## Motivation
+
+Every practice run, game and exam earns XP (`src/progress.js`: 2 per right answer, +5 for a finished run, +5
+when it has no mistake, +3 per 5 right in a row; flashcards 1 each, at most 30 card XP a day; a meteor 1; a
+real exam 30, +20 from 180/300). A day with 10 XP counts for the streak; every 7 days of streak give a freeze
+(at most 2), spent on its own when a day is missed. Three daily quests (the same on every device) give +10 XP
+when all are done. A celebration shows at the end of a run. With an account, XP events sync to D1 (each event
+has a client-made id, so devices add up and resends count once) and settings sync last-write-wins.
+
 ## Pages
 
 | Path | Page |
@@ -75,6 +84,9 @@ the word "needs review"; a correct answer never changes a mark.
 | `/words` | Vocabulary of the chosen lesson as a grid of cards with search (hanzi, pinyin without tones, meaning) and a status filter; the picked word's phrases, examples and marks show beside it (a bottom sheet on phones) |
 | `/review` | A flashcard session of 20 cards from the lesson (needs review + new, needs review only, or the whole lesson), each flipped and graded Quên / Khó / Nhớ (keys Space, 1, 2, 3), then a summary |
 | `/practice` | Pick an exercise type; `/practice/meaning`, `/hanzi`, `/listen`, `/pinyin`, `/fill` run one |
+| `/tree` | Cây chữ Hán: one leaf per known word (tap one to see it), a red fruit per real exam passed (180/300), the level and the next one |
+| `/badges` | Every badge, earned or not, with the longest streak, total XP and perfect runs |
+| `/settings` | Daily XP goal, exam date, sound, account |
 | `/grammar` | Grammar points of the chosen lesson as a searchable list, filtered by mark, with the picked point beside it; `/grammar#1.3` opens a point |
 | `/grammar/practice` | A practice run over the chosen lesson's points (under the grammar filter) |
 | `/grammar/review` | A practice run over every "needs review" grammar point (at most 30 questions) |
@@ -132,9 +144,9 @@ that when `dist/` has no `404.html`; `/api/*` still goes to the Functions.
 | `server/routes/` | `auth.js` (`me`, `register`, `login`, `logout`) and `sync.js` |
 | `server/lib/` | PBKDF2 hashing + HMAC (`crypto.js`), signed session cookie (`session.js`), login throttling (`throttle.js`) |
 | `functions/api/[[route]].js` | Mounts the Hono app on Cloudflare Pages Functions |
-| `migrations/` | D1 schema: `0001_init.sql` (`users`, `progress`, `attempts`), `0002_srs.sql` (`srs`, no longer used by the frontend) |
+| `migrations/` | D1 schema: `0001_init.sql` (`users`, `progress`, `attempts`), `0002_srs.sql` (`srs`, no longer used by the frontend), `0003_exam_attempts.sql`, `0004_activity.sql` (`activity` XP events, `user_settings`) |
 | `tests/api.test.mjs` | Integration tests for the API |
-| `tests/dashboard.test.mjs`, `tests/session.test.mjs`, `tests/quiz.test.mjs`, `tests/router.test.mjs`, `tests/grammar.test.mjs`, `tests/compare.test.mjs`, `tests/listening.test.mjs`, `tests/reading.test.mjs`, `tests/games.test.mjs`, `tests/voice.test.mjs` | Unit tests for the quiz, URL matching, grammar, confusable-words, listening, reading and games logic and data, and the choice of the browser voice (no server needed) |
+| `tests/dashboard.test.mjs`, `tests/session.test.mjs`, `tests/progress.test.mjs`, `tests/activity.test.mjs`, `tests/quiz.test.mjs`, `tests/router.test.mjs`, `tests/grammar.test.mjs`, `tests/compare.test.mjs`, `tests/listening.test.mjs`, `tests/reading.test.mjs`, `tests/games.test.mjs`, `tests/voice.test.mjs` | Unit tests for the quiz, URL matching, grammar, confusable-words, listening, reading and games logic and data, and the choice of the browser voice (no server needed) |
 
 ### Listening data and audio
 

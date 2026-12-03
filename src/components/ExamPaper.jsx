@@ -309,7 +309,7 @@ export function WritingPaper({ test, answers, onAnswer, revealed, okOf, onCheck,
               className={'exam-write' + (shown ? (okOf(q.no) ? ' ok' : ' bad') : '')}
               type="text"
               lang="zh"
-              spellcheck="false"
+              spellCheck="false"
               value={text}
               disabled={shown}
               placeholder="Gõ hoặc bấm các từ để ghép thành câu"
@@ -351,7 +351,7 @@ export function WritingPaper({ test, answers, onAnswer, revealed, okOf, onCheck,
               className="exam-write"
               rows="2"
               lang="zh"
-              spellcheck="false"
+              spellCheck="false"
               value={text}
               disabled={shown}
               placeholder={`Viết một câu có dùng “${q.word}”`}

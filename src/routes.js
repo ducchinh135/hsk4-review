@@ -14,10 +14,15 @@ export const SECTIONS = [
   { id: 'reading', path: '/reading/p1', label: '📄 Đọc hiểu', group: 'Kỹ năng' },
   { id: 'exam', path: '/exam', label: '📝 Luyện đề', group: 'Thi' },
   { id: 'games', path: '/games', label: '🎮 Game phản xạ', group: 'Khác' },
+  { id: 'tree', path: '/tree', label: '🌳 Cây chữ Hán', group: 'Tôi' },
+  { id: 'badges', path: '/badges', label: '🏅 Huy hiệu', group: 'Tôi' },
+  { id: 'settings', path: '/settings', label: '⚙️ Cài đặt', group: 'Tôi' },
 ];
 
 // Sidebar group headings, in order (the dashboard has none and sits on top).
-export const SECTION_GROUPS = ['Học', 'Kỹ năng', 'Thi', 'Khác'];
+export const SECTION_GROUPS = ['Học', 'Kỹ năng', 'Thi', 'Khác', 'Tôi'];
+// Pages that are a whole section on their own (no sub-pages).
+const SINGLE = ['tree', 'badges', 'settings'];
 
 // The phone bottom bar. `learn` and `me` open a sheet instead of a page ("Sổ lỗi" comes with Part 3).
 export const BOTTOM_TABS = [
@@ -29,13 +34,13 @@ export const BOTTOM_TABS = [
 // Sections listed in the "Học" sheet.
 export const LEARN_SECTIONS = ['vocab', 'grammar', 'compare', 'listening', 'reading', 'games'];
 
-export const bottomTabOf = (page) => (page === 'dashboard' ? 'dashboard' : page.startsWith('exam') ? 'exam' : 'learn');
+export const bottomTabOf = (page) => (page === 'dashboard' ? 'dashboard' : page.startsWith('exam') ? 'exam' : SINGLE.includes(page) ? 'me' : 'learn');
 // Full-screen or timed pages where a tap on the bar would ruin the run.
 export const showsBottomNav = (page) => page !== 'game-meteor' && page !== 'exam-real';
 // The real exam room takes the whole screen: no sidebar or top bar to tap out of a timed run.
 export const showsShell = (page) => page !== 'exam-real';
 // Pages worth offering as "Tiếp tục" on the dashboard.
-export const isResumable = (page) => page !== 'dashboard';
+export const isResumable = (page) => page !== 'dashboard' && !SINGLE.includes(page);
 
 // Tabs inside the vocabulary section.
 export const PAGES = [
@@ -58,6 +63,9 @@ export const COMPARE_PAGES = [
 
 export const PAGE_TITLES = {
   dashboard: 'Tổng quan',
+  tree: 'Cây chữ Hán',
+  badges: 'Huy hiệu',
+  settings: 'Cài đặt',
   words: 'Từ vựng',
   review: 'Ôn tập',
   practice: 'Thực hành',
@@ -87,7 +95,7 @@ export const PAGE_TITLES = {
 };
 
 export const sectionOf = (page) =>
-  page === 'dashboard' ? 'dashboard' : page.startsWith('game') ? 'games' : page.startsWith('exam') ? 'exam' : page.startsWith('reading') ? 'reading' : page.startsWith('listening') ? 'listening' : page.startsWith('compare') ? 'compare' : page.startsWith('grammar') ? 'grammar' : 'vocab';
+  page === 'dashboard' || SINGLE.includes(page) ? page : page.startsWith('game') ? 'games' : page.startsWith('exam') ? 'exam' : page.startsWith('reading') ? 'reading' : page.startsWith('listening') ? 'listening' : page.startsWith('compare') ? 'compare' : page.startsWith('grammar') ? 'grammar' : 'vocab';
 
 const EXERCISE_TYPES = QUIZ_TYPES.map(([t]) => t);
 const SIMPLE = ['words', 'review'];
@@ -159,6 +167,7 @@ function matchParts(section, findPart, parts) {
 export function matchRoute(pathname) {
   const parts = String(pathname).split('/').filter(Boolean);
   if (!parts.length || parts[0] === 'dashboard') return { page: 'dashboard', params: {}, path: '/dashboard' };
+  if (SINGLE.includes(parts[0])) return { page: parts[0], params: {}, path: '/' + parts[0] };
   if (parts[0] === 'listening') return matchParts('listening', partById, parts.slice(1));
   if (parts[0] === 'reading') return matchParts('reading', readingPartById, parts.slice(1));
   if (parts[0] === 'exam') return matchExam(parts.slice(1));

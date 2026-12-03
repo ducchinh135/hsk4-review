@@ -42,7 +42,19 @@ export default function BottomNav({ page, account, onLogin }) {
           })}
         </div>
       </Sheet>
-      <Sheet open={sheet === 'me'} onClose={close} title="Tài khoản">
+      <Sheet open={sheet === 'me'} onClose={close} title="Tôi">
+        <div className="learn-grid me-links">
+          {['tree', 'badges', 'settings'].map((id) => {
+            const s = SECTIONS.find((x) => x.id === id);
+            const { icon, text } = splitLabel(s.label);
+            return (
+              <Link key={id} to={s.path} className="learn-item" onClick={close}>
+                <span className="learn-icon" aria-hidden="true">{icon}</span>
+                <span>{text}</span>
+              </Link>
+            );
+          })}
+        </div>
         <AccountBlock account={account} onLogin={() => { close(); onLogin(); }} stacked />
       </Sheet>
     </>

@@ -30,6 +30,9 @@ import ReadingHubPage from './pages/ReadingHubPage.jsx';
 import ReadingPracticePage from './pages/ReadingPracticePage.jsx';
 import ReadingTipsPage from './pages/ReadingTipsPage.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
+import BadgesPage from './pages/BadgesPage.jsx';
+import SettingsPage from './pages/SettingsPage.jsx';
+import TreePage from './pages/TreePage.jsx';
 import WordsPage from './pages/WordsPage.jsx';
 import { useRoute } from './router.jsx';
 import { PAGE_TITLES, isResumable, sectionOf, showsBottomNav, showsShell } from './routes.js';
@@ -38,8 +41,11 @@ import { BADGES } from './progress.js';
 
 // The study pages are remounted (via `key`) when the lesson, filter or account data changes, so
 // their lists and positions are rebuilt.
-function Page({ route, viewVersion }) {
+function Page({ route, viewVersion, onLogin }) {
   if (route.page === 'dashboard') return <DashboardPage key={viewVersion} />;
+  if (route.page === 'tree') return <TreePage />;
+  if (route.page === 'badges') return <BadgesPage />;
+  if (route.page === 'settings') return <SettingsPage onLogin={onLogin} />;
   if (route.page === 'exam') return <ExamHubPage key={viewVersion} />;
   if (route.page === 'exam-history') return <ExamHistoryPage key={viewVersion} />;
   if (route.page === 'exam-review') return <ExamRunPage key={'review:' + route.params.id} attemptId={route.params.id} />;
@@ -98,7 +104,7 @@ function Shell() {
       <div className="app-main">
         {shell && <TopBar account={account} onLogin={login} />}
         <div className="content">
-          {section === 'games' || section === 'exam' || section === 'dashboard' ? null : section === 'grammar' ? (
+          {['games', 'exam', 'dashboard', 'tree', 'badges', 'settings'].includes(section) ? null : section === 'grammar' ? (
             <GrammarNav page={route.page} />
           ) : section === 'compare' ? (
             <CompareNav page={route.page} />
@@ -110,7 +116,7 @@ function Shell() {
             <NavBar page={route.page} />
           )}
           <main>
-            <Page route={route} viewVersion={viewVersion} />
+            <Page route={route} viewVersion={viewVersion} onLogin={login} />
           </main>
         </div>
       </div>

@@ -87,7 +87,7 @@ test('matchRoute() sends an unknown or over-long practice path to /vocab/practic
 
 test('PAGES and SECTIONS list the navigation entries in order', () => {
   assert.deepEqual(PAGES.map((p) => p.path), ['/vocab/words', '/vocab/review', '/vocab/practice']);
-  assert.deepEqual(SECTIONS.map((s) => s.id), ['dashboard', 'vocab', 'grammar', 'compare', 'listening', 'reading', 'exam', 'games']);
+  assert.deepEqual(SECTIONS.map((s) => s.id), ['dashboard', 'vocab', 'grammar', 'compare', 'listening', 'reading', 'exam', 'games', 'tree', 'badges', 'settings']);
   for (const s of SECTIONS) assert.equal(matchRoute(s.path).path, s.path);
 });
 
@@ -225,6 +225,7 @@ test('sections carry their sidebar group', () => {
   assert.deepEqual(SECTIONS.map((s) => [s.id, s.group]), [
     ['dashboard', null], ['vocab', 'Học'], ['grammar', 'Học'], ['compare', 'Học'],
     ['listening', 'Kỹ năng'], ['reading', 'Kỹ năng'], ['exam', 'Thi'], ['games', 'Khác'],
+    ['tree', 'Tôi'], ['badges', 'Tôi'], ['settings', 'Tôi'],
   ]);
   for (const s of SECTIONS) assert.ok(s.group === null || SECTION_GROUPS.includes(s.group));
 });
@@ -245,4 +246,17 @@ import { showsShell } from '../src/routes.js';
 test('showsShell() hides the sidebar and top bar only in the real exam room', () => {
   assert.equal(showsShell('exam-real'), false);
   for (const p of ['exam-study', 'exam', 'review', 'dashboard', 'game-meteor']) assert.equal(showsShell(p), true, p);
+});
+
+test('the motivation pages: /tree, /badges and /settings, in the "Tôi" sidebar group', () => {
+  for (const p of ['tree', 'badges', 'settings']) {
+    assert.deepEqual(matchRoute('/' + p), { page: p, params: {}, path: '/' + p });
+    assert.equal(sectionOf(p), p);
+    assert.ok(PAGE_TITLES[p]);
+    assert.equal(SECTIONS.find((s) => s.id === p).group, 'Tôi');
+  }
+  assert.ok(SECTION_GROUPS.includes('Tôi'));
+  assert.deepEqual(matchRoute('/tree/x'), { page: 'tree', params: {}, path: '/tree' });
+  for (const p of ['tree', 'badges', 'settings']) assert.equal(isResumable(p), false, 'not offered as "Tiếp tục"');
+  assert.equal(bottomTabOf('tree'), 'me');
 });
