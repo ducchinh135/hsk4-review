@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { QUIZ_TYPES } from '../src/quiz.js';
-import { COMPARE_PAGES, GRAMMAR_PAGES, PAGES, PAGE_TITLES, SECTIONS, matchRoute, sectionOf } from '../src/routes.js';
+import { COMPARE_PAGES, GRAMMAR_PAGES, PAGES, PAGE_TITLES, SECTIONS, SECTION_GROUPS, bottomTabOf, isResumable, matchRoute, sectionOf, showsBottomNav } from '../src/routes.js';
 
 const page = (p) => ({ page: p, params: {}, path: '/vocab/' + p });
 
@@ -61,8 +61,8 @@ test('matchRoute() redirects the old pre-sidebar URLs into /vocab', () => {
   assert.deepEqual(matchRoute('/practice/pinyin'), { page: 'exercise', params: { type: 'pinyin' }, path: '/vocab/practice/pinyin' });
 });
 
-test('matchRoute() sends the root and unknown paths to /vocab/review', () => {
-  for (const p of ['/', '', '/nope', '/index.html', '/Words', '/words/foo', '/daily', '/api/me', '/vocab']) {
+test('matchRoute() sends unknown paths to /vocab/review', () => {
+  for (const p of ['/nope', '/index.html', '/Words', '/words/foo', '/daily', '/api/me', '/vocab']) {
     assert.deepEqual(matchRoute(p), page('review'), p);
   }
 });
@@ -87,7 +87,7 @@ test('matchRoute() sends an unknown or over-long practice path to /vocab/practic
 
 test('PAGES and SECTIONS list the navigation entries in order', () => {
   assert.deepEqual(PAGES.map((p) => p.path), ['/vocab/words', '/vocab/review', '/vocab/practice']);
-  assert.deepEqual(SECTIONS.map((s) => s.id), ['vocab', 'grammar', 'compare', 'listening', 'reading', 'exam', 'games']);
+  assert.deepEqual(SECTIONS.map((s) => s.id), ['dashboard', 'vocab', 'grammar', 'compare', 'listening', 'reading', 'exam', 'games']);
   for (const s of SECTIONS) assert.equal(matchRoute(s.path).path, s.path);
 });
 
@@ -204,4 +204,38 @@ test('matchRoute() maps the exam pages and sends anything unknown to the list', 
   for (const p of ['/exam/3', '/exam/0/study', '/exam/22/real', '/exam/abc/study', '/exam/3/x', '/exam/3/study/x']) assert.deepEqual(matchRoute(p), list);
   assert.equal(sectionOf('exam'), 'exam');
   for (const p of ['exam-study', 'exam-real']) assert.equal(sectionOf(p), 'exam');
+});
+
+test('/ and /dashboard open the dashboard', () => {
+  const d = { page: 'dashboard', params: {}, path: '/dashboard' };
+  assert.deepEqual(matchRoute('/'), d);
+  assert.deepEqual(matchRoute('/dashboard'), d);
+  assert.deepEqual(matchRoute('/dashboard/x'), d);
+  assert.equal(PAGE_TITLES.dashboard, 'Tổng quan');
+  assert.equal(sectionOf('dashboard'), 'dashboard');
+});
+
+test('the old root-level vocabulary URLs still work', () => {
+  assert.equal(matchRoute('/words').path, '/vocab/words');
+  assert.equal(matchRoute('/review').path, '/vocab/review');
+  assert.equal(matchRoute('/practice').path, '/vocab/practice');
+});
+
+test('sections carry their sidebar group', () => {
+  assert.deepEqual(SECTIONS.map((s) => [s.id, s.group]), [
+    ['dashboard', null], ['vocab', 'Học'], ['grammar', 'Học'], ['compare', 'Học'],
+    ['listening', 'Kỹ năng'], ['reading', 'Kỹ năng'], ['exam', 'Thi'], ['games', 'Khác'],
+  ]);
+  for (const s of SECTIONS) assert.ok(s.group === null || SECTION_GROUPS.includes(s.group));
+});
+
+test('bottom bar: active tab and where it is hidden', () => {
+  assert.equal(bottomTabOf('dashboard'), 'dashboard');
+  for (const p of ['exam', 'exam-study', 'exam-history']) assert.equal(bottomTabOf(p), 'exam');
+  for (const p of ['words', 'grammar', 'listening-hub', 'games', 'game-type']) assert.equal(bottomTabOf(p), 'learn');
+  assert.equal(showsBottomNav('game-meteor'), false);
+  assert.equal(showsBottomNav('exam-real'), false);
+  assert.equal(showsBottomNav('exam-study'), true);
+  assert.equal(isResumable('dashboard'), false);
+  assert.equal(isResumable('grammar'), true);
 });
