@@ -6,9 +6,9 @@ export async function noStore(c, next) {
   c.header('cache-control', 'no-store');
 }
 
-// CSRF guard: reject cross-site POSTs and non-JSON bodies.
+// CSRF guard: reject cross-site writes (POST, PUT, ...) and non-JSON bodies.
 export async function guardPost(c, next) {
-  if (c.req.method === 'POST') {
+  if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
     const origin = c.req.header('origin');
     if (origin && new URL(origin).host !== new URL(c.req.url).host) return c.json({ error: 'Yêu cầu không hợp lệ.' }, 403);
     if (!(c.req.header('content-type') || '').includes('application/json')) return c.json({ error: 'Cần gửi JSON.' }, 415);

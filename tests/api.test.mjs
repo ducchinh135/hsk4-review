@@ -174,3 +174,50 @@ test('exam-sync merges last-write-wins, carries deletions and is private per use
   const other = await newUser();
   assert.deepEqual((await sync2(other, [])).data.attempts, []);
 });
+
+// ---- Part 2: XP events and settings
+const today = () => Math.floor(Date.now() / 864e5);
+const ev = (id, over = {}) => ({ id, day: today(), kind: 'vocab', xp: 12, nCorrect: 5, nTotal: 6, at: Date.now(), ...over });
+
+test('activity: needs a login', async () => {
+  assert.equal((await call('POST', '/api/activity', { body: { events: [] } })).status, 401);
+  assert.equal((await call('GET', '/api/settings')).status, 401);
+});
+
+test('activity: events add up across sends, a resent id counts once, and totals come back per day', async () => {
+  const u = await newUser();
+  const a = await call('POST', '/api/activity', { cookie: u.cookie, body: { events: [ev('e1'), ev('e2', { xp: 8 })] } });
+  assert.equal(a.status, 200);
+  assert.equal(a.data.total, 20);
+  // a second device sends its own event plus a resend of e1
+  const b = await call('POST', '/api/activity', { cookie: u.cookie, body: { events: [ev('e1'), ev('e3', { xp: 5, day: today() - 1 })] } });
+  assert.equal(b.data.total, 25);
+  assert.deepEqual(b.data.days, [[today() - 1, 5], [today(), 20]]);
+  assert.equal(b.data.perfect, 0);
+  const t = await call('GET', `/api/activity/today?day=${today()}`, { cookie: u.cookie });
+  assert.deepEqual(t.data.events.map((e) => e.id).sort(), ['e1', 'e2']);
+  assert.deepEqual(t.data.events.find((e) => e.id === 'e1'), { id: 'e1', kind: 'vocab', xp: 12, nCorrect: 5, nTotal: 6 });
+});
+
+test('activity: counts perfect runs and rejects bad events', async () => {
+  const u = await newUser();
+  const ok = await call('POST', '/api/activity', { cookie: u.cookie, body: { events: [ev('p1', { nCorrect: 6, nTotal: 6 }), ev('p2', { kind: 'card', nCorrect: 9, nTotal: 9 })] } });
+  assert.equal(ok.data.perfect, 1, 'cards are not runs');
+  for (const bad of [ev('x', { xp: 101 }), ev('x', { xp: -1 }), ev('x', { day: today() + 3 }), ev('x', { kind: 'cheat' }), ev('bad id!'), ev('x', { nCorrect: 7, nTotal: 6 })]) {
+    assert.equal((await call('POST', '/api/activity', { cookie: u.cookie, body: { events: [bad] } })).status, 400, JSON.stringify(bad));
+  }
+  const many = Array.from({ length: 201 }, (_, i) => ev('m' + i));
+  assert.equal((await call('POST', '/api/activity', { cookie: u.cookie, body: { events: many } })).status, 413);
+});
+
+test('settings: last write wins by updatedAt', async () => {
+  const u = await newUser();
+  assert.deepEqual((await call('GET', '/api/settings', { cookie: u.cookie })).data, { data: null, updatedAt: 0 });
+  const put = (data, updatedAt) => call('PUT', '/api/settings', { cookie: u.cookie, body: { data, updatedAt } });
+  assert.deepEqual((await put({ goal: 100 }, 2000)).data, { data: { goal: 100 }, updatedAt: 2000 });
+  assert.deepEqual((await put({ goal: 20 }, 1000)).data, { data: { goal: 100 }, updatedAt: 2000 }, 'older write loses');
+  assert.deepEqual((await call('GET', '/api/settings', { cookie: u.cookie })).data, { data: { goal: 100 }, updatedAt: 2000 });
+  assert.equal((await put('nope', 3000)).status, 400);
+  const cross = await call('PUT', '/api/settings', { cookie: u.cookie, body: { data: {}, updatedAt: 4000 }, headers: { origin: 'https://evil.example' } });
+  assert.equal(cross.status, 403, 'PUT is CSRF-guarded like POST');
+});

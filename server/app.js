@@ -2,6 +2,7 @@
 // on Pages today, and could be exported as a standalone Worker later.
 import { Hono } from 'hono';
 import { guardPost, noStore } from './middleware.js';
+import activity from './routes/activity.js';
 import auth from './routes/auth.js';
 import exams from './routes/exams.js';
 import sync from './routes/sync.js';
@@ -13,6 +14,7 @@ app.use('*', guardPost);
 app.route('/', auth);
 app.route('/', sync);
 app.route('/', exams);
+app.route('/', activity);
 
 app.notFound((c) => c.json({ error: 'Không tìm thấy.' }, 404));
 app.onError((err, c) => {
