@@ -6,4 +6,5 @@
 @import './grammar.css';
 @import './skills.css';
 @import './dashboard.css';
-@import '../styles.css';
+@import './games.css';
+@import './exam.css';

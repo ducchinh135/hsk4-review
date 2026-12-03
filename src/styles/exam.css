@@ -1,0 +1,40 @@
+/* Luyện đề: test list, paper, history. */
+/* Luyện đề: the status bar stays in view while scrolling the paper. */
+.exam-bar{ position:sticky; top:0; z-index:5; background:var(--card); padding:10px 14px; margin:0 0 12px; border-bottom:1px solid var(--line); }
+.exam-bar .question-grid{ margin-top:8px; }
+.fb-opt.sel{ border-color:var(--accent); background:var(--accent-wash); }
+select.rd-blank{ appearance:auto; min-width:110px; border:1px solid var(--ink-2); border-radius:8px; background:var(--card); padding:2px 6px; }
+select.rd-blank.ok{ background:var(--ok-wash); }
+select.rd-blank.bad{ background:var(--bad-wash); }
+.rd-slot.ok{ border-color:var(--ok); background:var(--ok-wash); cursor:default; }
+.rd-slot.bad{ border-color:var(--bad); background:var(--bad-wash); cursor:default; }
+.exam-modes{ margin-top:6px; justify-content:flex-start; }
+.exam-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.exam-audio{ display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+.exam-lq{ padding:10px 0; border-bottom:1px solid var(--line); scroll-margin-top:200px; }
+.exam-lq.now{ background:var(--accent-wash); border-radius:var(--radius-sm); padding:10px 12px; }
+.exam-clip{ display:flex; flex-direction:column; gap:4px; margin:6px 0; }
+.exam-clip-label{ font-size:13px; font-weight:700; color:var(--ink-2); }
+.exam-script{ margin:8px 0; padding:8px 12px; background:var(--subtle); border-radius:10px; font-size:clamp(16px,3.4vw,19px); }
+.exam-who{ color:var(--accent); }
+.exam-grid summary{ cursor:pointer; font-size:13px; font-weight:700; color:var(--ink-2); margin:4px 0; }
+.exam-grid .question-grid{ margin-top:6px; max-height:40vh; overflow:auto; }
+.exam-write{ width:100%; box-sizing:border-box; margin:10px 0 4px; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-sm); font:inherit; font-size:clamp(18px,3.8vw,22px); }
+.exam-write:focus{ outline:none; border-color:var(--accent); }
+.exam-write.ok{ border-color:var(--ok); background:var(--ok-wash); }
+.exam-write.bad{ border-color:var(--bad); background:var(--bad-wash); }
+.exam-pic{ display:block; max-width:min(100%,360px); max-height:260px; margin:8px 0; border-radius:var(--radius-sm); background:var(--card); }
+.exam-word{ font-weight:700; color:var(--accent); }
+.exam-count{ font-size:13px; color:var(--ink-2); margin-bottom:6px; }
+
+.exam-group{ margin:20px 0 10px; font-size:17px; font-weight:700; }
+
+/* exam history trend */
+.exam-trend{ margin:8px 0 14px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; }
+.exam-trend-title{ font-weight:700; font-size:14px; margin-bottom:6px; }
+.exam-trend-bars{ display:flex; align-items:flex-end; gap:8px; height:96px; padding:0 4px; border-bottom:1px solid var(--line); overflow-x:auto; }
+.exam-trend-col{ flex:0 0 34px; text-align:center; font-size:12px; font-weight:700; }
+.exam-trend-bar{ background:var(--accent); border-radius:4px 4px 0 0; margin-top:2px; }
+.exam-trend-labels{ display:flex; gap:8px; padding:2px 4px; font-size:11px; color:var(--ink-2); overflow-x:auto; }
+.exam-trend-label{ flex:0 0 34px; text-align:center; }
+.exam-bar{ border-radius:var(--radius-sm); top:57px; } /* below the sticky top bar */
