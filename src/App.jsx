@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import AuthModal from './components/AuthModal.jsx';
 import BottomNav from './components/BottomNav.jsx';
+import Celebration from './components/Celebration.jsx';
 import CompareNav from './components/CompareNav.jsx';
 import GrammarNav from './components/GrammarNav.jsx';
 import ListeningNav from './components/ListeningNav.jsx';
@@ -33,6 +34,7 @@ import WordsPage from './pages/WordsPage.jsx';
 import { useRoute } from './router.jsx';
 import { PAGE_TITLES, isResumable, sectionOf, showsBottomNav, showsShell } from './routes.js';
 import { saveLastPage } from './dashboard.js';
+import { BADGES } from './progress.js';
 
 // The study pages are remounted (via `key`) when the lesson, filter or account data changes, so
 // their lists and positions are rebuilt.
@@ -74,7 +76,7 @@ function Page({ route, viewVersion }) {
 }
 
 function Shell() {
-  const { account, speech, viewVersion } = useApp();
+  const { account, speech, viewVersion, progress } = useApp();
   const route = useRoute();
   const section = sectionOf(route.page);
   const [authMode, setAuthMode] = useState(null); // null = modal closed
@@ -114,6 +116,7 @@ function Shell() {
       </div>
       {bottom && <BottomNav page={route.page} account={account} onLogin={login} />}
 
+      {progress.celebration && <Celebration data={progress.celebration} badges={BADGES} onClose={progress.closeCelebration} />}
       {authMode && <AuthModal initialMode={authMode} onClose={() => setAuthMode(null)} authenticate={account.authenticate} />}
     </div>
   );

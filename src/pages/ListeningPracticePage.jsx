@@ -3,6 +3,7 @@ import AudioPlayer from '../components/AudioPlayer.jsx';
 import ChoiceQuestion from '../components/ChoiceQuestion.jsx';
 import TrueFalseQuestion from '../components/TrueFalseQuestion.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useRunXp } from '../hooks/useProgress.js';
 import { audioUrl, buildMix, buildRun, correctLabel, keyAction, listenKey, loadShowPinyin, mixSize, partById, partFormat, promptOf, questionsOf, reviewQuestions, saveShowPinyin } from '../listening.js';
 import { Link } from '../router.jsx';
 
@@ -14,7 +15,7 @@ const speaker = (v) => (v === 'm' ? 'Nam' : 'Nữ');
 // every "needs review" question of the part ("review"). Built once on mount; the shell remounts the
 // page (key = viewVersion) when account data changes.
 export default function ListeningPracticePage({ part: partId, scope, type }) {
-  const { marks } = useApp();
+  const { marks, progress } = useApp();
   const { getMark, setMark, toggleMark } = marks;
   const part = partById(partId);
   const hub = '/listening/' + part.id;
@@ -32,7 +33,10 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
   const fresh = (questions, run) => ({ questions, run, index: 0, answers: {}, showDone: false });
   const [state, setState] = useState(() => fresh(build(), 0));
   const [showPinyin, setShowPinyin] = useState(loadShowPinyin);
-  const restart = (questions) => setState((s) => fresh(questions, s.run + 1));
+  const restart = (questions) => {
+    xp.reset();
+    setState((s) => fresh(questions, s.run + 1));
+  };
   const go = (i) => setState((s) => ({ ...s, index: i, showDone: false }));
   const finish = () => setState((s) => ({ ...s, showDone: true }));
   const togglePinyin = () => {
@@ -41,6 +45,10 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
   };
 
   const { questions, run, index, answers, showDone } = state;
+  const xp = useRunXp(progress, 'listening');
+  useEffect(() => {
+    if (showDone) xp.finish();
+  }, [showDone, xp]);
   const n = questions.length;
   const answerList = Object.values(answers);
   const answeredCount = answerList.length;
@@ -52,6 +60,7 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
     if (answered) return;
     const ok = given === q.answer;
     const key = listenKey(q.id);
+    xp.answer(ok);
     if (!ok && getMark(key) !== 'r') setMark(key, 'r');
     setState((s) => ({ ...s, answers: { ...s.answers, [index]: { given, ok } } }));
   };

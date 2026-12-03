@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ChoiceBlank from '../components/ChoiceBlank.jsx';
 import LessonTabs from '../components/LessonTabs.jsx';
 import OrderQuestion from '../components/OrderQuestion.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useRunXp } from '../hooks/useProgress.js';
 import {
   FILTER_NAMES,
   POINT_BY_ID,
@@ -26,7 +27,7 @@ const theoryLink = (id) => '/grammar#' + id;
 // "lesson"), or of every "needs review" point, at most 30 questions (scope "review"). Built once on
 // mount; the shell remounts the page (key = viewVersion) when the lesson or account data changes.
 export default function GrammarPracticePage({ scope }) {
-  const { lesson, selectLesson, marks } = useApp();
+  const { lesson, selectLesson, marks, progress } = useApp();
   const { getMark, setMark, toggleMark } = marks;
   const review = scope === 'review';
   const max = review ? REVIEW_MAX : Infinity;
@@ -38,11 +39,18 @@ export default function GrammarPracticePage({ scope }) {
   });
   const fresh = (questions, run) => ({ questions, run, index: 0, answers: {}, showDone: false });
   const [state, setState] = useState(() => fresh(buildGrammarQuiz(source.points, { max }), 0));
-  const restart = (questions) => setState((s) => fresh(questions, s.run + 1));
+  const restart = (questions) => {
+    xp.reset();
+    setState((s) => fresh(questions, s.run + 1));
+  };
   const go = (i) => setState((s) => ({ ...s, index: i, showDone: false }));
   const finish = () => setState((s) => ({ ...s, showDone: true }));
 
   const { questions, run, index, answers, showDone } = state;
+  const xp = useRunXp(progress, 'grammar');
+  useEffect(() => {
+    if (showDone) xp.finish();
+  }, [showDone, xp]);
   const n = questions.length;
   const answerList = Object.values(answers);
   const answeredCount = answerList.length;
@@ -120,6 +128,7 @@ export default function GrammarPracticePage({ scope }) {
     const point = POINT_BY_ID[q.pointId];
     const answer = (given, ok) => {
       if (answered) return;
+      xp.answer(ok);
       const key = grammarKey(q.pointId);
       if (!ok && getMark(key) !== 'r') setMark(key, 'r');
       setState((s) => ({ ...s, answers: { ...s.answers, [index]: { given, ok } } }));

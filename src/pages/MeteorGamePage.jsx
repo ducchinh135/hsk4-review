@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import GameSummary from '../components/GameSummary.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useRunXp } from '../hooks/useProgress.js';
 import FallSpeed from '../components/FallSpeed.jsx';
 import { METEOR, fallMs, keyMatchesTile, loadSettings, pickWords, saveSettings, spawnGapMs, spawnX, tileLetters } from '../games.js';
 import { shuffle } from '../random.js';
@@ -48,7 +49,8 @@ const targetOf = (s) => s.meteors.find((m) => m.id === s.lockId && m.state === '
 // Meteors with a Vietnamese meaning fall. Each pinyin letter pressed that matches the next empty tile of the nearest meteor
 // fires a laser at that tile; when the last tile is filled the meteor is down.
 function MeteorGame() {
-  const { marks, speech } = useApp();
+  const { marks, speech, progress } = useApp();
+  const xp = useRunXp(progress, 'game');
   const { getMark, setMark } = marks;
   const sim = useRef(null);
   if (!sim.current) sim.current = makeSim(pickWords(loadSettings(), getMark));
@@ -125,6 +127,7 @@ function MeteorGame() {
   }, []);
 
   const restart = (words) => {
+    xp.reset();
     speech.cancel();
     sim.current = makeSim(words);
   };
@@ -246,6 +249,11 @@ function MeteorGame() {
       window.removeEventListener('keyup', onKeyUp);
     };
   }, []);
+
+  // a game over (won or lost) is a finished run: 1 XP per meteor shot down
+  useEffect(() => {
+    if (s.over) xp.finish({ hits: s.hits });
+  }, [s.over, s.hits, xp]);
 
   if (!s.total) {
     return (

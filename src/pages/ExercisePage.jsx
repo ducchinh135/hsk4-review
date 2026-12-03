@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import WordChoiceQuestion from '../components/WordChoiceQuestion.jsx';
 import { FILTER_LABELS } from '../components/FilterBar.jsx';
 import PinyinQuestion from '../components/PinyinQuestion.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useRunXp } from '../hooks/useProgress.js';
 import { ALL_WORDS, LESSON_LABELS, WORD_BY_HANZI } from '../lessons.js';
 import { QUIZ_TYPES, buildQuiz } from '../quiz.js';
 import { Link } from '../router.jsx';
@@ -11,7 +12,7 @@ const TYPE_LABEL = Object.fromEntries(QUIZ_TYPES);
 
 // One practice run of a single exercise type with all questions of the lesson and a numbered grid to jump between questions.
 export default function ExercisePage({ type }) {
-  const { lesson, filter, words, lessonWords, marks, speech } = useApp();
+  const { lesson, filter, words, lessonWords, marks, speech, progress } = useApp();
   const { getMark, setMark } = marks;
   const canSpeak = speech.supported;
 
@@ -24,6 +25,7 @@ export default function ExercisePage({ type }) {
   });
   const [state, setState] = useState(() => fresh(words));
   const restart = (pool) => {
+    xp.reset();
     speech.cancel();
     setState(fresh(pool));
   };
@@ -33,6 +35,10 @@ export default function ExercisePage({ type }) {
   };
 
   const { questions, index, answers, showDone } = state;
+  const xp = useRunXp(progress, 'vocab');
+  useEffect(() => {
+    if (showDone) xp.finish();
+  }, [showDone, xp]);
   const n = questions.length;
   const answerList = Object.values(answers);
   const answeredCount = answerList.length;
@@ -95,6 +101,7 @@ export default function ExercisePage({ type }) {
     const sentenceVi = q.sentenceVi ?? q.word[4];
     const answer = (given, ok, result) => {
       if (answered) return;
+      xp.answer(ok);
       const h = q.word[0];
       if (!ok) {
         if (getMark(h) !== 'r') setMark(h, 'r');

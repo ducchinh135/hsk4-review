@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { useAccount } from '../hooks/useAccount.js';
 import { useMarks } from '../hooks/useMarks.js';
+import { useProgress } from '../hooks/useProgress.js';
 import { useSpeech } from '../hooks/useSpeech.js';
 import { LESSON_ORDER, VOCAB } from '../lessons.js';
 
@@ -53,6 +54,7 @@ export function AppProvider({ children }) {
     onReplaced,
   });
   syncRef.current = account.scheduleSync;
+  const progress = useProgress({ marks, userKey: (account.user && account.user.username) || '' });
 
   const lessonWords = VOCAB[lesson].words;
   const { words, fellBack } = useMemo(() => {
@@ -95,6 +97,6 @@ export function AppProvider({ children }) {
     applyFilter('all');
   };
 
-  const value = { marks, speech, account, lesson, selectLesson, filter, applyFilter, resetMarks, viewVersion, words, fellBack, lessonWords, counts };
+  const value = { marks, speech, account, progress, lesson, selectLesson, filter, applyFilter, resetMarks, viewVersion, words, fellBack, lessonWords, counts };
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

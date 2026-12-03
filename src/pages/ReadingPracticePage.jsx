@@ -3,6 +3,7 @@ import FillSet from '../components/FillSet.jsx';
 import OrderSentences from '../components/OrderSentences.jsx';
 import ReadPassage from '../components/ReadPassage.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useRunXp } from '../hooks/useProgress.js';
 import {
   REVIEW_MAX,
   buildMix,
@@ -76,7 +77,7 @@ const KITS = {
 // "needs review" unit of the part ("review"). Built once on mount; the shell remounts the page
 // (key = viewVersion) when account data changes.
 export default function ReadingPracticePage({ part: partId, scope, type }) {
-  const { marks } = useApp();
+  const { marks, progress } = useApp();
   const { getMark, setMark, toggleMark } = marks;
   const part = partById(partId);
   const kit = KITS[part.format];
@@ -95,7 +96,10 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
   const fresh = (units, run) => ({ units, run, index: 0, work: {}, graded: {}, showDone: false });
   const [state, setState] = useState(() => fresh(build(), 0));
   const [showPinyin, setShowPinyin] = useState(loadShowPinyin);
-  const restart = (units) => setState((s) => fresh(units, s.run + 1));
+  const restart = (units) => {
+    xp.reset();
+    setState((s) => fresh(units, s.run + 1));
+  };
   const go = (i) => setState((s) => ({ ...s, index: i, showDone: false }));
   const finish = () => setState((s) => ({ ...s, showDone: true }));
   const togglePinyin = () => {
@@ -104,6 +108,10 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
   };
 
   const { units, run, index, work, graded, showDone } = state;
+  const xp = useRunXp(progress, 'reading');
+  useEffect(() => {
+    if (showDone) xp.finish();
+  }, [showDone, xp]);
   const n = units.length;
   const gradedList = Object.values(graded);
   const doneCount = gradedList.length;
@@ -122,6 +130,7 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
     const g = { ...kit.grade(unit, w), max: kit.max(unit) };
     const key = readKey(unit.id);
     if (g.score < g.max && getMark(key) !== 'r') setMark(key, 'r');
+    for (let k = 0; k < g.max; k++) xp.answer(k < g.score);
     setState((s) => ({ ...s, graded: { ...s.graded, [index]: g } }));
   };
   // A read passage: grade question i at once, mark it if wrong, and grade the passage once every
@@ -131,6 +140,7 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
     const q = unit.questions[i];
     const key = questionKey(unit, q, i);
     if (given !== q.answer && getMark(key) !== 'r') setMark(key, 'r');
+    xp.answer(given === q.answer);
     const answers = { ...w, [i]: given };
     const complete = kit.full(answers, unit);
     const score = unit.questions.filter((qq, k) => answers[k] === qq.answer).length;

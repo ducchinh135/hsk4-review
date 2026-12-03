@@ -153,3 +153,32 @@ export const BADGES = [
   { id: 'tree5', icon: '🌳', label: 'Cổ thụ', how: 'Cây chữ Hán đạt cấp Cổ thụ', test: (s) => s.treeLevel >= 5 },
 ];
 export const badgesOf = (stats) => BADGES.filter((b) => b.test(stats)).map((b) => b.id);
+
+// The events to record for one run. kind 'card': flashcards (1 XP each plus the finish bonus, all card
+// XP capped per day); 'game' with `hits`: meteors shot down; 'exam-real' with `score300`: a real exam
+// handed in; any other kind: answered questions (runXp). When the run completes the day's three quests,
+// a +10 bonus event follows, with an id fixed per day so that it counts once across devices.
+export function planRun({ kind, results, finished, hits, score300, day, todayEvents, quests, newId }) {
+  let ev;
+  const n = results.length;
+  const nCorrect = results.filter(Boolean).length;
+  if (kind === 'card') {
+    const used = todayEvents.filter((e) => e.kind === 'card').reduce((s, e) => s + e.xp, 0);
+    const raw = n * XP.card + (finished && n ? XP.finish : 0);
+    ev = { xp: Math.max(0, Math.min(raw, XP.cardCap - used)), nCorrect, nTotal: n };
+  } else if (hits !== undefined) {
+    ev = { xp: hits * XP.meteor + (finished ? XP.finish : 0), nCorrect: hits, nTotal: hits };
+  } else if (kind === 'exam-real') {
+    ev = { xp: XP.real + (score300 >= 180 ? XP.realPass : 0), nCorrect, nTotal: n };
+  } else {
+    const r = runXp(results, { finished });
+    ev = { xp: r.xp, nCorrect: r.nCorrect, nTotal: r.nTotal };
+  }
+  if (!ev.xp && !ev.nTotal) return [];
+  const out = [{ id: newId(), day, kind, ...ev }];
+  const bonusId = 'quests-' + day;
+  const wasDone = questProgress(quests, todayEvents).every((q) => q.complete);
+  const nowDone = questProgress(quests, [...todayEvents, ...out]).every((q) => q.complete);
+  if (nowDone && !wasDone && !todayEvents.some((e) => e.id === bonusId)) out.push({ id: bonusId, day, kind: 'bonus', xp: XP.quests, nCorrect: 0, nTotal: 0 });
+  return out;
+}

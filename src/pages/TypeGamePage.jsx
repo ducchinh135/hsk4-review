@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import GameSummary from '../components/GameSummary.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useRunXp } from '../hooks/useProgress.js';
 import { checkTyped, finishItem, hintMask, loadSettings, newRound, pickWords } from '../games.js';
 import { shuffle } from '../random.js';
 import { Link } from '../router.jsx';
@@ -13,7 +14,8 @@ const PLACEHOLDERS = {
 
 // Typing game: see the meaning and type the Chinese word (mode "meaning"), or see the hanzi and type the pinyin with tones (mode "pinyin").
 export default function TypeGamePage({ mode }) {
-  const { marks, speech } = useApp();
+  const { marks, speech, progress } = useApp();
+  const xp = useRunXp(progress, 'game');
   const { getMark, setMark } = marks;
   const [round, setRound] = useState(() => newRound(pickWords(loadSettings(), getMark)));
   const [phase, setPhase] = useState('ask'); // 'ask' | 'right' | 'retype'
@@ -44,12 +46,16 @@ export default function TypeGamePage({ mode }) {
     reset();
   };
   const restart = (words) => {
+    xp.reset();
     speech.cancel();
     times.current = [];
     setRound(newRound(words));
     reset();
   };
   const say = () => word && speech.speak(word[0], 'type');
+  useEffect(() => {
+    if (!item) xp.finish();
+  }, [item, xp]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -90,6 +96,7 @@ export default function TypeGamePage({ mode }) {
       return;
     }
     if (item.attempt === 1) times.current.push(Date.now() - startedAt.current);
+    if (item.attempt === 1) xp.answer(res === 'ok' || res === 'synonym');
     if (res === 'ok' || res === 'synonym') {
       setResult(res);
       setPhase('right');
@@ -99,6 +106,7 @@ export default function TypeGamePage({ mode }) {
   const giveUp = () => {
     if (phase !== 'ask') return;
     if (item.attempt === 1) times.current.push(Date.now() - startedAt.current);
+    if (item.attempt === 1) xp.answer(false);
     fail('wrong', '');
   };
   const showHint = () => {

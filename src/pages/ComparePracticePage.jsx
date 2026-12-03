@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ChoiceBlank from '../components/ChoiceBlank.jsx';
 import LetterTabs from '../components/LetterTabs.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useRunXp } from '../hooks/useProgress.js';
 import {
   FILTER_NAMES,
   PAIR_BY_ID,
@@ -43,7 +44,7 @@ export default function ComparePracticePage({ scope }) {
 // group, at most 30 questions. Built once on mount; the shell remounts the page (key = viewVersion)
 // when account data changes, and the page above remounts this run when the letter changes.
 function PracticeRun({ scope, letter }) {
-  const { marks } = useApp();
+  const { marks, progress } = useApp();
   const { getMark, setMark, toggleMark } = marks;
   const review = scope === 'review';
   const max = review ? REVIEW_MAX : Infinity;
@@ -55,11 +56,18 @@ function PracticeRun({ scope, letter }) {
   });
   const fresh = (questions, run) => ({ questions, run, index: 0, answers: {}, showDone: false });
   const [state, setState] = useState(() => fresh(buildCompareQuiz(source.points, { max }), 0));
-  const restart = (questions) => setState((s) => fresh(questions, s.run + 1));
+  const restart = (questions) => {
+    xp.reset();
+    setState((s) => fresh(questions, s.run + 1));
+  };
   const go = (i) => setState((s) => ({ ...s, index: i, showDone: false }));
   const finish = () => setState((s) => ({ ...s, showDone: true }));
 
   const { questions, run, index, answers, showDone } = state;
+  const xp = useRunXp(progress, 'compare');
+  useEffect(() => {
+    if (showDone) xp.finish();
+  }, [showDone, xp]);
   const n = questions.length;
   const answerList = Object.values(answers);
   const answeredCount = answerList.length;
@@ -138,6 +146,7 @@ function PracticeRun({ scope, letter }) {
       if (answered) return;
       const ok = given === q.answer;
       const key = compareKey(q.pairId);
+      xp.answer(ok);
       if (!ok && getMark(key) !== 'r') setMark(key, 'r');
       setState((s) => ({ ...s, answers: { ...s.answers, [index]: { given, ok } } }));
     };

@@ -4,7 +4,8 @@ import ExamNav from '../components/ExamNav.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { useMedia } from '../hooks/useMedia.js';
 import { useApp } from '../context/AppContext.jsx';
-import { EXAM_MINUTES, SECTIONS, SECTION_NAME, TOTALS, WRITING_MINUTES, answeredCount, audioUrl, clipsOf, examKey, gapOf, getAttempt, gradeTest, isAnswered, isRight, listeningOf, mmss, newAttemptId, saveAttempt, saveResult, scaled, scoresOf, screensOf, sectionQuestions, testByNo, testName } from '../exam.js';
+import { useRunXp } from '../hooks/useProgress.js';
+import { EXAM_MINUTES, SECTIONS, SECTION_NAME, TOTALS, WRITING_MINUTES, answeredCount, audioUrl, clipsOf, examKey, gapOf, getAttempt, gradeTest, isAnswered, isRight, listeningOf, mmss, newAttemptId, saveAttempt, saveResult, scaled, score300, scoresOf, screensOf, sectionQuestions, testByNo, testName } from '../exam.js';
 import { Link } from '../router.jsx';
 
 const jump = (no) => document.getElementById('q' + no)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -93,10 +94,12 @@ function ExamAudio({ test, onNow, onEnd }) {
 // Every attempt is kept in the history (see exam.js): a practice one as you answer, a real one when handed
 // in. With `attempt` the page shows a saved attempt again, graded, instead of starting a new one.
 function ExamRun({ test: testNo, mode, attempt }) {
-  const { marks } = useApp();
+  const { marks, progress } = useApp();
   const test = testByNo(testNo);
   const reviewing = !!attempt;
   const real = mode === 'real' || reviewing;
+  // practice: 2 XP a right answer, recorded when the page is left; real exam: XP when handed in
+  const xp = useRunXp(progress, real ? 'exam-real' : 'exam');
   const all = TABS.flatMap((s) => sectionQuestions(test, s));
   const qOf = (no) => all.find((q) => q.no === no);
 
@@ -121,12 +124,14 @@ function ExamRun({ test: testNo, mode, attempt }) {
     // writing is typed text: it is graded when asked (onCheck), not on every keystroke
     if (!real && q.section !== 'writing' && isAnswered(q, v)) {
       setShown((s) => ({ ...s, [no]: true }));
+      xp.answer(isRight(q, v));
       if (!isRight(q, v)) markWrong(no);
     }
   };
   const onCheck = (no) => {
     const q = qOf(no);
     setShown((s) => ({ ...s, [no]: true }));
+    if (q.kind === 'sentence') xp.answer(isRight(q, answers[no]));
     if (q.kind === 'sentence' && !isRight(q, answers[no])) markWrong(no);
   };
   const onSelf = (no, v) => {
@@ -139,6 +144,10 @@ function ExamRun({ test: testNo, mode, attempt }) {
     const { listening: l, reading: r, writing: w, byNo } = res;
     for (const no of Object.keys(byNo)) if (!byNo[no]) markWrong(Number(no));
     saveResult(test.test, { listening: l.score, reading: r.score, writing: w.score });
+    if (!reviewing) {
+      for (const ok of Object.values({ ...l.byNo, ...r.byNo })) xp.answer(ok);
+      xp.finish({ score300: score300({ scores: scoresOf(test, latest.current), selfMarks: {} }).total });
+    }
     setResult(res);
     setPhase('result');
     window.scrollTo(0, 0);
@@ -147,6 +156,7 @@ function ExamRun({ test: testNo, mode, attempt }) {
   finishRef.current = finish;
 
   const reset = () => {
+    xp.reset();
     setAnswers({});
     setShown({});
     setSelfMarks({});

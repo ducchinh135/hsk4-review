@@ -163,3 +163,27 @@ a.exercise-card:hover{border-color:var(--accent);}
   .status-chip{top:10px; left:10px;}
 }
 @media (prefers-reduced-motion:reduce){ .speak-btn.speaking{animation:none;} }
+
+/* celebration at the end of a run */
+.celebrate-backdrop{position:fixed; inset:0; z-index:80; background:rgba(43,29,22,.45); display:grid; place-items:center; padding:16px; animation:fade-in var(--dur) ease-out;}
+.celebrate{width:min(420px,100%); max-height:calc(100vh - 32px); overflow-y:auto; background:var(--card); border-radius:20px; padding:24px 22px 20px; box-shadow:var(--shadow-lg);
+  display:flex; flex-direction:column; gap:14px; text-align:center; animation:pop-in .35s cubic-bezier(.2,1.4,.4,1);}
+.celebrate-xp{font-size:52px; font-weight:800; color:var(--accent); line-height:1; font-variant-numeric:tabular-nums;}
+.celebrate-xp span{font-size:22px;}
+.celebrate-level{background:var(--ok-wash); color:var(--ok); border-radius:12px; padding:10px; font-weight:700;}
+.celebrate-row{display:flex; flex-direction:column; gap:6px; text-align:left;}
+.celebrate-label{font-weight:700; font-size:14px;}
+.celebrate-hit{color:#1F6FB2; margin-left:6px;}
+.celebrate-bar{height:10px;}
+.celebrate-num{font-size:13px; color:var(--ink-2); text-align:right; font-variant-numeric:tabular-nums;}
+.celebrate-note{font-size:13px; color:var(--ink-2); font-weight:500;}
+.celebrate-streak{font-weight:700; font-size:16px;}
+.celebrate-streak.lit .flame{display:inline-block; animation:flame .6s ease-in-out 3 alternate;}
+.celebrate-leaves,.celebrate-badges{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.leaf-chip{background:var(--ok-wash); color:var(--ok); border-radius:999px; padding:3px 10px; font-size:16px; font-weight:700;}
+.badge-chip{background:var(--gold-wash); color:#9A5B05; border-radius:999px; padding:5px 12px; font-weight:700; font-size:14px;}
+.celebrate-go{margin-top:4px; padding:13px; font-size:16px;}
+@keyframes pop-in{from{transform:scale(.85); opacity:0;} to{transform:none; opacity:1;}}
+@keyframes fade-in{from{opacity:0;} to{opacity:1;}}
+@keyframes flame{from{transform:scale(1) rotate(-6deg);} to{transform:scale(1.35) rotate(6deg);}}
+@media (prefers-reduced-motion:reduce){ .celebrate,.celebrate-backdrop,.celebrate-streak.lit .flame{animation:none;} }

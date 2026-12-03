@@ -114,3 +114,44 @@ test('badgesOf() earns each badge from the numbers', () => {
   assert.ok(badgesOf({ longest: 0, known: 620, totalWords: 620, realSubmitted: 0, best300: 0, perfectRuns: 0, goalDays: 0, treeLevel: 5 }).includes('knownAll'));
   assert.ok(BADGES.every((b) => b.id && b.label && b.how));
 });
+
+import { planRun } from '../src/progress.js';
+
+const ids = () => {
+  let n = 0;
+  return () => 'id' + n++;
+};
+const plan = (over) => planRun({ day: 7, todayEvents: [], quests: QUESTS.slice(0, 3), newId: ids(), finished: true, results: [], ...over });
+
+test('planRun(): one event for a run, with its kind, XP and counts', () => {
+  const [e, ...rest] = plan({ kind: 'grammar', results: [true, false, true] });
+  assert.deepEqual(e, { id: 'id0', day: 7, kind: 'grammar', xp: 9, nCorrect: 2, nTotal: 3 });
+  assert.equal(rest.length, 0);
+  assert.deepEqual(plan({ kind: 'grammar', results: [] }), [], 'nothing answered, nothing recorded');
+});
+
+test('planRun(): card XP is 1 per card plus the finish bonus, never past 30 a day', () => {
+  assert.equal(plan({ kind: 'card', results: Array(20).fill(true) })[0].xp, 25);
+  const used = [{ id: 'a', kind: 'card', xp: 25, nCorrect: 20, nTotal: 20 }];
+  assert.equal(plan({ kind: 'card', results: Array(20).fill(true), todayEvents: used })[0].xp, 5);
+  const full = [{ id: 'a', kind: 'card', xp: 30, nCorrect: 25, nTotal: 25 }];
+  const [e] = plan({ kind: 'card', results: Array(20).fill(true), todayEvents: full });
+  assert.equal(e.xp, 0, 'still recorded (counts toward the card quest) but worth nothing');
+  assert.equal(e.nTotal, 20);
+});
+
+test('planRun(): meteors are 1 XP each, a real exam 30 (+20 from 180/300)', () => {
+  assert.equal(plan({ kind: 'game', hits: 12, results: [] })[0].xp, 17);
+  assert.equal(plan({ kind: 'exam-real', score300: 175, results: Array(85).fill(true) })[0].xp, 30);
+  assert.equal(plan({ kind: 'exam-real', score300: 180, results: Array(85).fill(true) })[0].xp, 50);
+});
+
+test('planRun(): finishing the third quest adds the +10 bonus once a day', () => {
+  const quests = [QUESTS.find((q) => q.id === 'xp30'), QUESTS.find((q) => q.id === 'perfect1'), QUESTS.find((q) => q.id === 'game1')];
+  const before = [{ id: 'g', kind: 'game', xp: 7, nCorrect: 1, nTotal: 1 }];
+  const out = plan({ kind: 'vocab', results: Array(5).fill(true), todayEvents: before, quests });
+  assert.equal(out.length, 2);
+  assert.deepEqual(out[1], { id: 'quests-7', day: 7, kind: 'bonus', xp: 10, nCorrect: 0, nTotal: 0 });
+  const again = plan({ kind: 'vocab', results: Array(5).fill(true), todayEvents: [...before, ...out], quests });
+  assert.equal(again.length, 1);
+});

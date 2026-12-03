@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import LessonSelect from '../components/LessonSelect.jsx';
 import { useApp } from '../context/AppContext.jsx';
+import { useRunXp } from '../hooks/useProgress.js';
 import { LESSON_LABELS } from '../lessons.js';
 import { Link } from '../router.jsx';
 import { GRADE_MARK, SOURCES, gradeCard, isDone, pickSessionWords, startSession } from '../session.js';
@@ -24,7 +25,8 @@ function loadSource() {
 // A flashcard session: about 20 cards from the lesson, each flipped and graded Quên / Khó / Nhớ,
 // then a summary. The page remounts when the lesson changes, which starts a new session.
 export default function ReviewPage() {
-  const { lesson, selectLesson, lessonWords, marks, speech } = useApp();
+  const { lesson, selectLesson, lessonWords, marks, speech, progress } = useApp();
+  const run = useRunXp(progress, 'card');
   const [source, setSource] = useState(loadSource);
   const newSession = useCallback((src) => startSession(pickSessionWords(lessonWords, marks.getMark, src)), [lessonWords, marks.getMark]);
   const [session, setSession] = useState(() => newSession(source));
@@ -39,6 +41,7 @@ export default function ReviewPage() {
   }, [session.pos, done]);
 
   const restart = (src = source) => {
+    run.reset();
     speech.cancel();
     setFlipped(false);
     setSession(newSession(src));
@@ -58,9 +61,12 @@ export default function ReviewPage() {
       marks.setMark(card[0], GRADE_MARK[g]);
       speech.cancel();
       setFlipped(false);
-      setSession((s) => gradeCard(s, g));
+      run.answer(g !== 'again');
+      const next = gradeCard(session, g);
+      setSession(next);
+      if (isDone(next)) run.finish();
     },
-    [card, marks, speech]
+    [card, marks, speech, run, session]
   );
 
   useEffect(() => {
