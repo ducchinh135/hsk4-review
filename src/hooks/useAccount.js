@@ -4,6 +4,7 @@ import { clearActivity, eventsToPush, loadActivity, markSent, mergeServerSummary
 import { studyDay } from '../day.js';
 import { attemptsToPush, clearAttempts, mergeServerAttempts, subscribeAttempts } from '../exam.js';
 import { clearSettings, loadSettings, mergeServerSettings, saveSeen, subscribeSettings } from '../settings.js';
+import { flushPrefs, getBoot, joinAccount, leaveServerMode } from '../store.js';
 
 async function api(method, path, body) {
   const res = await fetch(path, {
@@ -30,6 +31,7 @@ const LOCAL_ONLY = 'Tiến độ đang lưu trên máy này';
 //  onReplaced():   state changed wholesale, redraw the study view
 export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
   const [available, setAvailable] = useState(false);
+  const [ready, setReady] = useState(false); // the account's data has been loaded (or there is no account)
   const [user, setUserState] = useState(null);
   const [status, setStatus] = useState({ text: '', warn: false });
 
@@ -88,6 +90,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
         retry.current = setTimeout(() => doSync.current(false), 15000);
         return false;
       } finally {
+        if (first) setReady(true);
         syncing.current = false;
         if (pending.current) doSync.current(false);
       }
@@ -135,23 +138,36 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
 
   useEffect(() => {
     let cancelled = false;
+    // never leave the app on the loading screen because of a slow server
+    const giveUp = setTimeout(() => setReady(true), 8000);
     (async () => {
       try {
-        const r = await api('GET', '/api/me');
+        const boot = getBoot(); // main.jsx already asked /api/me before the first render
+        const r = boot ? { ok: true, data: { user: boot.user } } : await api('GET', '/api/me');
         if (cancelled || !r.ok || !r.data || !('user' in r.data)) return; // no backend: stay local-only
         setAvailable(true);
         setUser(r.data.user);
-        if (r.data.user) doSync.current(true);
+        if (r.data.user) {
+          doSync.current(true);
+          return;
+        }
       } catch {
         /* offline or no backend */
       }
+      if (!cancelled) setReady(true);
     })();
     const onOnline = () => userRef.current && doSync.current(false);
-    const onVisible = () => !document.hidden && userRef.current && doSync.current(false);
+    const onVisible = () => {
+      if (!userRef.current) return;
+      // hidden: nothing is kept in the browser, so send whatever is waiting before the page may be closed
+      clearTimeout(timer.current);
+      doSync.current(false);
+    };
     window.addEventListener('online', onOnline);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
+      clearTimeout(giveUp);
       clearTimeout(timer.current);
       clearTimeout(retry.current);
       window.removeEventListener('online', onOnline);
@@ -166,7 +182,8 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
       if (!r.ok) return (r.data && r.data.error) || 'Có lỗi xảy ra, thử lại sau.';
       setUser(r.data.user);
       say('');
-      doSync.current(true); // pull this account's progress and push local progress
+      await joinAccount(); // from now on nothing of this account is kept in the browser
+      doSync.current(true); // pull this account's progress and push what the guest had
       return null;
     } catch {
       return 'Không kết nối được máy chủ.';
@@ -186,6 +203,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
         return;
       }
     }
+    await flushPrefs(); // saved preferences and drafts, while still signed in
     await unsubscribeThisDevice(); // while still signed in, so the server row goes too
     try {
       await api('POST', '/api/logout', {});
@@ -194,6 +212,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
     }
     setUser(null);
     say('');
+    leaveServerMode(); // back to guest storage, with nothing of the account left in memory
     deps.current.clearMarks(); // do not leave this account's progress on a shared browser
     clearAttempts();
     clearActivity();
@@ -204,6 +223,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
 
   return {
     available,
+    ready,
     user,
     statusText: status.text || (user ? '' : LOCAL_ONLY),
     statusWarn: status.warn,

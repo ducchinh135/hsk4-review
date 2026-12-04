@@ -5,11 +5,12 @@ import { PARTS as LISTENING_PARTS } from '../listening.js';
 import { MISTAKE_KINDS, mistakesOf } from '../mistakes.js';
 import { PARTS as READING_PARTS } from '../reading.js';
 import { Link } from '../router.jsx';
+import { store } from '../store.js';
 
 const TAB_KEY = 'hsk4_mistakes_tab';
 const loadTab = () => {
   try {
-    return localStorage.getItem(TAB_KEY) || '';
+    return store.getItem(TAB_KEY) || '';
   } catch {
     return '';
   }
@@ -38,7 +39,7 @@ export default function MistakesPage() {
   const pick = (t) => {
     setTab(t);
     try {
-      localStorage.setItem(TAB_KEY, t);
+      store.setItem(TAB_KEY, t);
     } catch {
       /* ignore */
     }

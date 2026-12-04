@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { DEFAULT_HOUR, HOURS, currentPushState, hourLabel, urlBase64ToUint8Array } from '../push.js';
+import { store } from '../store.js';
 
 const HOUR_KEY = 'hsk4-remind-hour';
 const loadHour = () => {
-  const h = Number(localStorage.getItem(HOUR_KEY));
-  return Number.isInteger(h) && h >= 0 && h <= 23 && localStorage.getItem(HOUR_KEY) !== null ? h : DEFAULT_HOUR;
+  const h = Number(store.getItem(HOUR_KEY));
+  return Number.isInteger(h) && h >= 0 && h <= 23 && store.getItem(HOUR_KEY) !== null ? h : DEFAULT_HOUR;
 };
 
 const post = (path, body) =>
@@ -78,7 +79,7 @@ export default function ReminderBox({ user, onLogin }) {
     });
   const changeHour = (h) => {
     setHour(h);
-    localStorage.setItem(HOUR_KEY, String(h));
+    store.setItem(HOUR_KEY, String(h));
     if (on) run(() => subscribe(h));
   };
 

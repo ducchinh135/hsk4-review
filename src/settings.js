@@ -1,6 +1,7 @@
 // Per-user settings kept in localStorage and synced to the account (last write wins by updatedAt), and the
 // list of badges and tree level already celebrated (this device only).
 import { DEFAULT_GOAL, GOALS } from './progress.js';
+import { store } from './store.js';
 
 const KEY = 'hsk4_settings_v1';
 const SEEN_KEY = 'hsk4_seen_v1';
@@ -22,7 +23,7 @@ export function cleanSettings(data) {
 
 export function loadSettings() {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY));
+    const v = JSON.parse(store.getItem(KEY));
     if (v && v.data) return { data: cleanSettings(v.data), updatedAt: v.updatedAt || 0 };
   } catch {
     /* fall through */
@@ -33,7 +34,7 @@ export function loadSettings() {
 function write(v, fromServer) {
   memory = v;
   try {
-    localStorage.setItem(KEY, JSON.stringify(v));
+    store.setItem(KEY, JSON.stringify(v));
   } catch {
     /* storage unavailable */
   }
@@ -58,7 +59,7 @@ export function subscribeSettings(cb) {
 // { badges: [ids], level, started } — `started` false until the first visit after Part 2 is recorded.
 export function loadSeen() {
   try {
-    const v = JSON.parse(localStorage.getItem(SEEN_KEY));
+    const v = JSON.parse(store.getItem(SEEN_KEY));
     if (v && Array.isArray(v.badges)) return { badges: v.badges, level: v.level || 0, started: !!v.started };
   } catch {
     /* fall through */
@@ -67,7 +68,7 @@ export function loadSeen() {
 }
 export function saveSeen(v) {
   try {
-    localStorage.setItem(SEEN_KEY, JSON.stringify(v));
+    store.setItem(SEEN_KEY, JSON.stringify(v));
   } catch {
     /* storage unavailable: celebrations may repeat */
   }

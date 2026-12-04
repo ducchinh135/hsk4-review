@@ -2,6 +2,7 @@
 // no React so Node tests can use them.
 import RAW from './data/reading.json' with { type: 'json' };
 import { shuffle } from './random.js';
+import { store } from './store.js';
 
 // The three parts of the exam's reading section; only those in reading.json have content.
 export const PART_TABS = [
@@ -201,14 +202,14 @@ export function readKeyAction({ key, done, target }) {
 const PINYIN_KEY = 'hsk4_read_pinyin';
 export function loadShowPinyin() {
   try {
-    return localStorage.getItem(PINYIN_KEY) !== '0';
+    return store.getItem(PINYIN_KEY) !== '0';
   } catch {
     return true;
   }
 }
 export function saveShowPinyin(b) {
   try {
-    localStorage.setItem(PINYIN_KEY, b ? '1' : '0');
+    store.setItem(PINYIN_KEY, b ? '1' : '0');
   } catch {
     /* storage unavailable */
   }

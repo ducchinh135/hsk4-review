@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { pickVoice } from '../voice.js';
+import { store } from '../store.js';
 
 const AUTO_KEY = 'hsk4_autoSpeak';
 const TTS = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? window.speechSynthesis : null;
@@ -11,7 +12,7 @@ export function useSpeech() {
   const [speakingId, setSpeakingId] = useState(null);
   const [auto, setAuto] = useState(() => {
     try {
-      return localStorage.getItem(AUTO_KEY) === '1';
+      return store.getItem(AUTO_KEY) === '1';
     } catch {
       return false;
     }
@@ -103,7 +104,7 @@ export function useSpeech() {
     (on) => {
       setAuto(on);
       try {
-        localStorage.setItem(AUTO_KEY, on ? '1' : '0');
+        store.setItem(AUTO_KEY, on ? '1' : '0');
       } catch {
         /* ignore */
       }

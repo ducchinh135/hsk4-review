@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from '../router.jsx';
 import { SECTIONS, SECTION_GROUPS, sectionOf } from '../routes.js';
+import { store } from '../store.js';
 
 const KEY = 'hsk4_sidebar_collapsed';
-const load = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
-const save = (v) => { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch { /* storage unavailable */ } };
+const load = () => { try { return store.getItem(KEY) === '1'; } catch { return false; } };
+const save = (v) => { try { store.setItem(KEY, v ? '1' : '0'); } catch { /* storage unavailable */ } };
 
 export const splitLabel = (label) => {
   const [icon, ...rest] = label.split(' ');

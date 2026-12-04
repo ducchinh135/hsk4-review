@@ -1,10 +1,11 @@
 // Sound effects for the games, made with the Web Audio API so no audio files are needed.
 // Browser only; every call is a no-op when muted or when Web Audio is unavailable.
+import { store } from './store.js';
 const KEY = 'hsk4_games_sfx';
 let ctx = null;
 let muted = false;
 try {
-  muted = localStorage.getItem(KEY) === 'off';
+  muted = store.getItem(KEY) === 'off';
 } catch {
   /* storage unavailable */
 }
@@ -13,7 +14,7 @@ export const isMuted = () => muted;
 export function setMuted(value) {
   muted = value;
   try {
-    localStorage.setItem(KEY, value ? 'off' : 'on');
+    store.setItem(KEY, value ? 'off' : 'on');
   } catch {
     /* storage unavailable */
   }

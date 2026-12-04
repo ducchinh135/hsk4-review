@@ -4,13 +4,14 @@ import { useMarks } from '../hooks/useMarks.js';
 import { useProgress } from '../hooks/useProgress.js';
 import { useSpeech } from '../hooks/useSpeech.js';
 import { LESSON_ORDER, VOCAB } from '../lessons.js';
+import { store } from '../store.js';
 
 const FILTER_KEY = 'hsk4_filter';
 const FILTERS = ['all', 'new', 'r', 'k'];
 
 function loadFilter() {
   try {
-    const f = localStorage.getItem(FILTER_KEY);
+    const f = store.getItem(FILTER_KEY);
     return FILTERS.includes(f) ? f : 'all';
   } catch {
     return 'all';
@@ -86,7 +87,7 @@ export function AppProvider({ children }) {
   const applyFilter = (f) => {
     setFilter(f);
     try {
-      localStorage.setItem(FILTER_KEY, f);
+      store.setItem(FILTER_KEY, f);
     } catch {
       /* ignore */
     }

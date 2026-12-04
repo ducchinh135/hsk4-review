@@ -3,6 +3,7 @@
 import RAW from './data/compare.json' with { type: 'json' };
 import { GRAMMAR_FILTERS, buildRoundRobin, countPoints, filterPoints } from './grammar.js';
 import { shuffle } from './random.js';
+import { store } from './store.js';
 
 export { FILTER_NAMES } from './grammar.js';
 
@@ -70,7 +71,7 @@ const LETTER_KEY = 'hsk4_compare_letter';
 
 export function loadCompareFilter() {
   try {
-    const f = localStorage.getItem(FILTER_KEY);
+    const f = store.getItem(FILTER_KEY);
     return FILTER_IDS.includes(f) ? f : 'all';
   } catch {
     return 'all';
@@ -79,7 +80,7 @@ export function loadCompareFilter() {
 
 export function saveCompareFilter(f) {
   try {
-    localStorage.setItem(FILTER_KEY, f);
+    store.setItem(FILTER_KEY, f);
   } catch {
     /* private mode / quota: the filter just isn't remembered */
   }
@@ -88,7 +89,7 @@ export function saveCompareFilter(f) {
 // The saved letter if it still has groups, else the first letter that does ('' when none is written yet).
 export function loadCompareLetter(letters = LETTERS) {
   try {
-    const l = localStorage.getItem(LETTER_KEY);
+    const l = store.getItem(LETTER_KEY);
     if (letters.includes(l)) return l;
   } catch {
     /* private mode: fall through to the first letter */
@@ -98,7 +99,7 @@ export function loadCompareLetter(letters = LETTERS) {
 
 export function saveCompareLetter(letter) {
   try {
-    localStorage.setItem(LETTER_KEY, letter);
+    store.setItem(LETTER_KEY, letter);
   } catch {
     /* private mode / quota: the letter just isn't remembered */
   }

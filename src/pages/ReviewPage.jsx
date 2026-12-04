@@ -5,6 +5,7 @@ import { useRunXp } from '../hooks/useProgress.js';
 import { LESSON_LABELS } from '../lessons.js';
 import { Link } from '../router.jsx';
 import { GRADE_MARK, SOURCES, gradeCard, isDone, pickSessionWords, startSession } from '../session.js';
+import { store } from '../store.js';
 
 const SOURCE_KEY = 'hsk4_session_source';
 const GRADES = [
@@ -15,7 +16,7 @@ const GRADES = [
 
 function loadSource() {
   try {
-    const s = localStorage.getItem(SOURCE_KEY);
+    const s = store.getItem(SOURCE_KEY);
     return SOURCES.some(([k]) => k === s) ? s : 'due';
   } catch {
     return 'due';
@@ -49,7 +50,7 @@ export default function ReviewPage() {
   const pickSource = (s) => {
     setSource(s);
     try {
-      localStorage.setItem(SOURCE_KEY, s);
+      store.setItem(SOURCE_KEY, s);
     } catch {
       /* ignore */
     }

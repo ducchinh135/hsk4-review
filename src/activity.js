@@ -1,6 +1,7 @@
 // XP events recorded on this device, the queue not yet sent to the account, and the account's totals
 // from the server. The state functions are pure (unit-tested); the bottom of the file keeps the state in
 // localStorage and tells listeners about changes.
+import { store } from './store.js';
 
 const RECENT_DAYS = 8; // whole events kept this long, for the daily quests
 const PUSH_BATCH = 200;
@@ -72,7 +73,7 @@ let memory = null; // the last state written, for browsers that block storage
 
 export function loadActivity() {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY));
+    const v = JSON.parse(store.getItem(KEY));
     return v && typeof v === 'object' && v.days ? { ...emptyActivity(), ...v } : memory || emptyActivity();
   } catch {
     return memory || emptyActivity();
@@ -84,7 +85,7 @@ export function updateActivity(update, fromServer = false) {
   const next = update(loadActivity());
   memory = next;
   try {
-    localStorage.setItem(KEY, JSON.stringify(next));
+    store.setItem(KEY, JSON.stringify(next));
   } catch {
     /* storage unavailable: progress lives for this page only */
   }

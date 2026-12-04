@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { store } from '../store.js';
 
 const MARKS_KEY = 'hsk4_marks_v1';
 
@@ -6,7 +7,7 @@ const MARKS_KEY = 'hsk4_marks_v1';
 // `onLocalChange` fires after every local edit so the account hook can sync.
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(MARKS_KEY) || '{}') || {};
+    return JSON.parse(store.getItem(MARKS_KEY) || '{}') || {};
   } catch {
     return {};
   }
@@ -22,7 +23,7 @@ export function useMarks(onLocalChange) {
     ref.current = next;
     setMarks(next);
     try {
-      localStorage.setItem(MARKS_KEY, JSON.stringify(next));
+      store.setItem(MARKS_KEY, JSON.stringify(next));
     } catch {
       /* private mode / quota: keep working in memory */
     }

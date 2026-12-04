@@ -3,6 +3,7 @@
 import { ALL_WORDS, LESSON_ORDER, VOCAB } from './lessons.js';
 import { checkPinyin, pinyinKey } from './quiz.js';
 import { shuffle } from './random.js';
+import { store } from './store.js';
 
 export const GAMES = [
   {
@@ -64,7 +65,7 @@ export function normalizeSettings(raw) {
 
 export function loadSettings() {
   try {
-    return normalizeSettings(JSON.parse(localStorage.getItem(SETTINGS_KEY)));
+    return normalizeSettings(JSON.parse(store.getItem(SETTINGS_KEY)));
   } catch {
     return { ...DEFAULT_SETTINGS };
   }
@@ -72,7 +73,7 @@ export function loadSettings() {
 
 export function saveSettings(settings) {
   try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    store.setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch {
     /* storage unavailable */
   }

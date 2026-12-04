@@ -1,6 +1,7 @@
 // Grammar points and the practice logic, with no React so Node tests can use them.
 import RAW from './data/grammar.json' with { type: 'json' };
 import { shuffle } from './random.js';
+import { store } from './store.js';
 
 // lesson ('L1') -> its points in textbook order. Lessons not written yet have no key (or []).
 export const GRAMMAR = RAW;
@@ -25,7 +26,7 @@ const FILTER_KEY = 'hsk4_grammar_filter';
 
 export function loadGrammarFilter() {
   try {
-    const f = localStorage.getItem(FILTER_KEY);
+    const f = store.getItem(FILTER_KEY);
     return Object.hasOwn(FILTER_NAMES, f) ? f : 'all';
   } catch {
     return 'all';
@@ -34,7 +35,7 @@ export function loadGrammarFilter() {
 
 export function saveGrammarFilter(f) {
   try {
-    localStorage.setItem(FILTER_KEY, f);
+    store.setItem(FILTER_KEY, f);
   } catch {
     /* private mode / quota: the filter just isn't remembered */
   }

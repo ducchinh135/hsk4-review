@@ -4,11 +4,12 @@ import { EXAM_MINUTES, TESTS, WRITING_MINUTES, loadAttempts, loadExamDisplay, sa
 import { useMedia } from '../hooks/useMedia.js';
 import { EXAM_FILTERS, examCovers, filterTests } from '../mistakes.js';
 import { Link, navigate } from '../router.jsx';
+import { store } from '../store.js';
 
 const FILTER_KEY = 'hsk4_exam_filter';
 const loadFilter = () => {
   try {
-    const f = localStorage.getItem(FILTER_KEY);
+    const f = store.getItem(FILTER_KEY);
     return EXAM_FILTERS.some(([k]) => k === f) ? f : 'all';
   } catch {
     return 'all';
@@ -77,7 +78,7 @@ export default function ExamHubPage() {
   const pickFilter = (f) => {
     setFilter(f);
     try {
-      localStorage.setItem(FILTER_KEY, f);
+      store.setItem(FILTER_KEY, f);
     } catch {
       /* ignore */
     }

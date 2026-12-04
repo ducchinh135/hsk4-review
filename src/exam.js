@@ -45,6 +45,7 @@ import HH41110 from './data/exams/hsk4-hanban-H41110.json' with { type: 'json' }
 import HH41111 from './data/exams/hsk4-hanban-H41111.json' with { type: 'json' };
 import HH41218 from './data/exams/hsk4-hanban-H41218.json' with { type: 'json' };
 import AUDIO from './data/exams/audio-manifest.json' with { type: 'json' };
+import { store } from './store.js';
 
 const WRITING = [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10];
 const LISTENING = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10];
@@ -200,7 +201,7 @@ export const filledText = (text, word) => text.replace('___', word);
 const RESULTS_KEY = 'hsk4_exam_results_v2';
 export function loadResults() {
   try {
-    return JSON.parse(localStorage.getItem(RESULTS_KEY) || '{}') || {};
+    return JSON.parse(store.getItem(RESULTS_KEY) || '{}') || {};
   } catch {
     return {};
   }
@@ -211,7 +212,7 @@ export function saveResult(test, scores) {
   const total = (scores.listening || 0) + (scores.reading || 0);
   all[test] = { last: { ...scores, at: Date.now() }, best: Math.max(total, prev ? prev.best : 0) };
   try {
-    localStorage.setItem(RESULTS_KEY, JSON.stringify(all));
+    store.setItem(RESULTS_KEY, JSON.stringify(all));
   } catch {
     /* storage unavailable: the score is just not remembered */
   }
@@ -253,13 +254,13 @@ function legacyAttempts() {
 
 function rawAttempts() {
   try {
-    const raw = localStorage.getItem(ATTEMPTS_KEY);
+    const raw = store.getItem(ATTEMPTS_KEY);
     if (raw !== null) {
       const list = JSON.parse(raw);
       return Array.isArray(list) ? list : [];
     }
     const migrated = legacyAttempts();
-    if (migrated.length) localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(migrated));
+    if (migrated.length) store.setItem(ATTEMPTS_KEY, JSON.stringify(migrated));
     return migrated;
   } catch {
     return [];
@@ -268,7 +269,7 @@ function rawAttempts() {
 
 function writeAttempts(list) {
   try {
-    localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(list.slice(-MAX_ATTEMPTS)));
+    store.setItem(ATTEMPTS_KEY, JSON.stringify(list.slice(-MAX_ATTEMPTS)));
   } catch {
     /* storage unavailable or full: the attempt is just not remembered */
   }
@@ -317,14 +318,14 @@ export const getAttempt = (id) => loadAttempts().find((a) => a.id === id) || nul
 const SYNCED_KEY = 'hsk4_exam_attempts_synced_v1';
 function loadSynced() {
   try {
-    return JSON.parse(localStorage.getItem(SYNCED_KEY) || '{}') || {};
+    return JSON.parse(store.getItem(SYNCED_KEY) || '{}') || {};
   } catch {
     return {};
   }
 }
 function writeSynced(m) {
   try {
-    localStorage.setItem(SYNCED_KEY, JSON.stringify(m));
+    store.setItem(SYNCED_KEY, JSON.stringify(m));
   } catch {
     /* the next sync just sends everything again */
   }
@@ -366,8 +367,8 @@ export function mergeServerAttempts(server) {
 // On logout: do not leave this account's attempts on a shared browser.
 export function clearAttempts() {
   try {
-    localStorage.setItem(ATTEMPTS_KEY, '[]'); // not removed: an empty list keeps the old results from being carried over again
-    localStorage.removeItem(SYNCED_KEY);
+    store.setItem(ATTEMPTS_KEY, '[]'); // not removed: an empty list keeps the old results from being carried over again
+    store.removeItem(SYNCED_KEY);
   } catch {
     /* nothing to clear */
   }
@@ -403,14 +404,14 @@ export const latestRealAttempt = (attempts) =>
 const DISPLAY_KEY = 'hsk4_exam_display';
 export function loadExamDisplay() {
   try {
-    return localStorage.getItem(DISPLAY_KEY) === 'all' ? 'all' : 'one';
+    return store.getItem(DISPLAY_KEY) === 'all' ? 'all' : 'one';
   } catch {
     return 'one';
   }
 }
 export function saveExamDisplay(v) {
   try {
-    localStorage.setItem(DISPLAY_KEY, v === 'all' ? 'all' : 'one');
+    store.setItem(DISPLAY_KEY, v === 'all' ? 'all' : 'one');
   } catch {
     /* storage unavailable */
   }

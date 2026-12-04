@@ -281,3 +281,30 @@ test('push: a device belongs to one account, and malformed keys or endpoints are
     assert.equal((await call('POST', '/api/push/subscribe', { cookie: b.cookie, body: bad })).status, 400, JSON.stringify(bad).slice(0, 60));
   }
 });
+
+test('prefs: need a session; save, read back, overwrite and remove; per account', async () => {
+  assert.equal((await call('GET', '/api/prefs')).status, 401);
+  assert.equal((await call('PUT', '/api/prefs', { body: { prefs: { hsk4_filter: 'r' } } })).status, 401);
+  const u = await newUser();
+  assert.deepEqual((await call('GET', '/api/prefs', { cookie: u.cookie })).data, { prefs: {} });
+  const put = (prefs) => call('PUT', '/api/prefs', { cookie: u.cookie, body: { prefs } });
+  assert.equal((await put({ hsk4_filter: 'r', hsk4_write_3: '我今天…', 'hsk4-remind-hour': '21' })).status, 200);
+  assert.deepEqual((await call('GET', '/api/prefs', { cookie: u.cookie })).data.prefs, { hsk4_filter: 'r', hsk4_write_3: '我今天…', 'hsk4-remind-hour': '21' });
+  assert.equal((await put({ hsk4_filter: 'k', hsk4_write_3: null })).status, 200);
+  assert.deepEqual((await call('GET', '/api/prefs', { cookie: u.cookie })).data.prefs, { hsk4_filter: 'k', 'hsk4-remind-hour': '21' });
+  const other = await newUser();
+  assert.deepEqual((await call('GET', '/api/prefs', { cookie: other.cookie })).data, { prefs: {} });
+});
+
+test('prefs: rejects foreign keys, non-string values, huge values and too many keys', async () => {
+  const u = await newUser();
+  const put = (prefs) => call('PUT', '/api/prefs', { cookie: u.cookie, body: { prefs } });
+  assert.equal((await put({ session: 'x' })).status, 400);
+  assert.equal((await put({ hsk4_filter: 5 })).status, 400);
+  assert.equal((await put({ hsk4_write_1: 'x'.repeat(20001) })).status, 400);
+  assert.equal((await call('PUT', '/api/prefs', { cookie: u.cookie, body: { prefs: [] } })).status, 400);
+  const many = Object.fromEntries(Array.from({ length: 61 }, (_, i) => ['hsk4_k' + i, 'v']));
+  assert.equal((await put(many)).status, 413);
+  for (let b = 0; b < 5; b++) assert.equal((await put(Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`hsk4_b${b}_${i}`, 'v'])))).status, 200);
+  assert.equal((await put({ hsk4_one_more: 'v' })).status, 413); // 300 keys is the cap
+});

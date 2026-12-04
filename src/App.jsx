@@ -105,6 +105,8 @@ function Shell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.path]);
 
+  if (!account.ready) return <div className="boot">Đang tải tiến độ…</div>;
+
   const login = () => setAuthMode('login');
   const bottom = showsBottomNav(route.page);
   const shell = showsShell(route.page);

@@ -1,5 +1,6 @@
 // The HSK 3.0 speaking (说一说) and writing (写一写) prompts of each lesson, with no React so Node tests can use them.
 import RAW from './data/output-v3.json' with { type: 'json' };
+import { store } from './store.js';
 
 // lesson ('L1') -> { speak, write }, or null when that lesson has no prompts yet.
 export const outputOf = (lesson) => RAW[lesson] || null;
@@ -40,7 +41,7 @@ const draftKey = (lesson) => 'hsk4_write_' + lesson;
 
 export function loadDraft(lesson) {
   try {
-    return localStorage.getItem(draftKey(lesson)) || '';
+    return store.getItem(draftKey(lesson)) || '';
   } catch {
     return '';
   }
@@ -48,8 +49,8 @@ export function loadDraft(lesson) {
 
 export function saveDraft(lesson, text) {
   try {
-    if (text) localStorage.setItem(draftKey(lesson), text);
-    else localStorage.removeItem(draftKey(lesson));
+    if (text) store.setItem(draftKey(lesson), text);
+    else store.removeItem(draftKey(lesson));
   } catch {
     /* private mode / quota: the draft just isn't kept */
   }

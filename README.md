@@ -148,10 +148,11 @@ that when `dist/` has no `404.html`; `/api/*` still goes to the Functions.
 | `src/data/vocab-v3.json` | The 10 HSK 3.0 words per lesson (Bài 1–10) of the 升级指南, rows like `vocab.json` plus `[phrases, sentences]` (exactly 2 each); `lessons.js` appends them to their lesson and `isV3()` flags them ("3.0" badge). Grammar points flagged `v3: true` (ids `N.6`–`N.8`) sit at the end of `grammar.json`; `output-v3.json` holds the speaking and writing prompts (`src/output.js`) |
 | `src/data/practice.json` | Expanded HSK 4 textbook/workbook collocations (`phrases`) and context sentences (`sentences`) per word |
 | `server/app.js` | The Hono API: middleware (no-store, CSRF guard) and routes |
-| `server/routes/` | `auth.js` (`me`, `register`, `login`, `logout`) and `sync.js` |
+| `server/routes/` | `auth.js` (`me`, `register`, `login`, `logout`), `sync.js`, `exams.js`, `activity.js`, `push.js` and `prefs.js` (`GET`/`PUT /api/prefs`: filters, switches, drafts) |
+| `src/store.js` | Where the app remembers things. A guest uses localStorage; a signed-in learner keeps nothing in the browser: values live in memory, marks / XP / exam attempts / settings go through their sync routes and every other `hsk4_*` key goes to `/api/prefs`. Signing in moves the guest's localStorage into the account, signing out empties it |
 | `server/lib/` | PBKDF2 hashing + HMAC (`crypto.js`), signed session cookie (`session.js`), login throttling (`throttle.js`) |
 | `functions/api/[[route]].js` | Mounts the Hono app on Cloudflare Pages Functions |
-| `migrations/` | D1 schema: `0001_init.sql` (`users`, `progress`, `attempts`), `0002_srs.sql` (`srs`, no longer used by the frontend), `0003_exam_attempts.sql`, `0004_activity.sql` (`activity` XP events, `user_settings`) |
+| `migrations/` | D1 schema: `0001_init.sql` (`users`, `progress`, `attempts`), `0002_srs.sql` (`srs`, no longer used by the frontend), `0003_exam_attempts.sql`, `0004_activity.sql` (`activity` XP events, `user_settings`), `0005_push.sql`, `0006_prefs.sql` (`user_prefs`) |
 | `tests/api.test.mjs` | Integration tests for the API |
 | `tests/dashboard.test.mjs`, `tests/session.test.mjs`, `tests/progress.test.mjs`, `tests/activity.test.mjs`, `tests/quiz.test.mjs`, `tests/router.test.mjs`, `tests/grammar.test.mjs`, `tests/compare.test.mjs`, `tests/listening.test.mjs`, `tests/reading.test.mjs`, `tests/games.test.mjs`, `tests/voice.test.mjs` | Unit tests for the quiz, URL matching, grammar, confusable-words, listening, reading and games logic and data, and the choice of the browser voice (no server needed) |
 

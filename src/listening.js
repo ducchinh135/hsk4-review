@@ -2,6 +2,7 @@
 // no React so Node tests can use them.
 import RAW from './data/listening.json' with { type: 'json' };
 import { shuffle } from './random.js';
+import { store } from './store.js';
 
 // The three parts of the exam's listening section; only those in listening.json have content.
 export const PART_TABS = [
@@ -75,7 +76,7 @@ const PINYIN_KEY = 'hsk4_listen_pinyin';
 
 export function loadRate() {
   try {
-    const r = Number(localStorage.getItem(RATE_KEY));
+    const r = Number(store.getItem(RATE_KEY));
     return RATES.includes(r) ? r : 1;
   } catch {
     return 1;
@@ -83,21 +84,21 @@ export function loadRate() {
 }
 export function saveRate(r) {
   try {
-    localStorage.setItem(RATE_KEY, String(r));
+    store.setItem(RATE_KEY, String(r));
   } catch {
     /* storage unavailable */
   }
 }
 export function loadShowPinyin() {
   try {
-    return localStorage.getItem(PINYIN_KEY) !== '0';
+    return store.getItem(PINYIN_KEY) !== '0';
   } catch {
     return true;
   }
 }
 export function saveShowPinyin(b) {
   try {
-    localStorage.setItem(PINYIN_KEY, b ? '1' : '0');
+    store.setItem(PINYIN_KEY, b ? '1' : '0');
   } catch {
     /* storage unavailable */
   }

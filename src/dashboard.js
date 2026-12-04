@@ -1,6 +1,7 @@
 // Numbers for the Tổng quan page, from the marks and exam attempts only (no React, unit-tested).
 import { TESTS } from './exam.js';
 import { ALL_HANZI, ALL_WORDS } from './lessons.js';
+import { store } from './store.js';
 
 const HANZI = new Set(ALL_HANZI);
 const PREFIX = { 'g:': 'grammar', 'c:': 'compare', 'l:': 'listening', 'r:': 'reading', 'x:': 'exam' };
@@ -33,7 +34,7 @@ const LAST_KEY = 'hsk4_last_page';
 // The storage is looked up inside the try: reading `localStorage` itself throws when site data is blocked.
 export function loadLastPage(storage) {
   try {
-    storage ??= globalThis.localStorage;
+    storage ??= store;
     const v = JSON.parse(storage.getItem(LAST_KEY));
     return v && typeof v.path === 'string' && typeof v.title === 'string' ? { path: v.path, title: v.title } : null;
   } catch {
@@ -42,7 +43,7 @@ export function loadLastPage(storage) {
 }
 export function saveLastPage({ path, title }, storage) {
   try {
-    storage ??= globalThis.localStorage;
+    storage ??= store;
     storage.setItem(LAST_KEY, JSON.stringify({ path, title }));
   } catch {
     /* storage unavailable: the dashboard just offers Bài 1 */
