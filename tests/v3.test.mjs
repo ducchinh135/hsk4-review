@@ -64,3 +64,18 @@ test('/speaking is its own page', () => {
   assert.deepEqual(matchRoute('/speaking'), { page: 'speaking', params: {}, path: '/speaking' });
   assert.equal(matchRoute('/speaking/x').path, '/speaking');
 });
+
+import { countHan, clock, SPEAK_SECONDS, WRITE_MIN } from '../src/output.js';
+
+test('countHan counts only Chinese characters', () => {
+  assert.equal(countHan(''), 0);
+  assert.equal(countHan('我今年20岁，是青年。 abc'), 7);
+  assert.equal(countHan('，。！？ 123'), 0);
+  assert.equal(WRITE_MIN, 80);
+});
+
+test('clock formats the speaking timer', () => {
+  assert.equal(clock(SPEAK_SECONDS), '2:00');
+  assert.equal(clock(59), '0:59');
+  assert.equal(clock(0), '0:00');
+});

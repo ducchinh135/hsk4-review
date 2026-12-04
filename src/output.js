@@ -25,3 +25,32 @@ export function validateOutput(data, lessonKeys) {
   }
   return errors;
 }
+
+// ---------- writing practice ----------
+
+export const WRITE_MIN = 80; // the HSK 3.0 level 4 writing task: at least 80 characters
+export const SPEAK_SECONDS = 120; // and the 2-minute speaking task
+
+// Chinese characters in a text (punctuation, digits and Latin letters do not count).
+export const countHan = (s) => (String(s).match(/\p{Script=Han}/gu) || []).length;
+
+export const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+const draftKey = (lesson) => 'hsk4_write_' + lesson;
+
+export function loadDraft(lesson) {
+  try {
+    return localStorage.getItem(draftKey(lesson)) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function saveDraft(lesson, text) {
+  try {
+    if (text) localStorage.setItem(draftKey(lesson), text);
+    else localStorage.removeItem(draftKey(lesson));
+  } catch {
+    /* private mode / quota: the draft just isn't kept */
+  }
+}
