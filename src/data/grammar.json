@@ -615,6 +615,375 @@
           "vi": "Về mặt tình cảm, họ gặp khó khăn."
         }
       ]
+    },
+    {
+      "id": "1.6",
+      "v3": true,
+      "title": "借用名量词：脸、手、盒、屋子、桌子",
+      "pattern": "一 + 脸/手/盒/屋子/桌子 + 名词/形容词",
+      "meaning": "Mượn danh từ làm lượng từ: 脸 (cả khuôn mặt), 手 (tài nghệ), 盒 (một hộp), 屋子 (cả căn phòng), 桌子 (cả một bàn).",
+      "notes": [
+        "一脸 + danh từ/tính từ: cả khuôn mặt đầy cái gì đó hoặc mang một vẻ mặt (thường là chất lỏng, biểu cảm): 一脸汗, 一脸幸福.",
+        "一手 + danh từ: chỉ một tài nghệ, kỹ năng: 一手好菜, 一手好画, 一手好字.",
+        "数词/指示代词 + 盒 + danh từ: đếm vật đựng được trong hộp: 两盒牛奶, 那盒巧克力.",
+        "一屋子 + danh từ: nhấn mạnh nhiều, đầy cả căn phòng: 一屋子人, 一屋子书.",
+        "数词 + 桌子 + danh từ: đồ để trên một bàn hoặc người ngồi quanh bàn: 一桌子菜, 一桌子人."
+      ],
+      "examples": [
+        [
+          "看你这一脸汗，打球累了吧？快去洗洗脸，吃饭。",
+          "Kàn nǐ zhè yì liǎn hàn, dǎ qiú lèi le ba? Kuài qù xǐxi liǎn, chīfàn.",
+          "Nhìn mặt bạn đầy mồ hôi kìa, chơi bóng mệt rồi phải không? Mau đi rửa mặt rồi ăn cơm."
+        ],
+        [
+          "妈妈做的菜太好吃了！我也希望能像她一样做一手好菜。",
+          "Māma zuò de cài tài hǎochī le! Wǒ yě xīwàng néng xiàng tā yíyàng zuò yì shǒu hǎo cài.",
+          "Món mẹ nấu ngon quá! Tôi cũng mong nấu được một tay ngon như mẹ."
+        ],
+        [
+          "我买了两盒牛奶，你要喝吗？",
+          "Wǒ mǎi le liǎng hé niúnǎi, nǐ yào hē ma?",
+          "Tôi mua hai hộp sữa, bạn uống không?"
+        ],
+        [
+          "我生日那天，家里来了一屋子人，特别热闹。",
+          "Wǒ shēngrì nà tiān, jiā li lái le yì wūzi rén, tèbié rènao.",
+          "Hôm sinh nhật tôi, nhà có cả một phòng người đến, rất náo nhiệt."
+        ],
+        [
+          "每次放假回家，妈妈都会做一桌子好吃的菜。",
+          "Měi cì fàngjià huí jiā, māma dōu huì zuò yì zhuōzi hǎochī de cài.",
+          "Mỗi lần nghỉ về nhà, mẹ đều nấu cả một bàn món ngon."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "我爷爷的字写得特别好，爸爸也写得一___好字。",
+          "options": [
+            "手",
+            "脸",
+            "盒",
+            "桌子"
+          ],
+          "answer": "手",
+          "explain": "Chỉ tài nghệ viết chữ → 一手好字. 脸 chỉ vẻ mặt, 盒 là hộp, 桌子 là bàn."
+        },
+        {
+          "type": "choice",
+          "q": "看你一___不高兴的样子，发生什么事了？",
+          "options": [
+            "脸",
+            "手",
+            "盒",
+            "屋子"
+          ],
+          "answer": "脸",
+          "explain": "Vẻ mặt không vui trải khắp mặt → 一脸 + biểu cảm."
+        },
+        {
+          "type": "choice",
+          "q": "晚会开始了，来了一___人，特别热闹。",
+          "options": [
+            "屋子",
+            "盒",
+            "手",
+            "脸"
+          ],
+          "answer": "屋子",
+          "explain": "Nhiều người đầy cả căn phòng → 一屋子人."
+        },
+        {
+          "type": "choice",
+          "q": "冰箱里的那___鸡蛋呢？",
+          "options": [
+            "盒",
+            "脸",
+            "手",
+            "屋子"
+          ],
+          "answer": "盒",
+          "explain": "Trứng đựng trong hộp → 那盒鸡蛋."
+        },
+        {
+          "type": "choice",
+          "q": "今天是什么日子？怎么做了一___菜？",
+          "options": [
+            "桌子",
+            "脸",
+            "手",
+            "盒"
+          ],
+          "answer": "桌子",
+          "explain": "Đồ ăn bày đầy một bàn → 一桌子菜."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "他",
+            "写得",
+            "一手",
+            "好字"
+          ],
+          "answer": "他写得一手好字。",
+          "alt": [],
+          "vi": "Anh ấy viết chữ rất đẹp."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "桌子上",
+            "那盒",
+            "巧克力",
+            "被弟弟",
+            "吃光了"
+          ],
+          "answer": "桌子上那盒巧克力被弟弟吃光了。",
+          "alt": [],
+          "vi": "Hộp sô-cô-la trên bàn bị em trai ăn hết rồi."
+        }
+      ]
+    },
+    {
+      "id": "1.7",
+      "v3": true,
+      "title": "频率副词：老",
+      "pattern": "老 + 动词/动词短语",
+      "meaning": "Phó từ tần suất: hành động lặp lại nhiều lần hoặc kéo dài không dứt, tương đương 经常, 总是 (hay mang sắc thái phàn nàn).",
+      "notes": [
+        "老 đứng trước động từ hoặc cụm động từ: 老发脾气, 老爱开玩笑, 老为我着急.",
+        "Nghĩa gần 经常/总是, thường dùng trong khẩu ngữ, hay kèm cảm xúc không hài lòng (cứ hay…, hoài…).",
+        "Khác 老是: 老是 cũng là phó từ tần suất nhưng đứng trước động từ như một từ hai âm tiết (老是迟到)."
+      ],
+      "examples": [
+        [
+          "你不要因为一点儿小事就老发脾气。",
+          "Nǐ bú yào yīnwèi yìdiǎnr xiǎoshì jiù lǎo fā píqi.",
+          "Bạn đừng vì chuyện nhỏ mà cứ hay nổi nóng."
+        ],
+        [
+          "哥哥很幽默，老爱跟朋友开玩笑，大家都愿意跟他一起玩。",
+          "Gēge hěn yōumò, lǎo ài gēn péngyou kāi wánxiào, dàjiā dōu yuànyì gēn tā yìqǐ wán.",
+          "Anh trai rất hài hước, hay đùa với bạn bè nên ai cũng muốn chơi cùng."
+        ],
+        [
+          "妈妈老为我结婚的事情着急，但是我觉得自己还很年轻，不想这么早结婚。",
+          "Māma lǎo wèi wǒ jiéhūn de shìqing zháojí, dànshì wǒ juéde zìjǐ hái hěn niánqīng, bù xiǎng zhème zǎo jiéhūn.",
+          "Mẹ cứ lo chuyện cưới xin của tôi, nhưng tôi thấy mình còn trẻ, chưa muốn kết hôn sớm."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "刚出国留学的时候，我对那里的生活一点儿也不习惯，___想家。",
+          "options": [
+            "老",
+            "刚",
+            "再",
+            "才"
+          ],
+          "answer": "老",
+          "explain": "老 + động từ = cứ hay, hoài: 老想家 (cứ nhớ nhà)."
+        },
+        {
+          "type": "choice",
+          "q": "哥哥很幽默，___爱跟朋友开玩笑。",
+          "options": [
+            "老",
+            "刚",
+            "再",
+            "才"
+          ],
+          "answer": "老",
+          "explain": "老爱 + động từ: hay thích. 刚/再/才 không đi với 爱 theo nghĩa này."
+        },
+        {
+          "type": "choice",
+          "q": "你不要因为一点儿小事就___发脾气。",
+          "options": [
+            "老",
+            "刚",
+            "才",
+            "更"
+          ],
+          "answer": "老",
+          "explain": "老发脾气: cứ hay nổi nóng, hành động lặp lại nhiều lần."
+        },
+        {
+          "type": "choice",
+          "q": "妈妈___为我结婚的事情着急。",
+          "options": [
+            "老",
+            "才",
+            "刚",
+            "更"
+          ],
+          "answer": "老",
+          "explain": "老为……着急: cứ lo lắng hoài."
+        },
+        {
+          "type": "choice",
+          "q": "他每天晚睡晚起，所以眼睛___不舒服。",
+          "options": [
+            "老",
+            "刚",
+            "再",
+            "才"
+          ],
+          "answer": "老",
+          "explain": "老不舒服: cứ khó chịu liên tục. 刚 (vừa), 再 (lại), 才 (mới) sai nghĩa."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "你",
+            "别",
+            "老",
+            "看手机"
+          ],
+          "answer": "你别老看手机。",
+          "alt": [],
+          "vi": "Bạn đừng cứ nhìn điện thoại mãi."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "妈妈",
+            "老",
+            "为我",
+            "着急"
+          ],
+          "answer": "妈妈老为我着急。",
+          "alt": [],
+          "vi": "Mẹ cứ lo lắng cho tôi."
+        }
+      ]
+    },
+    {
+      "id": "1.8",
+      "v3": true,
+      "title": "固定短语：一A一B",
+      "pattern": "一 + A + 一 + B",
+      "meaning": "Cụm cố định bốn chữ dạng 一A一B, diễn tả sự tỉ mỉ, đầy đủ hoặc trọn vẹn: 一心一意, 一生一世, 一五一十, 一言一行, 一针一线.",
+      "notes": [
+        "一心一意: một lòng một dạ, chuyên tâm (học tập, làm việc).",
+        "一生一世: cả đời, trọn đời.",
+        "一五一十: kể đầy đủ, rành mạch từng chi tiết (thường đi với 地 + động từ).",
+        "一言一行: từng lời nói, việc làm.",
+        "一针一线: từng mũi kim sợi chỉ, nghĩa bóng là từng chút công sức."
+      ],
+      "examples": [
+        [
+          "学习的时候要一心一意，不要一边看书一边玩手机。",
+          "Xuéxí de shíhou yào yìxīn-yíyì, bú yào yìbiān kàn shū yìbiān wán shǒujī.",
+          "Lúc học phải toàn tâm toàn ý, đừng vừa đọc sách vừa nghịch điện thoại."
+        ],
+        [
+          "相爱的两个人，都希望能一生一世在一起，永远不分开。",
+          "Xiāng'ài de liǎng ge rén, dōu xīwàng néng yìshēng-yíshì zài yìqǐ, yǒngyuǎn bù fēnkāi.",
+          "Hai người yêu nhau đều mong được ở bên nhau trọn đời, mãi không chia xa."
+        ],
+        [
+          "我把事情的经过一五一十地告诉了妈妈。",
+          "Wǒ bǎ shìqing de jīngguò yìwǔ-yìshí de gàosu le māma.",
+          "Tôi kể cho mẹ nghe đầu đuôi sự việc một cách đầy đủ."
+        ],
+        [
+          "不管是做人还是做事，我们都要注意自己的一言一行。",
+          "Bùguǎn shì zuòrén háishi zuòshì, wǒmen dōu yào zhùyì zìjǐ de yìyán-yìxíng.",
+          "Dù làm người hay làm việc, chúng ta đều phải chú ý từng lời nói việc làm của mình."
+        ],
+        [
+          "这件衣服是妈妈亲手做的，里面的一针一线都是她的爱。",
+          "Zhè jiàn yīfu shì māma qīnshǒu zuò de, lǐmiàn de yìzhēn-yíxiàn dōu shì tā de ài.",
+          "Chiếc áo này do mẹ tự tay làm, từng mũi kim sợi chỉ đều là tình yêu của mẹ."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "别老想着玩电脑游戏，学习的时候要___。",
+          "options": [
+            "一心一意",
+            "一生一世",
+            "一五一十",
+            "一针一线"
+          ],
+          "answer": "一心一意",
+          "explain": "Học tập cần chuyên tâm → 一心一意."
+        },
+        {
+          "type": "choice",
+          "q": "请你把今天发生的事情___地告诉老师。",
+          "options": [
+            "一五一十",
+            "一心一意",
+            "一生一世",
+            "一言一行"
+          ],
+          "answer": "一五一十",
+          "explain": "Kể đầy đủ từng chi tiết → 一五一十地告诉."
+        },
+        {
+          "type": "choice",
+          "q": "我希望___和家人在一起，快乐地生活。",
+          "options": [
+            "一生一世",
+            "一五一十",
+            "一言一行",
+            "一针一线"
+          ],
+          "answer": "一生一世",
+          "explain": "Ở bên gia đình trọn đời → 一生一世."
+        },
+        {
+          "type": "choice",
+          "q": "不管是做人还是做事，我们都要注意自己的___。",
+          "options": [
+            "一言一行",
+            "一心一意",
+            "一生一世",
+            "一针一线"
+          ],
+          "answer": "一言一行",
+          "explain": "Chú ý từng lời nói việc làm → 一言一行."
+        },
+        {
+          "type": "choice",
+          "q": "这件衣服是妈妈亲手做的，里面的___都是她的爱。",
+          "options": [
+            "一针一线",
+            "一心一意",
+            "一五一十",
+            "一言一行"
+          ],
+          "answer": "一针一线",
+          "explain": "Áo may tay, từng mũi kim sợi chỉ → 一针一线."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "他",
+            "把事情的经过",
+            "一五一十",
+            "地告诉了妈妈"
+          ],
+          "answer": "他把事情的经过一五一十地告诉了妈妈。",
+          "alt": [],
+          "vi": "Anh ấy kể cho mẹ nghe đầu đuôi sự việc."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "学习的时候",
+            "要",
+            "一心一意"
+          ],
+          "answer": "学习的时候要一心一意。",
+          "alt": [],
+          "vi": "Lúc học phải toàn tâm toàn ý."
+        }
+      ]
     }
   ],
   "L2": [
@@ -1209,6 +1578,378 @@
           "answer": "我们要清楚自己想要的，而不要被别人影响。",
           "alt": [],
           "vi": "Chúng ta cần rõ mình muốn gì, chứ đừng để người khác ảnh hưởng."
+        }
+      ]
+    },
+    {
+      "id": "2.6",
+      "v3": true,
+      "title": "选择复句：不是……，就是……",
+      "pattern": "主语 + 不是 + A（动词/名词/小句），就是 + B（动词/名词/小句）",
+      "meaning": "Không phải … thì là …: trong hai tình huống chỉ có một, không có khả năng thứ ba; thường tả việc xảy ra thường xuyên, mang tính thói quen, giọng khẳng định.",
+      "notes": [
+        "不是……，就是……: nêu hai khả năng, nhất định là một trong hai, không có khả năng khác.",
+        "Thường dùng để tả tình huống hay lặp lại hoặc thói quen; giọng điệu khá khẳng định.",
+        "A và B nên cùng loại (cùng là động từ, danh từ hoặc mệnh đề) và có nghĩa song song: 不是看书，就是散步.",
+        "Chủ ngữ đứng trước 不是, không lặp lại trước 就是: 我不是在家看书，就是出去散步."
+      ],
+      "examples": [
+        [
+          "冬天这里不是下雪，就是刮大风。",
+          "Dōngtiān zhèlǐ bú shì xià xuě, jiùshì guā dàfēng.",
+          "Mùa đông ở đây không có tuyết rơi thì cũng gió lớn."
+        ],
+        [
+          "在北京租房子真不容易，不是离公司太远，就是价格太贵。",
+          "Zài Běijīng zū fángzi zhēn bù róngyì, bú shì lí gōngsī tài yuǎn, jiùshì jiàgé tài guì.",
+          "Thuê nhà ở Bắc Kinh thật không dễ, không phải cách công ty quá xa thì là giá quá đắt."
+        ],
+        [
+          "A：周末你一般做什么？B：我不是在家看书，就是出去散步。",
+          "A: Zhōumò nǐ yìbān zuò shénme? B: Wǒ bú shì zài jiā kàn shū, jiùshì chūqù sànbù.",
+          "A: Cuối tuần bạn thường làm gì? B: Tôi không ở nhà đọc sách thì cũng ra ngoài đi dạo."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "我不太会做饭，平时不是吃方便面，___吃饺子。",
+          "options": [
+            "就是",
+            "但是",
+            "因为",
+            "如果"
+          ],
+          "answer": "就是",
+          "explain": "Cấu trúc cố định là 不是……，就是……. 但是/因为/如果 không tạo thành cặp với 不是 để nói \"không A thì B\"."
+        },
+        {
+          "type": "choice",
+          "q": "恋爱的时候，我们___一起吃饭，就是一起看电影，每天都很开心。",
+          "options": [
+            "不是",
+            "没有",
+            "不要",
+            "不能"
+          ],
+          "answer": "不是",
+          "explain": "Vế sau có 就是 nên vế trước phải là 不是 để thành cặp 不是……，就是……. 没有/不要/不能 không ghép với 就是 theo nghĩa này."
+        },
+        {
+          "type": "choice",
+          "q": "我周末一般不是在家看书，就是___。",
+          "options": [
+            "出去散步",
+            "散步好吗",
+            "很喜欢散步",
+            "散步了吗"
+          ],
+          "answer": "出去散步",
+          "explain": "B phải là một hoạt động song song với A (在家看书) → 出去散步. Các phương án còn lại là câu hỏi hoặc câu nhận xét, không song song với A."
+        },
+        {
+          "type": "choice",
+          "q": "小王最近很忙，每天不是加班，___出差，很少回家。",
+          "options": [
+            "就是",
+            "还是",
+            "可是",
+            "而且"
+          ],
+          "answer": "就是",
+          "explain": "Hai việc luân phiên, không có khả năng khác → 不是……，就是…… . 还是/可是/而且 không dùng sau 不是 theo nghĩa này."
+        },
+        {
+          "type": "choice",
+          "q": "我们这儿春天___刮风，就是下雨，很少有晴天。",
+          "options": [
+            "不是",
+            "不但",
+            "虽然",
+            "因为"
+          ],
+          "answer": "不是",
+          "explain": "Cặp 就是 ở vế sau cần 不是 ở vế trước. 不但 đi với 而且/还, 虽然 đi với 但是, 因为 đi với 所以."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "他很爱运动",
+            "周末",
+            "不是踢足球",
+            "就是打篮球"
+          ],
+          "answer": "他很爱运动，周末不是踢足球，就是打篮球。",
+          "alt": [],
+          "vi": "Anh ấy rất thích thể thao, cuối tuần không đá bóng thì chơi bóng rổ."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "在北京租房子真不容易",
+            "不是离公司太远",
+            "就是价格太贵"
+          ],
+          "answer": "在北京租房子真不容易，不是离公司太远，就是价格太贵。",
+          "alt": [],
+          "vi": "Thuê nhà ở Bắc Kinh thật không dễ, không phải cách công ty quá xa thì là giá quá đắt."
+        }
+      ]
+    },
+    {
+      "id": "2.7",
+      "v3": true,
+      "title": "动量词：场、顿、趟",
+      "pattern": "动词 + 数词（一可省）+ 场/顿/趟 + 宾语",
+      "meaning": "Động lượng từ: 场 đếm một sự việc có quá trình trọn vẹn (mưa, bệnh…), 顿 đếm bữa ăn hoặc một lần mắng, 趟 đếm một chuyến đi và về.",
+      "notes": [
+        "场 (chǎng): đếm hiện tượng hoặc sự việc kéo dài một khoảng thời gian, có quá trình đầy đủ từ lúc bắt đầu đến lúc kết thúc; hay đi với 雨、雪、风、病: 下了一场大雨, 生了一场大病.",
+        "顿 (dùn): chủ yếu dùng cho việc ăn uống (吃一顿饭, 三顿正餐); cũng dùng cho hành động một lần, trọn vẹn như mắng, phê bình (骂了一顿).",
+        "趟 (tàng): chỉ một lượt đi và quay lại, nhấn mạnh \"đi rồi trở về\": 去趟超市, 回了趟宿舍.",
+        "Cấu trúc chung: động từ + số từ + động lượng từ + tân ngữ; khi số từ là 一 thì có thể bỏ: 吃了顿火锅, 去趟超市."
+      ],
+      "examples": [
+        [
+          "他生了一场大病，在医院住了一个月才出院。",
+          "Tā shēng le yì chǎng dàbìng, zài yīyuàn zhù le yí ge yuè cái chūyuàn.",
+          "Anh ấy bị một trận ốm nặng, nằm viện một tháng mới ra viện."
+        ],
+        [
+          "早上下了一场大雨，很难打到出租车。",
+          "Zǎoshang xià le yì chǎng dàyǔ, hěn nán dǎ dào chūzūchē.",
+          "Sáng nay mưa một trận lớn, rất khó bắt được taxi."
+        ],
+        [
+          "周末的时候，我们一起去饭店吃了顿火锅。",
+          "Zhōumò de shíhou, wǒmen yìqǐ qù fàndiàn chī le dùn huǒguō.",
+          "Cuối tuần, chúng tôi cùng đi nhà hàng ăn một bữa lẩu."
+        ],
+        [
+          "为了身体健康，我们每天应该按时吃三顿正餐。",
+          "Wèile shēntǐ jiànkāng, wǒmen měi tiān yīnggāi ànshí chī sān dùn zhèngcān.",
+          "Để giữ gìn sức khỏe, mỗi ngày chúng ta nên ăn đúng giờ ba bữa chính."
+        ],
+        [
+          "我们去趟超市吧，明天出去玩得买点儿水果和面包。",
+          "Wǒmen qù tàng chāoshì ba, míngtiān chūqù wán děi mǎi diǎnr shuǐguǒ hé miànbāo.",
+          "Chúng ta đi siêu thị một chuyến đi, mai đi chơi phải mua ít trái cây và bánh mì."
+        ],
+        [
+          "我今天出门很早，走到半路发现忘带课本了，又回了趟宿舍去拿。",
+          "Wǒ jīntiān chūmén hěn zǎo, zǒu dào bànlù fāxiàn wàng dài kèběn le, yòu huí le tàng sùshè qù ná.",
+          "Hôm nay tôi ra khỏi nhà rất sớm, đi được nửa đường phát hiện quên mang sách giáo khoa nên lại quay về ký túc xá lấy một chuyến."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "昨天我的中国朋友请我吃了一___特别好吃的中餐。",
+          "options": [
+            "顿",
+            "场",
+            "趟",
+            "个"
+          ],
+          "answer": "顿",
+          "explain": "Bữa ăn dùng 顿 → 吃了一顿中餐. 场 dùng cho mưa, bệnh, trận đấu; 趟 cho chuyến đi về."
+        },
+        {
+          "type": "choice",
+          "q": "经理，我明天需要陪妈妈去___医院，想跟您请一天假。",
+          "options": [
+            "趟",
+            "场",
+            "顿",
+            "个"
+          ],
+          "answer": "趟",
+          "explain": "去 + 趟 + nơi chốn: đi rồi trở về → 去趟医院. 场 và 顿 không đi với 去 + địa điểm."
+        },
+        {
+          "type": "choice",
+          "q": "明天上午我们全班同学要参加一___很重要的中文听力考试。",
+          "options": [
+            "场",
+            "顿",
+            "趟",
+            "张"
+          ],
+          "answer": "场",
+          "explain": "Kỳ thi là sự việc có quá trình trọn vẹn → 一场考试. 顿 cho bữa ăn, 趟 cho chuyến đi về, 张 dùng cho vật phẳng như tờ giấy."
+        },
+        {
+          "type": "choice",
+          "q": "他今天又迟到了，老师批评了他一___。",
+          "options": [
+            "顿",
+            "场",
+            "趟",
+            "本"
+          ],
+          "answer": "顿",
+          "explain": "顿 còn dùng cho hành động mắng, phê bình một lần trọn vẹn → 批评了一顿. 场/趟/本 không dùng như vậy."
+        },
+        {
+          "type": "choice",
+          "q": "我去了一___上海，三天后就回来了。",
+          "options": [
+            "趟",
+            "场",
+            "顿",
+            "件"
+          ],
+          "answer": "趟",
+          "explain": "Đi Thượng Hải rồi quay về là một chuyến đi và về → 去了一趟上海. 场/顿/件 không hợp."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我们",
+            "去趟",
+            "超市",
+            "吧"
+          ],
+          "answer": "我们去趟超市吧。",
+          "alt": [],
+          "vi": "Chúng ta đi siêu thị một chuyến đi."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "周末的时候",
+            "我们一起去饭店",
+            "吃了顿火锅"
+          ],
+          "answer": "周末的时候，我们一起去饭店吃了顿火锅。",
+          "alt": [],
+          "vi": "Cuối tuần, chúng tôi cùng đi nhà hàng ăn một bữa lẩu."
+        }
+      ]
+    },
+    {
+      "id": "2.8",
+      "v3": true,
+      "title": "固定短语：无A无B",
+      "pattern": "无 + A + 无 + B（如：无时无刻、无日无夜、无亲无故、无声无息、无边无际）",
+      "meaning": "Cấu trúc cố định \"không A không B\", phần lớn là thành ngữ bốn chữ, nhấn mạnh sự phủ định hoàn toàn hoặc trạng thái liên tục, mênh mông.",
+      "notes": [
+        "无时无刻 (wúshí-wúkè): lúc nào cũng, không một giây phút nào; hay đi với 不 để nhấn mạnh: 无时无刻不想他.",
+        "无日无夜 (wúrì-wúyè): ngày đêm, không phân biệt ngày hay đêm; thường dùng làm trạng ngữ: 无日无夜地看书.",
+        "无亲无故 (wúqīn-wúgù): không họ hàng, bạn bè, cô đơn một mình nơi đất khách.",
+        "无声无息 (wúshēng-wúxī): lặng lẽ, không một tiếng động; thường dùng làm trạng ngữ: 无声无息地落下来.",
+        "无边无际 (wúbiān-wújì): mênh mông bát ngát, không có bờ bến; hay đi với cảnh vật như 草原, 大海."
+      ],
+      "examples": [
+        [
+          "好朋友虽然不在身边，但我无时无刻不想他。",
+          "Hǎo péngyou suīrán bú zài shēnbiān, dàn wǒ wúshí-wúkè bù xiǎng tā.",
+          "Người bạn tốt tuy không ở bên cạnh, nhưng tôi lúc nào cũng nhớ bạn."
+        ],
+        [
+          "为了准备重要的考试，他最近无日无夜地看书、做题。",
+          "Wèile zhǔnbèi zhòngyào de kǎoshì, tā zuìjìn wúrì-wúyè de kàn shū, zuò tí.",
+          "Để chuẩn bị cho kỳ thi quan trọng, dạo này anh ấy học bài, làm đề ngày đêm không nghỉ."
+        ],
+        [
+          "他一个人在外地打工，无亲无故，遇到难事只能自己解决。",
+          "Tā yí ge rén zài wàidì dǎgōng, wúqīn-wúgù, yùdào nánshì zhǐ néng zìjǐ jiějué.",
+          "Anh ấy một mình đi làm thuê nơi xa, không người thân quen, gặp việc khó chỉ có thể tự giải quyết."
+        ],
+        [
+          "雪无声无息地落下来，整个城市都变白了。",
+          "Xuě wúshēng-wúxī de luò xiàlái, zhěnggè chéngshì dōu biàn bái le.",
+          "Tuyết lặng lẽ rơi xuống, cả thành phố đều trắng xóa."
+        ],
+        [
+          "站在草原上，一眼望去都是无边无际的绿色。",
+          "Zhàn zài cǎoyuán shang, yì yǎn wàng qù dōu shì wúbiān-wújì de lǜsè.",
+          "Đứng trên thảo nguyên, nhìn một lượt chỉ thấy màu xanh mênh mông bát ngát."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "为了准备考试，他___地学习，每天只睡四五个小时。",
+          "options": [
+            "无日无夜",
+            "无声无息",
+            "无亲无故",
+            "无边无际"
+          ],
+          "answer": "无日无夜",
+          "explain": "Học ngày đêm, mỗi ngày chỉ ngủ bốn năm tiếng → 无日无夜地学习. 无声无息 là lặng lẽ, 无亲无故 là không thân thích, 无边无际 là mênh mông."
+        },
+        {
+          "type": "choice",
+          "q": "小猫___地走进房间，没有发出一点儿声音，大家都没有发现它。",
+          "options": [
+            "无声无息",
+            "无日无夜",
+            "无亲无故",
+            "无时无刻"
+          ],
+          "answer": "无声无息",
+          "explain": "Không phát ra tiếng động → 无声无息地走进. Các cụm khác không nói về tiếng động."
+        },
+        {
+          "type": "choice",
+          "q": "他一个人来到这个城市，___，没有朋友也没有家人，生活很不容易。",
+          "options": [
+            "无亲无故",
+            "无声无息",
+            "无边无际",
+            "无日无夜"
+          ],
+          "answer": "无亲无故",
+          "explain": "Không bạn bè, không gia đình → 无亲无故. 无声无息 là lặng lẽ, 无边无际 là mênh mông, 无日无夜 là ngày đêm."
+        },
+        {
+          "type": "choice",
+          "q": "站在海边，看着___的大海，我的心情一下子好了起来。",
+          "options": [
+            "无边无际",
+            "无时无刻",
+            "无日无夜",
+            "无亲无故"
+          ],
+          "answer": "无边无际",
+          "explain": "Biển rộng mênh mông → 无边无际的大海. Các cụm khác không dùng để tả không gian."
+        },
+        {
+          "type": "choice",
+          "q": "虽然毕业了，但我___不想念我的大学时光。",
+          "options": [
+            "无时无刻",
+            "无声无息",
+            "无边无际",
+            "无亲无故"
+          ],
+          "answer": "无时无刻",
+          "explain": "Mẫu 无时无刻不 + động từ: không lúc nào không (nhớ) → 无时无刻不想念. Các cụm khác không hợp nghĩa."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "为了准备考试",
+            "他",
+            "无日无夜地",
+            "学习"
+          ],
+          "answer": "为了准备考试，他无日无夜地学习。",
+          "alt": [],
+          "vi": "Để chuẩn bị cho kỳ thi, anh ấy học ngày đêm không nghỉ."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "雪",
+            "无声无息地",
+            "落下来",
+            "整个城市都变白了"
+          ],
+          "answer": "雪无声无息地落下来，整个城市都变白了。",
+          "alt": [],
+          "vi": "Tuyết lặng lẽ rơi xuống, cả thành phố đều trắng xóa."
         }
       ]
     }
@@ -1836,6 +2577,362 @@
           "vi": "Dù làm việc gì anh ấy cũng rất nghiêm túc."
         }
       ]
+    },
+    {
+      "id": "3.6",
+      "v3": true,
+      "title": "承接复句：首先……，然后……",
+      "pattern": "首先 + 做什么，然后 + 做什么（，最后 + 做什么）",
+      "meaning": "Trước tiên …, sau đó …: câu nối tiếp, diễn tả thứ tự trước sau của hành động hoặc sự việc; có thể thêm 最后 cho hành động cuối cùng.",
+      "notes": [
+        "首先……，然后……: chỉ thứ tự trước sau, làm việc trước rồi mới làm việc sau.",
+        "Có thể thêm 最后 để nói hành động cuối cùng: 首先写好地址，然后把东西交给快递员，最后付钱.",
+        "Hai vế thường là hai động từ hoặc cụm động từ; 首先 đứng trước việc làm đầu tiên, 然后 đứng trước việc làm tiếp theo.",
+        "Dùng để giới thiệu các bước, cách làm, quy trình một cách rõ ràng."
+      ],
+      "examples": [
+        [
+          "今天我们要学习新的一课。首先学习生词，然后学习课文。",
+          "Jīntiān wǒmen yào xuéxí xīn de yí kè. Shǒuxiān xuéxí shēngcí, ránhòu xuéxí kèwén.",
+          "Hôm nay chúng ta học một bài mới. Trước tiên học từ mới, sau đó học bài khóa."
+        ],
+        [
+          "寄快递的时候，我首先写好地址，然后把东西交给快递员，最后付钱。",
+          "Jì kuàidì de shíhou, wǒ shǒuxiān xiěhǎo dìzhǐ, ránhòu bǎ dōngxi jiāo gěi kuàidìyuán, zuìhòu fù qián.",
+          "Khi gửi chuyển phát nhanh, tôi trước tiên viết xong địa chỉ, sau đó đưa đồ cho nhân viên giao hàng, cuối cùng trả tiền."
+        ],
+        [
+          "找工作参加面试时，首先准备好面试材料，然后穿正式的衣服去面试。",
+          "Zhǎo gōngzuò cānjiā miànshì shí, shǒuxiān zhǔnbèi hǎo miànshì cáiliào, ránhòu chuān zhèngshì de yīfu qù miànshì.",
+          "Khi đi xin việc và dự phỏng vấn, trước tiên chuẩn bị tốt hồ sơ phỏng vấn, sau đó mặc quần áo trang trọng đi phỏng vấn."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "我有两个学好汉语的方法，___认真听老师讲课，然后和同学一起练习对话。",
+          "options": [
+            "首先",
+            "最后",
+            "已经",
+            "刚才"
+          ],
+          "answer": "首先",
+          "explain": "Vế sau có 然后 nên vế đầu cần 首先 để thành cặp 首先……，然后……. 最后/已经/刚才 không tạo cặp với 然后 để chỉ bước đầu tiên."
+        },
+        {
+          "type": "choice",
+          "q": "我有两个学好汉语的方法，首先认真听老师讲课，___和同学一起练习对话。",
+          "options": [
+            "然后",
+            "首先",
+            "虽然",
+            "或者"
+          ],
+          "answer": "然后",
+          "explain": "Bước thứ hai sau 首先 dùng 然后. 首先 lặp lại sai logic, 虽然 và 或者 không diễn tả thứ tự."
+        },
+        {
+          "type": "choice",
+          "q": "寄快递的时候，我首先写好地址，然后把东西交给快递员，___付钱。",
+          "options": [
+            "最后",
+            "首先",
+            "刚才",
+            "从前"
+          ],
+          "answer": "最后",
+          "explain": "Việc cuối cùng của chuỗi ba bước dùng 最后. 首先 là bước đầu, 刚才 và 从前 chỉ thời gian trong quá khứ."
+        },
+        {
+          "type": "choice",
+          "q": "做蛋糕时，首先要准备好材料，___把鸡蛋和面粉放在一起。",
+          "options": [
+            "然后",
+            "但是",
+            "可是",
+            "所以"
+          ],
+          "answer": "然后",
+          "explain": "Hai bước nối tiếp nhau → 首先……，然后……. 但是/可是 chỉ chuyển ý, 所以 chỉ kết quả."
+        },
+        {
+          "type": "choice",
+          "q": "去医院看病，___要挂号，然后才能见医生。",
+          "options": [
+            "首先",
+            "最后",
+            "然后",
+            "刚才"
+          ],
+          "answer": "首先",
+          "explain": "Đăng ký khám là bước đầu tiên → 首先. 然后 đã có ở vế sau, 最后 và 刚才 không hợp thứ tự."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "找工作参加面试时",
+            "首先准备好面试材料",
+            "然后穿正式的衣服去面试"
+          ],
+          "answer": "找工作参加面试时，首先准备好面试材料，然后穿正式的衣服去面试。",
+          "alt": [],
+          "vi": "Khi đi xin việc dự phỏng vấn, trước tiên chuẩn bị tốt hồ sơ phỏng vấn, sau đó mặc quần áo trang trọng đi phỏng vấn."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "学习新语法时",
+            "我首先记住用法",
+            "然后多做练习"
+          ],
+          "answer": "学习新语法时，我首先记住用法，然后多做练习。",
+          "alt": [],
+          "vi": "Khi học ngữ pháp mới, trước tiên tôi ghi nhớ cách dùng, sau đó làm thêm bài tập."
+        }
+      ]
+    },
+    {
+      "id": "3.7",
+      "v3": true,
+      "title": "频率副词：再次",
+      "pattern": "再次 + 动词 / 动词短语",
+      "meaning": "再次: phó từ tần suất, nghĩa là một lần nữa, lại lần nữa; chỉ hành động xảy ra thêm một lần.",
+      "notes": [
+        "再次 là phó từ tần suất, biểu thị hành động hoặc hành vi xảy ra thêm một lần nữa.",
+        "Đứng trước động từ làm trạng ngữ: 再次见面, 再次检查, 再次来到.",
+        "Hay dùng trong các tình huống giao tiếp hằng ngày như gặp mặt, làm việc, nói chuyện; sắc thái khá trang trọng.",
+        "Cấu trúc: 再次 + động từ / cụm động từ."
+      ],
+      "examples": [
+        [
+          "请大家再次检查一下自己的东西，不要忘记带走。",
+          "Qǐng dàjiā zàicì jiǎnchá yíxià zìjǐ de dōngxi, bú yào wàngjì dàizǒu.",
+          "Mời mọi người kiểm tra lại đồ của mình một lần nữa, đừng quên mang đi."
+        ],
+        [
+          "再次来到中国，我深深感受到了中国这些年的变化。",
+          "Zàicì láidào Zhōngguó, wǒ shēnshēn gǎnshòu dào le Zhōngguó zhè xiē nián de biànhuà.",
+          "Lại đến Trung Quốc lần nữa, tôi cảm nhận sâu sắc những thay đổi của Trung Quốc mấy năm nay."
+        ],
+        [
+          "今天我们同学聚会，和十年没见的老同学终于再次见面，大家都有说不完的话。",
+          "Jīntiān wǒmen tóngxué jùhuì, hé shí nián méi jiàn de lǎo tóngxué zhōngyú zàicì jiànmiàn, dàjiā dōu yǒu shuō bù wán de huà.",
+          "Hôm nay lớp họp mặt, gặp lại bạn học cũ mười năm không gặp, ai cũng có nói không hết chuyện."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "希望以后我们还能___见面，一起交流学习。",
+          "options": [
+            "再次",
+            "已经",
+            "从来",
+            "刚才"
+          ],
+          "answer": "再次",
+          "explain": "Mong sau này lại gặp nhau lần nữa → 再次见面. 已经, 从来, 刚才 không hợp với ý nguyện về tương lai."
+        },
+        {
+          "type": "choice",
+          "q": "___回到学校，我感受到了大家的热情。",
+          "options": [
+            "再次",
+            "一直",
+            "从来",
+            "不论"
+          ],
+          "answer": "再次",
+          "explain": "Quay lại trường lần nữa → 再次回到学校. 一直 và 从来 chỉ sự liên tục, 不论 là liên từ."
+        },
+        {
+          "type": "choice",
+          "q": "今年的工作顺利完成了，___感谢大家的帮助。",
+          "options": [
+            "再次",
+            "从来",
+            "不论",
+            "不但"
+          ],
+          "answer": "再次",
+          "explain": "Cảm ơn thêm một lần nữa → 再次感谢. 从来 thường đi với phủ định, 不论 và 不但 là liên từ."
+        },
+        {
+          "type": "choice",
+          "q": "这次考试没通过，我决定___参加考试。",
+          "options": [
+            "再次",
+            "一直",
+            "从来",
+            "正在"
+          ],
+          "answer": "再次",
+          "explain": "Quyết định thi lại lần nữa → 再次参加. 一直, 从来, 正在 không diễn tả hành động lặp lại."
+        },
+        {
+          "type": "choice",
+          "q": "他上周来过这里，今天他___来到了这里。",
+          "options": [
+            "再次",
+            "刚刚",
+            "一直",
+            "从来"
+          ],
+          "answer": "再次",
+          "explain": "Tuần trước đã đến, hôm nay đến lần nữa → 再次来到. Các từ còn lại không diễn tả việc lặp lại."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "希望以后",
+            "我们还能",
+            "再次见面",
+            "一起交流学习"
+          ],
+          "answer": "希望以后我们还能再次见面，一起交流学习。",
+          "alt": [],
+          "vi": "Hy vọng sau này chúng ta còn có thể gặp lại, cùng trao đổi học tập."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "再次回到学校",
+            "我感受到了",
+            "大家的热情"
+          ],
+          "answer": "再次回到学校，我感受到了大家的热情。",
+          "alt": [],
+          "vi": "Trở lại trường lần nữa, tôi cảm nhận được sự nhiệt tình của mọi người."
+        }
+      ]
+    },
+    {
+      "id": "3.8",
+      "v3": true,
+      "title": "固定短语：有A有B",
+      "pattern": "有 + A + 有 + B（如：有说有笑、有问有答、有来有往、有声有色、有始有终）",
+      "meaning": "Cấu trúc cố định \"có A có B\", phần lớn là thành ngữ bốn chữ, diễn tả hai việc cùng xuất hiện hoặc cân bằng với nhau.",
+      "notes": [
+        "有说有笑 (yǒushuō-yǒuxiào): vừa nói vừa cười, nói cười vui vẻ.",
+        "有问有答 (yǒuwèn-yǒudá): có hỏi có đáp, hỏi gì đáp nấy.",
+        "有来有往 (yǒulái-yǒuwǎng): có qua có lại, qua lại tương tác lẫn nhau.",
+        "有声有色 (yǒushēng-yǒusè): sinh động, có hồn, đầy sức sống (nói về cách kể, cách giảng).",
+        "有始有终 (yǒushǐ-yǒuzhōng): có đầu có cuối, làm việc gì cũng làm đến nơi đến chốn."
+      ],
+      "examples": [
+        [
+          "周末和好朋友去公园散步，我们一路有说有笑，特别开心。",
+          "Zhōumò hé hǎo péngyou qù gōngyuán sànbù, wǒmen yílù yǒushuō-yǒuxiào, tèbié kāixīn.",
+          "Cuối tuần cùng bạn thân đi dạo công viên, suốt đường chúng tôi nói cười vui vẻ, rất vui."
+        ],
+        [
+          "上课的时候师生互相提问，大家有问有答。",
+          "Shàngkè de shíhou shīshēng hùxiāng tíwèn, dàjiā yǒuwèn-yǒudá.",
+          "Trong giờ học thầy trò hỏi nhau, mọi người hỏi đáp qua lại."
+        ],
+        [
+          "朋友之间就该有来有往，平时互相帮忙，关系才能一直好。",
+          "Péngyou zhījiān jiù gāi yǒulái-yǒuwǎng, píngshí hùxiāng bāngmáng, guānxi cái néng yìzhí hǎo.",
+          "Bạn bè với nhau nên có qua có lại, thường ngày giúp đỡ lẫn nhau thì quan hệ mới luôn tốt."
+        ],
+        [
+          "老师讲得有声有色，大家都听得很认真。",
+          "Lǎoshī jiǎng de yǒushēng-yǒusè, dàjiā dōu tīng de hěn rènzhēn.",
+          "Thầy giáo giảng rất sinh động, mọi người đều nghe rất chăm chú."
+        ],
+        [
+          "他在公司做事情特别认真，不论任务难不难，都会有始有终地做完。",
+          "Tā zài gōngsī zuò shìqing tèbié rènzhēn, búlùn rènwù nán bù nán, dōu huì yǒushǐ-yǒuzhōng de zuòwán.",
+          "Anh ấy làm việc ở công ty rất nghiêm túc, bất kể nhiệm vụ khó hay không, đều làm đến nơi đến chốn."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "每次和家人一起吃饭，大家围在饭桌旁___，这样的日子特别温暖。",
+          "options": [
+            "有说有笑",
+            "有始有终",
+            "有声有色",
+            "有来有往"
+          ],
+          "answer": "有说有笑",
+          "explain": "Cả nhà quây quần bên bàn ăn nói cười → 有说有笑. 有始有终 là có đầu có cuối, 有声有色 là sinh động, 有来有往 là có qua có lại."
+        },
+        {
+          "type": "choice",
+          "q": "朋友之间帮忙做事，也要___，答应别人的事，一定要认认真真做到最后。",
+          "options": [
+            "有始有终",
+            "有说有笑",
+            "有问有答",
+            "有声有色"
+          ],
+          "answer": "有始有终",
+          "explain": "Đã nhận lời thì phải làm đến cuối cùng → 有始有终. Các cụm khác không nói về việc làm trọn vẹn."
+        },
+        {
+          "type": "choice",
+          "q": "昨天我和同学一起复习中文生词，我们互相检查，___，很快就把那些生词都记住了。",
+          "options": [
+            "有问有答",
+            "有始有终",
+            "有声有色",
+            "无声无息"
+          ],
+          "answer": "有问有答",
+          "explain": "Kiểm tra lẫn nhau, người hỏi người đáp → 有问有答. Các cụm còn lại (有始有终: có đầu có cuối, 有声有色: sinh động, 无声无息: lặng lẽ) không khớp với việc hỏi đáp."
+        },
+        {
+          "type": "choice",
+          "q": "老师讲得___，同学们都听得很认真。",
+          "options": [
+            "有声有色",
+            "有来有往",
+            "有始有终",
+            "有问有答"
+          ],
+          "answer": "有声有色",
+          "explain": "Giảng bài sinh động nên mọi người chăm chú nghe → 有声有色. Các cụm khác không dùng để khen cách giảng."
+        },
+        {
+          "type": "choice",
+          "q": "朋友之间要___，今天你请我吃饭，下次我请你。",
+          "options": [
+            "有来有往",
+            "有问有答",
+            "有说有笑",
+            "有声有色"
+          ],
+          "answer": "有来有往",
+          "explain": "Hôm nay anh mời, lần sau tôi mời là có qua có lại → 有来有往. Các cụm còn lại không diễn tả sự qua lại giúp đỡ."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我们",
+            "一路",
+            "有说有笑",
+            "特别开心"
+          ],
+          "answer": "我们一路有说有笑，特别开心。",
+          "alt": [],
+          "vi": "Suốt đường chúng tôi nói cười vui vẻ, rất vui."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "他做事情",
+            "特别认真",
+            "都会",
+            "有始有终地做完"
+          ],
+          "answer": "他做事情特别认真，都会有始有终地做完。",
+          "alt": [],
+          "vi": "Anh ấy làm việc rất nghiêm túc, việc gì cũng làm đến nơi đến chốn."
+        }
+      ]
     }
   ],
   "L4": [
@@ -2459,6 +3556,356 @@
             "他们俩长得太像了，父母甚至也分不清。"
           ],
           "vi": "Hai người họ giống nhau quá, thậm chí bố mẹ cũng không phân biệt được."
+        }
+      ]
+    },
+    {
+      "id": "4.6",
+      "v3": true,
+      "title": "比较句：A不如B（+形容词）",
+      "pattern": "A + 不如 + B + 形容词（好、快、近、新鲜、干净、热闹、舒服等）",
+      "meaning": "A không bằng B: so sánh hai người hoặc hai sự vật, hoặc hai cách làm một việc, cho thấy A kém B ở một mặt nào đó; còn có nghĩa \"chi bằng\" khi đề xuất cách làm tốt hơn.",
+      "notes": [
+        "Dùng để đối chiếu hai người, hai sự vật hoặc hai cách làm cùng một việc, nói A ở mặt nào đó kém B.",
+        "Cấu trúc thường gặp: A + 不如 + B + tính từ (好、快、近、新鲜、干净、热闹、舒服…); cuối câu có thể thêm 呢/呀.",
+        "Tính từ đứng sau B là mặt tốt hơn của B: 打车不如坐地铁快 (taxi không nhanh bằng tàu điện).",
+        "Khi đứng trước động từ, 不如 còn có nghĩa \"chi bằng\": 不如动手做, 不如在网上买."
+      ],
+      "examples": [
+        [
+          "高铁二等座比较便宜，但不如一等座坐着舒服。",
+          "Gāotiě èrděngzuò bǐjiào piányi, dàn bùrú yīděngzuò zuòzhe shūfu.",
+          "Ghế hạng hai tàu cao tốc khá rẻ nhưng ngồi không thoải mái bằng ghế hạng nhất."
+        ],
+        [
+          "他心里想：不如动手做，虽然做不一定成功，但是不做就一定不会成功。",
+          "Tā xīnli xiǎng: bùrú dòngshǒu zuò, suīrán zuò bù yídìng chénggōng, dànshì bú zuò jiù yídìng bú huì chénggōng.",
+          "Anh ấy nghĩ trong lòng: chi bằng bắt tay vào làm, tuy làm chưa chắc thành công, nhưng không làm thì chắc chắn không thành công."
+        ],
+        [
+          "在家自学汉语不如来学校跟老师上课好，上课有问题可以马上问老师。",
+          "Zài jiā zìxué Hànyǔ bùrú lái xuéxiào gēn lǎoshī shàngkè hǎo, shàngkè yǒu wèntí kěyǐ mǎshàng wèn lǎoshī.",
+          "Ở nhà tự học tiếng Hán không tốt bằng đến trường học với thầy cô, học trên lớp có vấn đề có thể hỏi thầy ngay."
+        ],
+        [
+          "现在是上班高峰，路上容易堵车，打车不如坐地铁快。",
+          "Xiànzài shì shàngbān gāofēng, lùshang róngyì dǔchē, dǎchē bùrú zuò dìtiě kuài.",
+          "Bây giờ là giờ cao điểm đi làm, trên đường dễ tắc xe, đi taxi không nhanh bằng đi tàu điện ngầm."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "冰箱里的菜___刚买的新鲜，以后还是少买一点儿，现吃现买吧。",
+          "options": [
+            "不如",
+            "比",
+            "更",
+            "越"
+          ],
+          "answer": "不如",
+          "explain": "Rau trong tủ lạnh kém tươi hơn rau mới mua → A 不如 B + tính từ. 比 sẽ thành \"tươi hơn\" (ngược nghĩa), 更 và 越 không phải cấu trúc so sánh này."
+        },
+        {
+          "type": "choice",
+          "q": "冬天的公园不如春天___，春天有很多人来散步、看花。",
+          "options": [
+            "热闹",
+            "冷",
+            "安静",
+            "没人"
+          ],
+          "answer": "热闹",
+          "explain": "Mùa xuân có nhiều người đến dạo, ngắm hoa nên mùa xuân náo nhiệt hơn → 不如春天热闹. 冷, 安静, 没人 trái với ý vế sau."
+        },
+        {
+          "type": "choice",
+          "q": "在家自学汉语___来学校跟老师上课好，上课有问题可以马上问老师。",
+          "options": [
+            "不如",
+            "比如",
+            "如果",
+            "不但"
+          ],
+          "answer": "不如",
+          "explain": "Tự học ở nhà kém học với thầy → 不如. 比如 là \"ví dụ\", 如果 là \"nếu\", 不但 đi với 而且."
+        },
+        {
+          "type": "choice",
+          "q": "这家店的东西又贵又不新鲜，___去对面那家买。",
+          "options": [
+            "不如",
+            "不但",
+            "不管",
+            "不论"
+          ],
+          "answer": "不如",
+          "explain": "\"Chi bằng\" đề xuất cách tốt hơn → 不如去对面那家买. 不但/不管/不论 không mang nghĩa đề xuất."
+        },
+        {
+          "type": "choice",
+          "q": "我做的菜太一般了，___妈妈做的好吃。",
+          "options": [
+            "不如",
+            "比",
+            "更",
+            "越"
+          ],
+          "answer": "不如",
+          "explain": "Món mình làm kém món mẹ làm → 不如. 比 sẽ thành \"ngon hơn mẹ\" trái với \"太一般\"; 更 và 越 không đúng cấu trúc."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "现在是上班高峰",
+            "路上容易堵车",
+            "打车不如坐地铁快"
+          ],
+          "answer": "现在是上班高峰，路上容易堵车，打车不如坐地铁快。",
+          "alt": [],
+          "vi": "Bây giờ là giờ cao điểm đi làm, trên đường dễ tắc xe, đi taxi không nhanh bằng đi tàu điện ngầm."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "高铁二等座",
+            "比较便宜",
+            "但不如一等座",
+            "坐着舒服"
+          ],
+          "answer": "高铁二等座比较便宜，但不如一等座坐着舒服。",
+          "alt": [],
+          "vi": "Ghế hạng hai tàu cao tốc khá rẻ nhưng ngồi không thoải mái bằng ghế hạng nhất."
+        }
+      ]
+    },
+    {
+      "id": "4.7",
+      "v3": true,
+      "title": "语气副词：差（一）点儿",
+      "pattern": "差（一）点儿 + 动词 / 动词短语",
+      "meaning": "Suýt nữa, chút nữa thì: chỉ việc sắp xảy ra nhưng rốt cuộc không xảy ra, thể hiện may mắn, tiếc nuối hoặc ngạc nhiên.",
+      "notes": [
+        "差（一）点儿 là phó từ ngữ khí, đứng trước động từ hoặc cụm động từ, chỉ việc suýt xảy ra nhưng cuối cùng không xảy ra; có thể biểu thị may mắn, tiếc nuối, ngạc nhiên.",
+        "Có thể bỏ 一: 差一点儿 = 差点儿, nghĩa không đổi.",
+        "Dạng khẳng định: 差点儿 + động từ (迟到、忘记、说错…): suýt (muộn, quên, nói sai) nhưng rốt cuộc không xảy ra: 差点儿迟到 = suýt đến muộn (thực tế không muộn).",
+        "Dạng phủ định: 差（一）点儿 + 没 + động từ: việc khó xảy ra nhưng cuối cùng vẫn xảy ra: 差点儿没认出来 = suýt nữa không nhận ra (nhưng đã nhận ra)."
+      ],
+      "examples": [
+        [
+          "今天下午单位有重要会议，我差一点儿忘了带会议资料。",
+          "Jīntiān xiàwǔ dānwèi yǒu zhòngyào huìyì, wǒ chà yìdiǎnr wàng le dài huìyì zīliào.",
+          "Chiều nay cơ quan có cuộc họp quan trọng, tôi suýt quên mang tài liệu họp."
+        ],
+        [
+          "今天早上路上特别堵，我下车后一路跑到单位，差点儿迟到。",
+          "Jīntiān zǎoshang lùshang tèbié dǔ, wǒ xià chē hòu yílù pǎo dào dānwèi, chàdiǎnr chídào.",
+          "Sáng nay đường rất tắc, tôi xuống xe rồi chạy một mạch đến cơ quan, suýt nữa thì muộn."
+        ],
+        [
+          "A：老同学，好久不见！你还记得我是谁吗？B：哎呀，原来是你啊！这么多年没见，我差点儿没认出来。",
+          "A: Lǎo tóngxué, hǎojiǔ bú jiàn! Nǐ hái jìde wǒ shì shéi ma? B: Āiyā, yuánlái shì nǐ a! Zhème duō nián méi jiàn, wǒ chàdiǎnr méi rèn chūlái.",
+          "A: Bạn học cũ, lâu rồi không gặp! Bạn còn nhớ tôi là ai không? B: Ôi chao, hóa ra là bạn! Bao nhiêu năm không gặp, tôi suýt nữa không nhận ra."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "出门的时候太着急，我___忘了带手机。",
+          "options": [
+            "差一点儿",
+            "多一点儿",
+            "好一点儿",
+            "小一点儿"
+          ],
+          "answer": "差一点儿",
+          "explain": "Suýt quên (nhưng chưa quên) → 差一点儿 + 忘了. 多一点儿, 好一点儿, 小一点儿 là các cụm so sánh, không ghép với 忘了带手机."
+        },
+        {
+          "type": "choice",
+          "q": "考试时间很紧张，我写得特别快，差一点儿___做完。",
+          "options": [
+            "没",
+            "不",
+            "别",
+            "才"
+          ],
+          "answer": "没",
+          "explain": "差一点儿没做完: suýt nữa không làm xong, nhưng cuối cùng vẫn làm xong. 不, 别, 才 không đi với 差一点儿 theo nghĩa này."
+        },
+        {
+          "type": "choice",
+          "q": "今天早上路上特别堵，我下车后一路跑到单位，___迟到。",
+          "options": [
+            "差点儿",
+            "总是",
+            "一直",
+            "从来"
+          ],
+          "answer": "差点儿",
+          "explain": "Suýt muộn nhưng nhờ chạy nên không muộn → 差点儿迟到. 总是, 一直, 从来 không diễn tả việc suýt xảy ra."
+        },
+        {
+          "type": "choice",
+          "q": "A：老同学，好久不见！你还记得我是谁吗？B：这么多年没见，我差点儿___认出来。",
+          "options": [
+            "没",
+            "不",
+            "别",
+            "才"
+          ],
+          "answer": "没",
+          "explain": "B cuối cùng đã nhận ra → 差点儿没认出来. 差点儿不 / 别 / 才 không đúng cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "路上有水，我___摔倒了。",
+          "options": [
+            "差点儿",
+            "经常",
+            "一定",
+            "特别"
+          ],
+          "answer": "差点儿",
+          "explain": "Suýt ngã (nhưng chưa ngã) → 差点儿摔倒了. 经常, 一定, 特别 không hợp với 摔倒了 trong câu này."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "今天早上路上特别堵",
+            "我下车后一路跑到单位",
+            "差点儿迟到"
+          ],
+          "answer": "今天早上路上特别堵，我下车后一路跑到单位，差点儿迟到。",
+          "alt": [],
+          "vi": "Sáng nay đường rất tắc, tôi xuống xe rồi chạy một mạch đến cơ quan, suýt nữa thì muộn."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "出门的时候太着急",
+            "我",
+            "差一点儿",
+            "忘了带手机"
+          ],
+          "answer": "出门的时候太着急，我差一点儿忘了带手机。",
+          "alt": [],
+          "vi": "Lúc ra khỏi nhà vội quá, tôi suýt quên mang điện thoại."
+        }
+      ]
+    },
+    {
+      "id": "4.8",
+      "v3": true,
+      "title": "固定短语：有的是",
+      "pattern": "有的是 + 名词 / 名词 + 有的是",
+      "meaning": "有的是: có rất nhiều, thừa thãi, không thiếu; nhấn mạnh số lượng của người hoặc vật rất lớn, giọng khẳng định mạnh, mang sắc thái khẩu ngữ.",
+      "notes": [
+        "有的是 dùng để nhấn mạnh người hoặc vật có số lượng rất nhiều, nhiều đến mức không thiếu, giọng khẳng định mạnh, thiên về khẩu ngữ.",
+        "Có thể đứng một mình làm vị ngữ, hoặc làm tân ngữ trong câu.",
+        "Cấu trúc thường gặp: 有的是 + danh từ (有的是时间) hoặc danh từ + 有的是 (机会有的是).",
+        "Chú ý: 有的是 (yǒudeshì) khác 有的 (yǒude, \"một số\"); 有的是时间 nghĩa là \"thời gian thì thừa\"."
+      ],
+      "examples": [
+        [
+          "我们学校的图书馆有的是中文书，想学习汉语的话，一定能找到合适的书。",
+          "Wǒmen xuéxiào de túshūguǎn yǒudeshì Zhōngwén shū, xiǎng xuéxí Hànyǔ de huà, yídìng néng zhǎodào héshì de shū.",
+          "Thư viện trường chúng tôi có rất nhiều sách tiếng Trung, muốn học tiếng Hán thì chắc chắn tìm được sách phù hợp."
+        ],
+        [
+          "毕业以后的工作机会有的是，只要我们认真学习，一定能找到不错的工作。",
+          "Bìyè yǐhòu de gōngzuò jīhuì yǒudeshì, zhǐyào wǒmen rènzhēn xuéxí, yídìng néng zhǎodào búcuò de gōngzuò.",
+          "Sau khi tốt nghiệp cơ hội việc làm có rất nhiều, chỉ cần chúng ta học hành chăm chỉ, nhất định tìm được công việc tốt."
+        ],
+        [
+          "A：真不好意思，我今天不能陪你去逛街了。B：没关系，我们以后有的是时间一起出去，你先忙你的事情吧。",
+          "A: Zhēn bù hǎoyìsi, wǒ jīntiān bù néng péi nǐ qù guàngjiē le. B: Méi guānxi, wǒmen yǐhòu yǒudeshì shíjiān yìqǐ chūqù, nǐ xiān máng nǐ de shìqing ba.",
+          "A: Thật ngại quá, hôm nay tôi không thể đi dạo phố cùng bạn được. B: Không sao, sau này chúng ta có thừa thời gian đi cùng nhau, bạn cứ lo việc của bạn trước đi."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "我们汉语老师知道的学习方法___，总能帮我们解决问题。",
+          "options": [
+            "有的是",
+            "有点儿",
+            "有的",
+            "有些"
+          ],
+          "answer": "有的是",
+          "explain": "Nhấn mạnh phương pháp rất nhiều → 有的是. 有点儿 là \"hơi\", 有的 và 有些 là \"một số\", không nhấn mạnh số lượng dồi dào."
+        },
+        {
+          "type": "choice",
+          "q": "你不用一次买那么多水果，咱们学校超市___水果，又新鲜又便宜。",
+          "options": [
+            "有的是",
+            "有点儿",
+            "没有",
+            "少有"
+          ],
+          "answer": "有的是",
+          "explain": "Siêu thị có rất nhiều trái cây nên không cần mua nhiều → 有的是水果. 没有 và 少有 trái nghĩa, 有点儿 là \"hơi\"."
+        },
+        {
+          "type": "choice",
+          "q": "没关系，我们以后___时间一起出去，你先忙你的事情吧。",
+          "options": [
+            "有的是",
+            "有点儿",
+            "没有",
+            "只有"
+          ],
+          "answer": "有的是",
+          "explain": "Sau này còn nhiều thời gian nên không vội → 有的是时间. 有点儿, 没有, 只有 không hợp ngữ cảnh \"không sao\"."
+        },
+        {
+          "type": "choice",
+          "q": "你别着急，现在才八点，离考试还有两个小时，咱们___时间。",
+          "options": [
+            "有的是",
+            "缺少",
+            "没有",
+            "少有"
+          ],
+          "answer": "有的是",
+          "explain": "Còn hai tiếng nên thời gian thừa thãi → 有的是时间. 缺少, 没有, 少有 trái với ý \"đừng vội\"."
+        },
+        {
+          "type": "choice",
+          "q": "这个城市工作机会___，不用担心找不到工作。",
+          "options": [
+            "有的是",
+            "没有",
+            "缺少",
+            "很少"
+          ],
+          "answer": "有的是",
+          "explain": "Không lo thất nghiệp vì cơ hội rất nhiều → 有的是. 没有, 缺少, 很少 trái nghĩa với \"不用担心\"."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "毕业以后的工作机会",
+            "有的是",
+            "只要我们认真学习",
+            "一定能找到不错的工作"
+          ],
+          "answer": "毕业以后的工作机会有的是，只要我们认真学习，一定能找到不错的工作。",
+          "alt": [],
+          "vi": "Sau khi tốt nghiệp cơ hội việc làm có rất nhiều, chỉ cần chúng ta học hành chăm chỉ, nhất định tìm được công việc tốt."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我们学校的图书馆",
+            "有的是",
+            "中文书"
+          ],
+          "answer": "我们学校的图书馆有的是中文书。",
+          "alt": [],
+          "vi": "Thư viện trường chúng tôi có rất nhiều sách tiếng Trung."
         }
       ]
     }
@@ -3090,6 +4537,356 @@
           "vi": "Mì ở quán này rất ngon, nhất là mì bò."
         }
       ]
+    },
+    {
+      "id": "5.6",
+      "v3": true,
+      "title": "“把”字句：A+把+B+V（+一/了）+V",
+      "pattern": "A + 把 + B + V(一)V / V了V",
+      "meaning": "Câu chữ 把 với động từ lặp lại, nhấn mạnh việc thử làm hoặc đã làm xong một cách đơn giản, thời gian ngắn; tân ngữ B thường là sự vật xác định mà hai bên đều biết.",
+      "notes": [
+        "A 把 B + V(一)V: biểu thị thử làm một việc gì đó hoặc sắp làm, hành động diễn ra trong thời gian ngắn. Ví dụ: 把这些杯子洗洗, 把馒头热一热.",
+        "A 把 B + V了V: biểu thị hành động đã hoàn thành, đã xử lý qua loa, thời gian ngắn. Ví dụ: 把房间打扫了打扫, 把脸洗了洗.",
+        "Tân ngữ sau 把 phải là sự vật xác định, cả hai bên đều biết (这些杯子, 房间, 馒头), không dùng vật không xác định.",
+        "Hình thức lặp: VV hoặc V一V dùng cho việc chưa xảy ra; V了V dùng cho việc đã xảy ra. Không nói “V了VV” hay “VV了” trong các cấu trúc này."
+      ],
+      "examples": [
+        [
+          "客人马上就要到了，你快把这些杯子洗洗，一会儿给客人喝茶用。",
+          "Kèrén mǎshàng jiù yào dào le, nǐ kuài bǎ zhèxiē bēizi xǐxi, yíhuìr gěi kèrén hē chá yòng.",
+          "Khách sắp đến rồi, bạn mau rửa mấy cái ly này đi, lát nữa dùng để mời khách uống trà."
+        ],
+        [
+          "周末有空的时候，我把房间打扫了打扫，看着干净的房间，心情好多了。",
+          "Zhōumò yǒu kòng de shíhou, wǒ bǎ fángjiān dǎsǎo le dǎsǎo, kànzhe gānjìng de fángjiān, xīnqíng hǎo duō le.",
+          "Cuối tuần rảnh, tôi dọn dẹp phòng một chút, nhìn căn phòng sạch sẽ, tâm trạng tốt hơn nhiều."
+        ],
+        [
+          "A：我现在有点儿饿，今天晚上咱们吃什么？ B：鱼做好了，等我再把馒头热一热，马上就能吃饭了。",
+          "A: Wǒ xiànzài yǒudiǎnr è, jīntiān wǎnshang zánmen chī shénme? B: Yú zuò hǎo le, děng wǒ zài bǎ mántou rè yi rè, mǎshàng jiù néng chīfàn le.",
+          "A: Giờ tôi hơi đói, tối nay mình ăn gì? B: Cá nấu xong rồi, đợi tôi hâm lại màn thầu là ăn cơm được ngay."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "今天早晨我起晚了，把脸___，没吃早饭就去上课了。",
+          "options": [
+            "洗了洗",
+            "洗洗了",
+            "洗了洗了",
+            "洗着洗"
+          ],
+          "answer": "洗了洗",
+          "explain": "Việc đã xảy ra (sáng nay), hành động ngắn đã hoàn thành → V了V: 洗了洗. 洗洗了, 洗了洗了, 洗着洗 đều sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "离考试结束还有20分钟，做完的同学再把这些题___。",
+          "options": [
+            "检查检查",
+            "检查了检查",
+            "检查检查了",
+            "检查着检查"
+          ],
+          "answer": "检查检查",
+          "explain": "Việc chưa xảy ra (sắp làm) → dùng VV: 检查检查. 检查了检查 dành cho việc đã hoàn thành; 检查检查了, 检查着检查 sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "我给你买了件新毛衣，你快把它穿上___，要是不合适还可以换。",
+          "options": [
+            "试一试",
+            "试了试",
+            "试试了",
+            "试着试"
+          ],
+          "answer": "试一试",
+          "explain": "Câu cầu khiến, việc sắp làm → V一V: 试一试. 试了试 chỉ việc đã xong; 试试了, 试着试 không đúng."
+        },
+        {
+          "type": "choice",
+          "q": "昨天我把房间___，看着干净的房间，心情好多了。",
+          "options": [
+            "打扫了打扫",
+            "打扫打扫",
+            "打扫打扫了",
+            "打扫着打扫"
+          ],
+          "answer": "打扫了打扫",
+          "explain": "Việc đã làm xong (đã nhìn thấy căn phòng sạch) → V了V: 打扫了打扫. 打扫打扫 dùng cho việc chưa làm; hai phương án còn lại sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "鱼做好了，等我再把馒头___，马上就能吃饭了。",
+          "options": [
+            "热一热",
+            "热了热",
+            "热热了",
+            "热着热"
+          ],
+          "answer": "热一热",
+          "explain": "“Đợi tôi … rồi” là việc sắp làm → V一V: 热一热. 热了热 chỉ việc đã xong; 热热了, 热着热 sai cấu trúc."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "客人要来了",
+            "你快",
+            "把这些杯子",
+            "洗洗"
+          ],
+          "answer": "客人要来了，你快把这些杯子洗洗。",
+          "alt": [],
+          "vi": "Khách sắp đến rồi, bạn mau rửa mấy cái ly này đi."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "周末",
+            "我",
+            "把房间",
+            "打扫了打扫"
+          ],
+          "answer": "周末我把房间打扫了打扫。",
+          "alt": [
+            "我周末把房间打扫了打扫。"
+          ],
+          "vi": "Cuối tuần tôi dọn dẹp phòng một chút."
+        }
+      ]
+    },
+    {
+      "id": "5.7",
+      "v3": true,
+      "title": "连词：不光",
+      "pattern": "不光 + A，还/也 + B",
+      "meaning": "Liên từ chỉ quan hệ tăng tiến: không chỉ A mà còn B; thường dùng trong khẩu ngữ, vế sau hay có 还 hoặc 也 hô ứng.",
+      "notes": [
+        "不光 + A，还/也 + B: “không chỉ điểm này mà còn điểm khác”, ý nghĩa tương tự 不但……而且……, mang sắc thái khẩu ngữ.",
+        "Vế sau thường dùng 还 hoặc 也 để hô ứng: 不光要多听多说，还要多读多写.",
+        "不光 có thể đứng trước động từ hoặc trước chủ ngữ: 不光我喜欢，大家也都喜欢.",
+        "Vế sau là điều bổ sung theo hướng cùng chiều với vế trước, không dùng từ chỉ chuyển ý như 但是, 可是."
+      ],
+      "examples": [
+        [
+          "刚才我不光把衣服洗了，也把房间打扫干净了。",
+          "Gāngcái wǒ bùguāng bǎ yīfu xǐ le, yě bǎ fángjiān dǎsǎo gānjìng le.",
+          "Vừa nãy tôi không chỉ giặt quần áo mà còn dọn dẹp phòng sạch sẽ."
+        ],
+        [
+          "我们学习汉语，不光要多听多说，还要多读多写，这样才能学得又快又好。",
+          "Wǒmen xuéxí Hànyǔ, bùguāng yào duō tīng duō shuō, hái yào duō dú duō xiě, zhèyàng cái néng xué de yòu kuài yòu hǎo.",
+          "Chúng ta học tiếng Hán không chỉ phải nghe nói nhiều mà còn phải đọc viết nhiều, như vậy mới học vừa nhanh vừa tốt."
+        ],
+        [
+          "A：好久没来你家了，一进来我就觉得不一样了。你是不是换沙发了？ B：是啊，不光换了沙发，我还换了一台新冰箱。",
+          "A: Hǎojiǔ méi lái nǐ jiā le, yí jìnlái wǒ jiù juéde bù yíyàng le. Nǐ shì bu shì huàn shāfā le? B: Shì a, bùguāng huàn le shāfā, wǒ hái huàn le yì tái xīn bīngxiāng.",
+          "A: Lâu rồi không đến nhà bạn, vừa vào tôi đã thấy khác. Bạn đổi sô-pha phải không? B: Đúng vậy, không chỉ đổi sô-pha, tôi còn đổi một cái tủ lạnh mới."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "李经理不光工作能力强，性格___，大家都很喜欢他。",
+          "options": [
+            "也特别好",
+            "却不太好",
+            "所以很好",
+            "才特别好"
+          ],
+          "answer": "也特别好",
+          "explain": "不光…… 也……: vế sau bổ sung điểm tốt cùng chiều → 也特别好. 却不太好 chuyển ý; 所以很好 chỉ kết quả; 才特别好 không hô ứng với 不光."
+        },
+        {
+          "type": "choice",
+          "q": "我在学校___，还认识了很多中国朋友。",
+          "options": [
+            "不光学习汉语",
+            "如果学习汉语",
+            "因为学习汉语",
+            "虽然学习汉语"
+          ],
+          "answer": "不光学习汉语",
+          "explain": "Vế sau có 还 (còn…) nên vế đầu cần 不光 để tạo quan hệ tăng tiến. Các phương án khác (如果, 因为, 虽然) không hô ứng với 还."
+        },
+        {
+          "type": "choice",
+          "q": "这次我不光给自己买了衣服，也___。",
+          "options": [
+            "给你买了一件衬衫",
+            "没给你买衬衫",
+            "却不给你买衬衫",
+            "只给你买了衬衫"
+          ],
+          "answer": "给你买了一件衬衫",
+          "explain": "不光…… 也……: vế sau là điều bổ sung khẳng định → 给你买了一件衬衫. Ba phương án còn lại phủ định hoặc giới hạn, mâu thuẫn với “không chỉ”."
+        },
+        {
+          "type": "choice",
+          "q": "刚才我不光把衣服洗了，___把房间打扫干净了。",
+          "options": [
+            "也",
+            "但是",
+            "才",
+            "所以"
+          ],
+          "answer": "也",
+          "explain": "Sau 不光 cần 也 (hoặc 还) để hô ứng. 但是 chuyển ý, 才 nhấn mạnh điều kiện, 所以 chỉ kết quả đều không hợp."
+        },
+        {
+          "type": "choice",
+          "q": "我们学习汉语，不光要多听多说，___要多读多写。",
+          "options": [
+            "还",
+            "可是",
+            "因为",
+            "然后"
+          ],
+          "answer": "还",
+          "explain": "不光…… 还……: bổ sung thêm yêu cầu. 可是 chuyển ý, 因为 chỉ nguyên nhân, 然后 chỉ thứ tự thời gian."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我们学习汉语",
+            "不光要多听多说",
+            "还要",
+            "多读多写"
+          ],
+          "answer": "我们学习汉语，不光要多听多说，还要多读多写。",
+          "alt": [],
+          "vi": "Chúng ta học tiếng Hán không chỉ phải nghe nói nhiều mà còn phải đọc viết nhiều."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "刚才我",
+            "不光把衣服洗了",
+            "也把房间",
+            "打扫干净了"
+          ],
+          "answer": "刚才我不光把衣服洗了，也把房间打扫干净了。",
+          "alt": [],
+          "vi": "Vừa nãy tôi không chỉ giặt quần áo mà còn dọn dẹp phòng sạch sẽ."
+        }
+      ]
+    },
+    {
+      "id": "5.8",
+      "v3": true,
+      "title": "固定短语：说不定",
+      "pattern": "说不定 + 小句/动词短语",
+      "meaning": "Cụm cố định biểu thị sự suy đoán, ước chừng: có lẽ, biết đâu, không chừng; người nói cho rằng khả năng khá lớn nhưng không tuyệt đối chắc chắn.",
+      "notes": [
+        "说不定 = 可能, 也许, 说不准: dùng để phỏng đoán tình huống, thường dùng trong khẩu ngữ.",
+        "说不定 + 小句/动词短语: 说不定马上要下雨了, 说不定他已经睡了.",
+        "Vị trí: đứng trước vị ngữ hoặc đứng đầu vế câu; có thể dùng độc lập trong hội thoại: “说不定晚上正好打折呢”.",
+        "Chỉ dùng để suy đoán, không dùng để khẳng định chắc chắn (khác với 一定)."
+      ],
+      "examples": [
+        [
+          "天这么阴，说不定马上要下雨了，咱们快点儿回家吧。",
+          "Tiān zhème yīn, shuōbudìng mǎshàng yào xià yǔ le, zánmen kuài diǎnr huí jiā ba.",
+          "Trời âm u thế này, biết đâu sắp mưa rồi, mình mau về nhà đi."
+        ],
+        [
+          "都这么晚了，说不定他已经睡了，我明天再给他打电话吧。",
+          "Dōu zhème wǎn le, shuōbudìng tā yǐjīng shuì le, wǒ míngtiān zài gěi tā dǎ diànhuà ba.",
+          "Đã muộn thế này, không chừng anh ấy đã ngủ rồi, mai tôi gọi cho anh ấy vậy."
+        ],
+        [
+          "A：吃完晚饭，咱们去楼下的小公园散散步吧。 B：要不顺便去趟超市吧，说不定晚上正好打折呢。",
+          "A: Chīwán wǎnfàn, zánmen qù lóu xià de xiǎo gōngyuán sànsan bù ba. B: Yàobù shùnbiàn qù tàng chāoshì ba, shuōbudìng wǎnshang zhènghǎo dǎzhé ne.",
+          "A: Ăn tối xong, mình xuống công viên nhỏ dưới lầu đi dạo nhé. B: Hay là tiện thể ghé siêu thị đi, biết đâu tối nay đúng lúc giảm giá."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "早晨去市场，我们___能买到又便宜又新鲜的鱼。",
+          "options": [
+            "说不定",
+            "不光",
+            "不怎么",
+            "一边"
+          ],
+          "answer": "说不定",
+          "explain": "Ý “biết đâu có thể mua được” là suy đoán → 说不定. 不光 (không chỉ), 不怎么 (không … lắm), 一边 (vừa … vừa …) không hợp nghĩa."
+        },
+        {
+          "type": "choice",
+          "q": "你再等一会儿吧，马老师___马上就回来。",
+          "options": [
+            "说不定",
+            "不光",
+            "一边",
+            "不怎么"
+          ],
+          "answer": "说不定",
+          "explain": "Suy đoán “biết đâu thầy Mã sắp về” → 说不定. Các phương án khác không dùng để phỏng đoán."
+        },
+        {
+          "type": "choice",
+          "q": "别担心，事情___很快就能找到解决的办法了。",
+          "options": [
+            "说不定",
+            "不光",
+            "一边",
+            "不怎么"
+          ],
+          "answer": "说不定",
+          "explain": "Dùng 说不定 để nêu khả năng khá lớn (rất có thể sẽ sớm tìm ra cách). 不光, 一边, 不怎么 đặt ở đây đều sai nghĩa."
+        },
+        {
+          "type": "choice",
+          "q": "天这么阴，___马上要下雨了，咱们快点儿回家吧。",
+          "options": [
+            "说不定",
+            "不光",
+            "一点儿也",
+            "一边"
+          ],
+          "answer": "说不定",
+          "explain": "Trời âm u nên suy đoán “có lẽ sắp mưa” → 说不定. Các từ còn lại không biểu thị phỏng đoán."
+        },
+        {
+          "type": "choice",
+          "q": "A：咱们顺便去趟超市吧。B：好啊，___晚上正好打折呢。",
+          "options": [
+            "说不定",
+            "不光",
+            "不怎么",
+            "一边"
+          ],
+          "answer": "说不定",
+          "explain": "Phỏng đoán khả năng có đợt giảm giá → 说不定. Ba phương án còn lại sai nghĩa."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "天这么阴",
+            "说不定",
+            "马上要",
+            "下雨了"
+          ],
+          "answer": "天这么阴，说不定马上要下雨了。",
+          "alt": [],
+          "vi": "Trời âm u thế này, biết đâu sắp mưa rồi."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "都这么晚了",
+            "说不定",
+            "他已经",
+            "睡了"
+          ],
+          "answer": "都这么晚了，说不定他已经睡了。",
+          "alt": [],
+          "vi": "Đã muộn thế này, không chừng anh ấy đã ngủ rồi."
+        }
+      ]
     }
   ],
   "L6": [
@@ -3710,6 +5507,354 @@
           "answer": "一般情况下，你花的钱越多，买到的东西越好。",
           "alt": [],
           "vi": "Thông thường, tiền bạn bỏ ra càng nhiều thì đồ mua được càng tốt."
+        }
+      ]
+    },
+    {
+      "id": "6.6",
+      "v3": true,
+      "title": "“把”字句：主语+把+宾语+状语+动词",
+      "pattern": "主语 + 把 + 宾语 + 状语 + 动词",
+      "meaning": "Câu chữ 把 có trạng ngữ: nhấn mạnh cách thức, mức độ hoặc thời gian của hành động; trạng ngữ thường là từ chỉ trạng thái, phương pháp (如 认真地, 提前, 都), tân ngữ là sự vật xác định mà hai bên đều biết.",
+      "notes": [
+        "Cấu trúc: chủ ngữ + 把 + tân ngữ + trạng ngữ + động từ (kèm thành phần khác như bổ ngữ, 了, 一下).",
+        "Trạng ngữ đứng sau tân ngữ, ngay trước động từ, nói rõ hành động được làm như thế nào: 都提前想好, 按照时间顺序放好, 往后搬一下.",
+        "Tân ngữ sau 把 phải là sự vật xác định, cả người nói và người nghe đều biết (计划, 这些材料, 床).",
+        "Động từ không đứng trơ trọi mà phải có thành phần đi kèm (好, 完, 一下, 了, 过去…)."
+      ],
+      "examples": [
+        [
+          "旅游前把计划都提前想好，这样旅游时才会更轻松。",
+          "Lǚyóu qián bǎ jìhuà dōu tíqián xiǎng hǎo, zhèyàng lǚyóu shí cái huì gèng qīngsōng.",
+          "Trước khi đi du lịch hãy nghĩ kỹ mọi kế hoạch từ sớm, như vậy khi đi mới thoải mái hơn."
+        ],
+        [
+          "小王，你把这些材料按照时间顺序放好，下班前交给我就行。",
+          "Xiǎo Wáng, nǐ bǎ zhèxiē cáiliào ànzhào shíjiān shùnxù fàng hǎo, xiàbān qián jiāo gěi wǒ jiù xíng.",
+          "Tiểu Vương, em xếp những tài liệu này theo thứ tự thời gian, trước khi tan làm đưa cho chị là được."
+        ],
+        [
+          "A：咱们把床往后搬一下，这样看电视更舒服些。 B：别开玩笑了，我们俩搬不动，等你爸回来再说吧。",
+          "A: Zánmen bǎ chuáng wǎng hòu bān yíxià, zhèyàng kàn diànshì gèng shūfu xiē. B: Bié kāi wánxiào le, wǒmen liǎ bān bu dòng, děng nǐ bà huílái zài shuō ba.",
+          "A: Mình dịch cái giường ra phía sau một chút, như vậy xem tivi sẽ thoải mái hơn. B: Đừng đùa nữa, hai đứa mình không khiêng nổi đâu, đợi bố bạn về rồi tính."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "每个人的时间都是有限的，不可能把世界上每一本书___。",
+          "options": [
+            "都读完",
+            "读完都",
+            "读都完",
+            "读完了都"
+          ],
+          "answer": "都读完",
+          "explain": "Trong câu chữ 把, trạng ngữ 都 đứng trước động từ, động từ phải có bổ ngữ kết quả 完 → 都读完. Các phương án khác sai trật tự."
+        },
+        {
+          "type": "choice",
+          "q": "妈妈把家里的门窗和水电___，保证没问题后才放心出门。",
+          "options": [
+            "认真地检查了一遍",
+            "检查认真地了一遍",
+            "一遍认真地检查",
+            "检查了一遍认真地"
+          ],
+          "answer": "认真地检查了一遍",
+          "explain": "Trạng ngữ 认真地 phải đứng trước động từ 检查; thành phần 了一遍 đứng sau động từ. Ba phương án còn lại sai trật tự."
+        },
+        {
+          "type": "choice",
+          "q": "A：弟弟的手机忘在这儿了，你快把___。B：好，我现在就给他送过去。",
+          "options": [
+            "手机给他送过去吧",
+            "给他送过去手机吧",
+            "送过去手机给他吧",
+            "手机送过去他吧"
+          ],
+          "answer": "手机给他送过去吧",
+          "explain": "Câu chữ 把 yêu cầu tân ngữ 手机 đứng ngay sau 把, rồi mới đến 给他 và động từ 送过去. Các phương án khác để tân ngữ sau động từ hoặc sai trật tự."
+        },
+        {
+          "type": "choice",
+          "q": "旅游前把计划___，这样旅游时才会更轻松。",
+          "options": [
+            "都提前想好",
+            "想好都提前",
+            "想都提前好",
+            "提前想好都"
+          ],
+          "answer": "都提前想好",
+          "explain": "Trạng ngữ 都, 提前 phải đứng trước động từ, bổ ngữ kết quả 好 đứng sau động từ → 都提前想好. Các phương án khác sai trật tự."
+        },
+        {
+          "type": "choice",
+          "q": "小王，你把这些材料___，下班前交给我就行。",
+          "options": [
+            "按照时间顺序放好",
+            "放好按照时间顺序",
+            "按照时间顺序放",
+            "放按照时间顺序好"
+          ],
+          "answer": "按照时间顺序放好",
+          "explain": "Cụm 按照时间顺序 làm trạng ngữ đứng trước động từ, và 放 phải có bổ ngữ kết quả 好. 按照时间顺序放 thiếu thành phần đi kèm; hai phương án còn lại sai trật tự."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "咱们",
+            "把床",
+            "往后",
+            "搬一下"
+          ],
+          "answer": "咱们把床往后搬一下。",
+          "alt": [],
+          "vi": "Mình dịch cái giường ra phía sau một chút."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "你",
+            "把这些材料",
+            "按照时间顺序",
+            "放好"
+          ],
+          "answer": "你把这些材料按照时间顺序放好。",
+          "alt": [],
+          "vi": "Bạn xếp những tài liệu này theo thứ tự thời gian nhé."
+        }
+      ]
+    },
+    {
+      "id": "6.7",
+      "v3": true,
+      "title": "连词：加上",
+      "pattern": "……，加上……",
+      "meaning": "Liên từ chỉ quan hệ tăng tiến: trên cơ sở nguyên nhân, điều kiện hoặc tình huống đã có, bổ sung thêm một nguyên nhân hay điều kiện nữa; thường dùng để giải thích lý do, đưa ra lựa chọn.",
+      "notes": [
+        "Hình thức thường gặp: ……，加上…… (vế trước nêu lý do/điều kiện thứ nhất, sau 加上 bổ sung lý do/điều kiện thứ hai).",
+        "加上 đứng đầu vế sau, theo sau là danh từ, cụm từ hoặc tiểu cú: 加上人手不够, 加上价格也很便宜.",
+        "Vế sau 加上 là điều bổ sung cùng chiều với vế trước, không thêm 因为, 但是, 虽然…",
+        "Có thể thêm 所以 ở phần kết quả: 加上现在有第二条半价的活动，所以我就多买了一条."
+      ],
+      "examples": [
+        [
+          "这项工作时间很紧，加上人手不够，按时完成会非常困难。",
+          "Zhè xiàng gōngzuò shíjiān hěn jǐn, jiāshang rénshǒu bú gòu, ànshí wánchéng huì fēicháng kùnnan.",
+          "Công việc này thời gian rất gấp, cộng thêm thiếu nhân lực, hoàn thành đúng hạn sẽ vô cùng khó."
+        ],
+        [
+          "这家超市的东西很新鲜，加上价格也很便宜，附近的人都喜欢来这里买。",
+          "Zhè jiā chāoshì de dōngxi hěn xīnxiān, jiāshang jiàgé yě hěn piányi, fùjìn de rén dōu xǐhuan lái zhèlǐ mǎi.",
+          "Đồ ở siêu thị này rất tươi, cộng thêm giá cũng rất rẻ, người xung quanh đều thích đến đây mua."
+        ],
+        [
+          "A：这两条裤子不是一样的吗？你为什么要买两条啊？ B：它穿着很舒服，加上现在有第二条半价的活动，所以我就多买了一条。",
+          "A: Zhè liǎng tiáo kùzi bú shì yíyàng de ma? Nǐ wèishénme yào mǎi liǎng tiáo a? B: Tā chuānzhe hěn shūfu, jiāshang xiànzài yǒu dì-èr tiáo bàn jià de huódòng, suǒyǐ wǒ jiù duō mǎi le yì tiáo.",
+          "A: Hai chiếc quần này không giống nhau sao? Sao bạn lại mua hai chiếc? B: Nó mặc rất thoải mái, cộng thêm bây giờ có chương trình chiếc thứ hai nửa giá, nên tôi mua thêm một chiếc."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "今天风很大，加上___，出门一定要多穿一点儿衣服。",
+          "options": [
+            "还下着雨",
+            "因为下雨",
+            "但是下雨了",
+            "所以下着雨"
+          ],
+          "answer": "还下着雨",
+          "explain": "加上 nối thêm một tình huống bổ sung cùng chiều → 还下着雨 (gió lớn, lại còn mưa). 因为, 但是, 所以 không đi sau 加上 để bổ sung."
+        },
+        {
+          "type": "choice",
+          "q": "这个地方风景很美，加上___，很适合周末和朋友一起去玩。",
+          "options": [
+            "离城市不远",
+            "因为离城市不远",
+            "可是离城市很远",
+            "如果离城市不远"
+          ],
+          "answer": "离城市不远",
+          "explain": "Vế sau 加上 bổ sung một ưu điểm cùng chiều: 离城市不远. Các phương án khác thêm 因为, 如果 không cần thiết hoặc ý nghĩa ngược (离城市很远)."
+        },
+        {
+          "type": "choice",
+          "q": "这里的菜好吃又便宜，加上___，大家当然都愿意来这儿吃饭。",
+          "options": [
+            "环境干净、服务热情",
+            "环境不干净",
+            "虽然环境干净",
+            "因为服务热情"
+          ],
+          "answer": "环境干净、服务热情",
+          "explain": "Cần bổ sung thêm ưu điểm cùng chiều: 环境干净、服务热情. 环境不干净 mâu thuẫn với “大家都愿意来”; 虽然, 因为 không đi sau 加上."
+        },
+        {
+          "type": "choice",
+          "q": "这项工作时间很紧，加上___，按时完成会非常困难。",
+          "options": [
+            "人手不够",
+            "人手很多",
+            "可是人手不够",
+            "所以人手不够"
+          ],
+          "answer": "人手不够",
+          "explain": "Vế sau bổ sung thêm một khó khăn: 人手不够. 人手很多 làm công việc dễ hơn nên mâu thuẫn; 可是 và 所以 không đi sau 加上."
+        },
+        {
+          "type": "choice",
+          "q": "这件衣服穿着很舒服，加上___，所以我多买了一件。",
+          "options": [
+            "现在有第二件半价的活动",
+            "现在没有打折活动",
+            "但是价格太贵",
+            "虽然质量不错"
+          ],
+          "answer": "现在有第二件半价的活动",
+          "explain": "Lý do thứ hai phải cùng chiều để dẫn tới việc “mua thêm một chiếc” → có chương trình chiếc thứ hai nửa giá. Các phương án khác phủ định hoặc chuyển ý."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "这家超市的东西很新鲜",
+            "加上",
+            "价格也很便宜",
+            "附近的人都喜欢来这里买"
+          ],
+          "answer": "这家超市的东西很新鲜，加上价格也很便宜，附近的人都喜欢来这里买。",
+          "alt": [],
+          "vi": "Đồ ở siêu thị này rất tươi, cộng thêm giá cũng rất rẻ, người xung quanh đều thích đến đây mua."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "这项工作时间很紧",
+            "加上",
+            "人手不够",
+            "按时完成会非常困难"
+          ],
+          "answer": "这项工作时间很紧，加上人手不够，按时完成会非常困难。",
+          "alt": [],
+          "vi": "Công việc này thời gian rất gấp, cộng thêm thiếu nhân lực, hoàn thành đúng hạn sẽ vô cùng khó."
+        }
+      ]
+    },
+    {
+      "id": "6.8",
+      "v3": true,
+      "title": "固定短语：不怎么",
+      "pattern": "不怎么 + 动词/形容词",
+      "meaning": "Dùng trước động từ hoặc tính từ, biểu thị số lần xảy ra ít hoặc mức độ tính chất, trạng thái thấp, nghĩa tương đương “不太” (không … lắm); giọng uyển chuyển, khách khí, là cách nói phủ định thường dùng trong khẩu ngữ.",
+      "notes": [
+        "不怎么 + động từ: tần suất hành động thấp, ít khi. Ví dụ: 不怎么出门 (ít ra ngoài), 不怎么喝奶茶 (không hay uống trà sữa).",
+        "不怎么 + tính từ/động từ chỉ trạng thái: mức độ thấp, không … lắm. Ví dụ: 不怎么流行, 不怎么熟悉, 不怎么疼了.",
+        "Nghĩa gần với 不太 nhưng giọng nhẹ nhàng, uyển chuyển hơn, thường dùng trong khẩu ngữ.",
+        "Không dùng với tính từ/động từ chỉ mức độ cao hoặc đã có phó từ chỉ mức độ khác (không nói “不怎么很熟悉”)."
+      ],
+      "examples": [
+        [
+          "他平时工作很忙，周末不怎么出门，一般都在家休息。",
+          "Tā píngshí gōngzuò hěn máng, zhōumò bù zěnme chūmén, yìbān dōu zài jiā xiūxi.",
+          "Bình thường anh ấy làm việc rất bận, cuối tuần ít ra ngoài, thường ở nhà nghỉ ngơi."
+        ],
+        [
+          "我不打算买这件外套了，今年不怎么流行这个颜色。",
+          "Wǒ bù dǎsuàn mǎi zhè jiàn wàitào le, jīnnián bù zěnme liúxíng zhège yánsè.",
+          "Tôi không định mua chiếc áo khoác này nữa, năm nay màu này không hợp mốt lắm."
+        ],
+        [
+          "A：听说你感冒了，要不要我陪你去医院？ B：不用，我吃了药，睡了一觉，现在好多了，头也不怎么疼了。",
+          "A: Tīngshuō nǐ gǎnmào le, yào bu yào wǒ péi nǐ qù yīyuàn? B: Bú yòng, wǒ chī le yào, shuì le yí jiào, xiànzài hǎo duō le, tóu yě bù zěnme téng le.",
+          "A: Nghe nói bạn bị cảm, có cần tôi đi bệnh viện cùng bạn không? B: Không cần, tôi uống thuốc, ngủ một giấc rồi, giờ đỡ nhiều rồi, đầu cũng không còn đau lắm."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "我刚搬来一个星期，对周围的环境还___。",
+          "options": [
+            "不怎么熟悉",
+            "怎么不熟悉",
+            "很不怎么熟悉",
+            "不熟悉怎么"
+          ],
+          "answer": "不怎么熟悉",
+          "explain": "“Không … lắm” → 不怎么 + tính từ: 不怎么熟悉. 怎么不熟悉 là câu hỏi vặn, 很不怎么熟悉 và 不熟悉怎么 sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "她平时很安静，___，但很愿意帮助人。",
+          "options": [
+            "不怎么爱说话",
+            "特别爱说话",
+            "一点儿也爱说话",
+            "不怎么不爱说话"
+          ],
+          "answer": "不怎么爱说话",
+          "explain": "Người “安静” thì ít nói → 不怎么爱说话. 特别爱说话 mâu thuẫn; 一点儿也爱说话 và 不怎么不爱说话 sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "A：你喜欢喝奶茶吗？很多朋友都特别喜欢喝。B：我___，我平时只喝白开水或者茶。",
+          "options": [
+            "不怎么喝奶茶",
+            "很喜欢喝奶茶",
+            "常常喝奶茶",
+            "特别爱喝奶茶"
+          ],
+          "answer": "不怎么喝奶茶",
+          "explain": "Vế sau nói “chỉ uống nước lọc hoặc trà” nên ít uống trà sữa → 不怎么喝奶茶. Ba phương án còn lại nghĩa ngược lại."
+        },
+        {
+          "type": "choice",
+          "q": "他平时工作很忙，周末___出门，一般都在家休息。",
+          "options": [
+            "不怎么",
+            "很",
+            "怎么",
+            "总是"
+          ],
+          "answer": "不怎么",
+          "explain": "“Thường ở nhà nghỉ ngơi” nên ít ra ngoài → 不怎么出门. 很 và 总是 nghĩa ngược lại; 怎么 một mình không hợp nghĩa."
+        },
+        {
+          "type": "choice",
+          "q": "我不打算买这件外套了，今年___流行这个颜色。",
+          "options": [
+            "不怎么",
+            "特别",
+            "非常",
+            "怎么不"
+          ],
+          "answer": "不怎么",
+          "explain": "Lý do không mua là màu này không hợp mốt lắm → 不怎么流行. 特别, 非常 nghĩa ngược lại; 怎么不 là câu hỏi vặn, không hợp."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "今年",
+            "不怎么",
+            "流行",
+            "这个颜色"
+          ],
+          "answer": "今年不怎么流行这个颜色。",
+          "alt": [],
+          "vi": "Năm nay màu này không hợp mốt lắm."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我吃了药",
+            "睡了一觉",
+            "头也",
+            "不怎么疼了"
+          ],
+          "answer": "我吃了药，睡了一觉，头也不怎么疼了。",
+          "alt": [],
+          "vi": "Tôi uống thuốc, ngủ một giấc, đầu cũng không còn đau lắm."
         }
       ]
     }
@@ -4335,6 +6480,354 @@
           "vi": "Đi dạo vừa vận động cơ thể vừa giảm cân."
         }
       ]
+    },
+    {
+      "id": "7.6",
+      "v3": true,
+      "title": "并列复句：不是……，而是……",
+      "pattern": "主语 + 不是 + A，而是 + B",
+      "meaning": "Câu ghép song song: phủ định một tình huống, khẳng định một tình huống khác; dùng để làm rõ sự thật, đính chính hiểu lầm, giải thích chân tướng, giọng điệu rõ ràng, khẳng định.",
+      "notes": [
+        "Cấu trúc: chủ ngữ + 不是 + A (động từ/danh từ/tiểu cú)，而是 + B (động từ/danh từ/tiểu cú).",
+        "A là điều bị phủ định, B là điều đúng; A và B thường cùng loại từ để đối ứng: 不是暂时的陪伴，而是长久的互相理解.",
+        "Dùng để đính chính hoặc làm rõ: 重要的不是价格便宜，而是自己真需要.",
+        "Có thể thêm 光 vào vế đầu (不是光着急，而是要想办法): nghĩa là “không chỉ … mà phải …”."
+      ],
+      "examples": [
+        [
+          "友谊不是暂时的陪伴，而是长久的互相理解。",
+          "Yǒuyì bú shì zànshí de péibàn, ér shì chángjiǔ de hùxiāng lǐjiě.",
+          "Tình bạn không phải là sự bầu bạn nhất thời mà là sự thấu hiểu lẫn nhau lâu dài."
+        ],
+        [
+          "广东人爱喝的“凉茶”不是茶，而是一种用中药做成的饮料。",
+          "Guǎngdōng rén ài hē de “liángchá” bú shì chá, ér shì yì zhǒng yòng zhōngyào zuòchéng de yǐnliào.",
+          "“Lương trà” mà người Quảng Đông thích uống không phải là trà mà là một loại đồ uống làm từ thuốc bắc."
+        ],
+        [
+          "A：我实在不理解，很多人一遇到打折就买很多东西，其实很多都用不上，最后也是一种浪费。 B：就是啊，重要的不是价格便宜，而是自己真需要。",
+          "A: Wǒ shízài bù lǐjiě, hěn duō rén yí yùdào dǎzhé jiù mǎi hěn duō dōngxi, qíshí hěn duō dōu yòng bu shàng, zuìhòu yě shì yì zhǒng làngfèi. B: Jiùshì a, zhòngyào de bú shì jiàgé piányi, ér shì zìjǐ zhēn xūyào.",
+          "A: Tôi thật không hiểu, nhiều người cứ gặp giảm giá là mua rất nhiều đồ, thực ra nhiều thứ không dùng đến, rốt cuộc cũng là một sự lãng phí. B: Đúng vậy, điều quan trọng không phải là giá rẻ mà là bản thân thật sự cần."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "最好的医生不是别人，而是___。",
+          "options": [
+            "我们自己",
+            "别人",
+            "医生",
+            "我们的朋友"
+          ],
+          "answer": "我们自己",
+          "explain": "Vế đầu phủ định “别人”, vế sau (而是) phải nêu điều đúng, trái nghĩa: 我们自己. 别人 lặp lại điều bị phủ định; 医生 và 我们的朋友 không đối ứng nghĩa."
+        },
+        {
+          "type": "choice",
+          "q": "遇到问题的时候，我们不是光着急，而是要___。",
+          "options": [
+            "想办法解决",
+            "更加着急",
+            "不想办法",
+            "着急一下"
+          ],
+          "answer": "想办法解决",
+          "explain": "Sau 不是光着急 (không chỉ sốt ruột), vế 而是要 nêu điều nên làm: 想办法解决. Các phương án khác vẫn là sốt ruột hoặc không giải quyết vấn đề."
+        },
+        {
+          "type": "choice",
+          "q": "A：周末咱们同学聚会，你可一定要来啊！B：我不是不想去参加聚会，而是___，实在没时间。",
+          "options": [
+            "最近工作太忙",
+            "不想去参加",
+            "没有朋友",
+            "聚会不好玩"
+          ],
+          "answer": "最近工作太忙",
+          "explain": "Vế sau nêu lý do thật, khớp với “实在没时间” → 最近工作太忙. 不想去参加 lặp lại điều bị phủ định; hai phương án còn lại không liên quan với “没时间”."
+        },
+        {
+          "type": "choice",
+          "q": "友谊不是暂时的陪伴，___长久的互相理解。",
+          "options": [
+            "而是",
+            "而不是",
+            "可是",
+            "因此"
+          ],
+          "answer": "而是",
+          "explain": "Cấu trúc cố định là 不是……，而是……. 而不是, 可是, 因此 không tạo thành cặp với 不是."
+        },
+        {
+          "type": "choice",
+          "q": "重要的___价格便宜，而是自己真正需要的。",
+          "options": [
+            "不是",
+            "而是",
+            "不但",
+            "不用"
+          ],
+          "answer": "不是",
+          "explain": "Vế sau có 而是 nên vế trước phải là 不是 để tạo cặp 不是……，而是……. Các phương án khác không tạo cấu trúc này."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "健康",
+            "不是等到生病以后才去重视",
+            "而是要",
+            "从每天的小事认真做起"
+          ],
+          "answer": "健康不是等到生病以后才去重视，而是要从每天的小事认真做起。",
+          "alt": [],
+          "vi": "Sức khỏe không phải đợi đến khi bệnh rồi mới coi trọng, mà phải bắt đầu một cách nghiêm túc từ những việc nhỏ mỗi ngày."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "友谊",
+            "不是暂时的陪伴",
+            "而是",
+            "长久的互相理解"
+          ],
+          "answer": "友谊不是暂时的陪伴，而是长久的互相理解。",
+          "alt": [],
+          "vi": "Tình bạn không phải là sự bầu bạn nhất thời mà là sự thấu hiểu lẫn nhau lâu dài."
+        }
+      ]
+    },
+    {
+      "id": "7.7",
+      "v3": true,
+      "title": "程度补语2：形容词/心理动词+死了/得厉害",
+      "pattern": "形容词/心理动词 + 死了 / 得厉害",
+      "meaning": "Dùng sau tính từ hoặc động từ tâm lý để biểu thị động tác, trạng thái hoặc cảm nhận tâm lý đạt mức rất cao; thường dùng trong khẩu ngữ, miêu tả cảm giác cơ thể, cảm xúc, thời tiết…",
+      "notes": [
+        "Tính từ/động từ tâm lý + 死了: mức độ cực cao, nghĩa là “… chết đi được”. Ví dụ: 热死了, 累死了, 急死了, 担心死了.",
+        "Tính từ/động từ + 得厉害: mức độ rất cao, nghĩa là “… dữ dội, … lắm”. Ví dụ: 痛得厉害, 咳嗽得厉害, 疼得厉害.",
+        "死了 cuối câu thường kèm 了; 得厉害 có 得 nối với bổ ngữ 厉害. Hai cấu trúc này dùng trong khẩu ngữ, nhấn mạnh cảm giác của người nói.",
+        "Không thêm phó từ chỉ mức độ (很, 非常) trước tính từ khi dùng 死了/得厉害."
+      ],
+      "examples": [
+        [
+          "外面热死了，咱们还是别出门了，在家吹空调吧。",
+          "Wàimiàn rè sǐ le, zánmen háishi bié chūmén le, zài jiā chuī kōngtiáo ba.",
+          "Bên ngoài nóng chết đi được, mình đừng ra ngoài nữa, ở nhà bật máy lạnh đi."
+        ],
+        [
+          "刚才自助餐我吃太多了，还一口气吃了三个冰激凌，现在肚子痛得厉害。",
+          "Gāngcái zìzhùcān wǒ chī tài duō le, hái yìkǒuqì chī le sān ge bīngjilíng, xiànzài dùzi tòng de lìhai.",
+          "Lúc nãy ở bữa buffet tôi ăn quá nhiều, lại còn ăn liền một hơi ba cây kem, bây giờ đau bụng dữ dội."
+        ],
+        [
+          "A：你怎么咳嗽得这么厉害？是不是感冒了？ B：应该是，我下午请个假去医院看看。",
+          "A: Nǐ zěnme késou de zhème lìhai? Shì bu shì gǎnmào le? B: Yīnggāi shì, wǒ xiàwǔ qǐng ge jià qù yīyuàn kànkan.",
+          "A: Sao bạn ho dữ vậy? Có phải bị cảm rồi không? B: Chắc vậy, chiều nay tôi xin nghỉ đi bệnh viện khám."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "你怎么这么晚才回来？给你打电话也不接，我都快___。",
+          "options": [
+            "急死了",
+            "急得死",
+            "死急了",
+            "急了死"
+          ],
+          "answer": "急死了",
+          "explain": "Động từ/tính từ + 死了 biểu thị mức độ cực cao: 急死了 (sốt ruột chết đi được). Các phương án khác sai trật tự hoặc sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "昨天晚上我睡得太晚了，今天头___，什么事也做不好。",
+          "options": [
+            "疼得厉害",
+            "疼死得",
+            "厉害得疼",
+            "疼了厉害"
+          ],
+          "answer": "疼得厉害",
+          "explain": "Cấu trúc tính từ + 得厉害: 疼得厉害 (đau dữ dội). Ba phương án còn lại sai thứ tự hoặc sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "A：___，咱们到前面那棵树下休息一会儿吧。B：才爬了不到一半就累了，看来你以后得多锻炼身体了。",
+          "options": [
+            "累死了",
+            "累得死了",
+            "死累了",
+            "累了死"
+          ],
+          "answer": "累死了",
+          "explain": "Tính từ + 死了: 累死了 (mệt chết đi được). 累得死了, 死累了, 累了死 không phải cách nói đúng."
+        },
+        {
+          "type": "choice",
+          "q": "刚才吃得太多了，现在肚子___。",
+          "options": [
+            "痛得厉害",
+            "厉害痛",
+            "痛厉害得",
+            "痛了厉害"
+          ],
+          "answer": "痛得厉害",
+          "explain": "Tính từ + 得厉害 làm bổ ngữ mức độ: 痛得厉害. Các phương án khác sai trật tự."
+        },
+        {
+          "type": "choice",
+          "q": "你怎么___这么厉害？是不是感冒了？",
+          "options": [
+            "咳嗽得",
+            "咳嗽死",
+            "咳嗽了",
+            "咳嗽着"
+          ],
+          "answer": "咳嗽得",
+          "explain": "Động từ + 得 + bổ ngữ mức độ (这么厉害) → 咳嗽得这么厉害. 咳嗽死, 咳嗽了, 咳嗽着 không nối được với 这么厉害."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "外面",
+            "热死了",
+            "咱们",
+            "还是别出门了"
+          ],
+          "answer": "外面热死了，咱们还是别出门了。",
+          "alt": [],
+          "vi": "Bên ngoài nóng chết đi được, mình đừng ra ngoài nữa."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "刚才我一口气",
+            "吃了三个冰激凌",
+            "现在",
+            "肚子痛得厉害"
+          ],
+          "answer": "刚才我一口气吃了三个冰激凌，现在肚子痛得厉害。",
+          "alt": [],
+          "vi": "Lúc nãy tôi ăn liền một hơi ba cây kem, bây giờ đau bụng dữ dội."
+        }
+      ]
+    },
+    {
+      "id": "7.8",
+      "v3": true,
+      "title": "固定格式：一+量词+比+一+量词",
+      "pattern": "一 + 量词 + 比 + 一 + 量词 + 形容词/心理动词",
+      "meaning": "Cách nói so sánh các sự vật cùng loại lần lượt, mức độ tăng dần hoặc giảm dần, nhấn mạnh “越来越……”; thuộc cấu trúc so sánh tăng tiến, thường dùng để miêu tả sự thay đổi, xu hướng.",
+      "notes": [
+        "Cấu trúc: 一 + lượng từ + 比 + 一 + lượng từ + tính từ/động từ tâm lý, lượng từ phải giống nhau ở hai vế: 一天比一天, 一年比一年, 一个比一个, 一次比一次, 一场比一场.",
+        "Nghĩa: cái sau hơn cái trước, mức độ ngày càng tăng (tương đương 越来越……). Ví dụ: 一天比一天暖和.",
+        "Lượng từ chọn theo ý: 天 (từng ngày), 年 (từng năm), 个 (từng người/vật), 次 (từng lần), 场 (từng trận)…",
+        "Dùng để nói về sự thay đổi, xu hướng, có thể kèm 了 cuối câu."
+      ],
+      "examples": [
+        [
+          "我们班同学都很努力，大家一个比一个认真，成绩也越来越好。",
+          "Wǒmen bān tóngxué dōu hěn nǔlì, dàjiā yí ge bǐ yí ge rènzhēn, chéngjì yě yuèláiyuè hǎo.",
+          "Bạn học lớp chúng tôi đều rất nỗ lực, ai cũng chăm chỉ hơn người trước, thành tích cũng ngày càng tốt."
+        ],
+        [
+          "虽然现在有点儿辛苦，但我一直努力工作，希望生活一年比一年好。",
+          "Suīrán xiànzài yǒudiǎnr xīnkǔ, dàn wǒ yìzhí nǔlì gōngzuò, xīwàng shēnghuó yì nián bǐ yì nián hǎo.",
+          "Tuy bây giờ hơi vất vả, nhưng tôi luôn nỗ lực làm việc, hy vọng cuộc sống năm sau tốt hơn năm trước."
+        ],
+        [
+          "A：你来中国学习也有一段时间了，现在的生活和学习都还习惯吗？ B：我已经慢慢适应了，而且一天比一天喜欢这里的生活。",
+          "A: Nǐ lái Zhōngguó xuéxí yě yǒu yí duàn shíjiān le, xiànzài de shēnghuó hé xuéxí dōu hái xíguàn ma? B: Wǒ yǐjīng mànmàn shìyìng le, érqiě yì tiān bǐ yì tiān xǐhuan zhèlǐ de shēnghuó.",
+          "A: Bạn đến Trung Quốc học cũng được một thời gian rồi, cuộc sống và việc học bây giờ đã quen chưa? B: Tôi đã dần thích nghi rồi, mà còn ngày càng thích cuộc sống ở đây."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "天气___暖和了，我们可以多去外面散步。",
+          "options": [
+            "一天比一天",
+            "一天比一次",
+            "一次比一天",
+            "一天一天比"
+          ],
+          "answer": "一天比一天",
+          "explain": "Thời tiết thay đổi theo ngày, hai vế phải cùng lượng từ: 一天比一天. Các phương án khác hai lượng từ khác nhau hoặc sai trật tự."
+        },
+        {
+          "type": "choice",
+          "q": "最近的这几场比赛___好看，运动员们都特别努力。",
+          "options": [
+            "一场比一场",
+            "一场比一天",
+            "一次比一天",
+            "一年比一场"
+          ],
+          "answer": "一场比一场",
+          "explain": "Nói về các trận đấu nên dùng lượng từ 场 ở cả hai vế: 一场比一场. Các phương án khác hai lượng từ không giống nhau."
+        },
+        {
+          "type": "choice",
+          "q": "我每天都练习写汉字，练习的时间___长。",
+          "options": [
+            "一次比一次",
+            "一场比一场",
+            "一个比一个",
+            "一本比一本"
+          ],
+          "answer": "一次比一次",
+          "explain": "Thời gian luyện tập mỗi lần dài hơn lần trước → 一次比一次. 场, 个, 本 không hợp nghĩa “mỗi lần”."
+        },
+        {
+          "type": "choice",
+          "q": "我们班同学都很努力，大家___认真，成绩也越来越好。",
+          "options": [
+            "一个比一个",
+            "一场比一场",
+            "一本比一本",
+            "一间比一间"
+          ],
+          "answer": "一个比一个",
+          "explain": "So sánh từng bạn với nhau → lượng từ cho người: 一个比一个. 场, 本, 间 không dùng để đếm bạn học."
+        },
+        {
+          "type": "choice",
+          "q": "虽然现在有点儿辛苦，但我一直努力工作，希望生活___好。",
+          "options": [
+            "一年比一年",
+            "一年比一个",
+            "一次比一年",
+            "一个比一年"
+          ],
+          "answer": "一年比一年",
+          "explain": "Hy vọng cuộc sống tốt dần theo từng năm → 一年比一年. Các phương án khác hai vế dùng lượng từ khác nhau."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "天气",
+            "一天比一天",
+            "暖和了"
+          ],
+          "answer": "天气一天比一天暖和了。",
+          "alt": [],
+          "vi": "Thời tiết ngày càng ấm lên."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我已经",
+            "慢慢适应了",
+            "而且",
+            "一天比一天",
+            "喜欢这里的生活"
+          ],
+          "answer": "我已经慢慢适应了，而且一天比一天喜欢这里的生活。",
+          "alt": [],
+          "vi": "Tôi đã dần thích nghi rồi, mà còn ngày càng thích cuộc sống ở đây."
+        }
+      ]
     }
   ],
   "L8": [
@@ -4954,6 +7447,360 @@
             "有经验的司机对道路情况往往很熟悉。"
           ],
           "vi": "Tài xế có kinh nghiệm thường rất quen tình hình đường sá."
+        }
+      ]
+    },
+    {
+      "id": "8.6",
+      "v3": true,
+      "title": "并列复句：一方面……，另一方面……",
+      "pattern": "主语 + 一方面 + A（小句），另一方面 + B（小句）",
+      "meaning": "Câu phức song song: “một mặt……, mặt khác……”, nêu hai khía cạnh, hai tình huống, hai lý do hoặc hai cách làm của cùng một sự việc.",
+      "notes": [
+        "Hai vế A và B là hai mặt song song của cùng một việc; thường dùng để giải thích, trình bày, bàn luận.",
+        "Dạng chuẩn: chủ ngữ + 一方面 + A, 另一方面 + B. Vế sau có thể thêm 也 hoặc 还: 另一方面也能……, 另一方面还要……",
+        "Có thể nối bằng 是因为: 一方面是因为……, 另一方面是……  (khi giải thích nguyên nhân).",
+        "Hai vế nên cùng loại (cùng tích cực hoặc cùng là lý do), không lặp lại cùng một ý. Không dùng 一边 thay cho 一方面."
+      ],
+      "examples": [
+        [
+          "运动一方面可以锻炼身体，另一方面可以放松心情。",
+          "Yùndòng yì fāngmiàn kěyǐ duànliàn shēntǐ, lìng yì fāngmiàn kěyǐ fàngsōng xīnqíng.",
+          "Vận động một mặt có thể rèn luyện cơ thể, mặt khác có thể thư giãn tinh thần."
+        ],
+        [
+          "举办文化节活动，一方面能让各国学生更好地了解中国，另一方面也能为学生们提供互相交流和学习的机会。",
+          "Jǔbàn wénhuàjié huódòng, yì fāngmiàn néng ràng gè guó xuésheng gèng hǎo de liǎojiě Zhōngguó, lìng yì fāngmiàn yě néng wèi xuéshengmen tígōng hùxiāng jiāoliú hé xuéxí de jīhuì.",
+          "Tổ chức lễ hội văn hóa, một mặt giúp sinh viên các nước hiểu Trung Quốc hơn, mặt khác cũng tạo cơ hội để sinh viên giao lưu, học hỏi lẫn nhau."
+        ],
+        [
+          "A：这个月空调怎么卖了这么多？差不多是上个月的两倍。B：一方面是因为天气太热了，另一方面是我们最近推出了“以旧换新”的活动，吸引了很多顾客。",
+          "A: Zhège yuè kōngtiáo zěnme mài le zhème duō? Chàbuduō shì shàng ge yuè de liǎng bèi. B: Yì fāngmiàn shì yīnwèi tiānqì tài rè le, lìng yì fāngmiàn shì wǒmen zuìjìn tuīchū le “yǐ jiù huàn xīn” de huódòng, xīyǐn le hěn duō gùkè.",
+          "A: Tháng này sao điều hòa bán được nhiều thế? Gần gấp đôi tháng trước. B: Một mặt vì trời quá nóng, mặt khác dạo này chúng tôi có chương trình “đổi cũ lấy mới” thu hút nhiều khách."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "经常玩手机，一方面会浪费很多时间，___对眼睛也不好。",
+          "options": [
+            "另一方面",
+            "另一边",
+            "另外方面",
+            "第二方面"
+          ],
+          "answer": "另一方面",
+          "explain": "Cặp cố định là 一方面……，另一方面……. 另一边 chỉ phía/bên (vị trí), còn 另外方面 và 第二方面 không phải cách nói của cấu trúc này."
+        },
+        {
+          "type": "choice",
+          "q": "因为要去国外留学，她最近特别忙。___她要准备成绩证明，另一方面还要跟国外的大学联系。",
+          "options": [
+            "一方面",
+            "一边",
+            "一直",
+            "一起"
+          ],
+          "answer": "一方面",
+          "explain": "Vế sau có 另一方面 nên vế trước phải là 一方面. 一边 diễn tả hai hành động diễn ra đồng thời, 一直 và 一起 không tạo thành cặp này."
+        },
+        {
+          "type": "choice",
+          "q": "A：最近学习太累了，我们出去放松一下吧。B：好啊，咱们周末去爬山吧。一方面可以放松心情、减少压力，另一方面还能___。",
+          "options": [
+            "看到美丽的风景",
+            "更加累",
+            "浪费很多时间",
+            "影响学习"
+          ],
+          "answer": "看到美丽的风景",
+          "explain": "Hai vế phải cùng nêu lợi ích của việc đi leo núi: thư giãn, giảm áp lực, ngắm cảnh đẹp. Các phương án còn lại nêu điều bất lợi nên không hợp."
+        },
+        {
+          "type": "choice",
+          "q": "这个月空调卖得特别多，___是因为天气太热了，另一方面是商店推出了“以旧换新”的活动。",
+          "options": [
+            "一方面",
+            "一边",
+            "另一方面",
+            "一点儿"
+          ],
+          "answer": "一方面",
+          "explain": "Câu nêu hai nguyên nhân: 一方面是因为……，另一方面是……. Chỗ trống là vế đầu nên dùng 一方面; 另一方面 đã nằm ở vế sau."
+        },
+        {
+          "type": "choice",
+          "q": "运动一方面可以锻炼身体，另一方面可以___。",
+          "options": [
+            "放松心情",
+            "锻炼身体",
+            "增加体重",
+            "浪费时间"
+          ],
+          "answer": "放松心情",
+          "explain": "Hai vế là hai lợi ích khác nhau. 锻炼身体 lặp lại ý vế trước; 增加体重 và 浪费时间 không phải lợi ích của vận động."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "运动",
+            "一方面",
+            "可以锻炼身体",
+            "另一方面",
+            "可以放松心情"
+          ],
+          "answer": "运动一方面可以锻炼身体，另一方面可以放松心情。",
+          "alt": [],
+          "vi": "Vận động một mặt có thể rèn luyện cơ thể, mặt khác có thể thư giãn tinh thần."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "她最近很忙",
+            "一方面要准备考试",
+            "另一方面",
+            "还要找工作"
+          ],
+          "answer": "她最近很忙，一方面要准备考试，另一方面还要找工作。",
+          "alt": [],
+          "vi": "Dạo này cô ấy rất bận, một mặt phải chuẩn bị thi, mặt khác còn phải tìm việc."
+        }
+      ]
+    },
+    {
+      "id": "8.7",
+      "v3": true,
+      "title": "双重否定句：用双重否定表示强调",
+      "pattern": "不是不…… / 不能没有…… / 没有不…… / 不得不……",
+      "meaning": "Câu phủ định kép: đặt hai từ phủ định cạnh nhau để biểu thị ý khẳng định rất mạnh, nhấn mạnh sự thật, làm rõ suy nghĩ hoặc thái độ.",
+      "notes": [
+        "Dùng hai từ phủ định liền nhau, nghĩa là khẳng định, nhưng mạnh và rõ hơn câu khẳng định thông thường; hay dùng trong khẩu ngữ.",
+        "不是不……: không phải là không…, dùng để thanh minh, làm rõ suy nghĩ (我不是不喜欢, 只是……).",
+        "不能没有……: không thể không có…, nhấn mạnh thứ gì đó là cần thiết (不能没有健康的身体).",
+        "没有不……: không có ai/cái gì không…, tức là ai cũng… (没有不想被理解的人).",
+        "不得不……: buộc phải…, bất đắc dĩ phải làm (不得不做不愿意做的工作).",
+        "不能不……: không thể không…, nhấn mạnh việc nhất định phải làm (不能不参加)."
+      ],
+      "examples": [
+        [
+          "人的一生可以什么也没有，但不能没有健康的身体。",
+          "Rén de yìshēng kěyǐ shénme yě méiyǒu, dàn bù néng méiyǒu jiànkāng de shēntǐ.",
+          "Cả đời người có thể không có gì, nhưng không thể không có một cơ thể khỏe mạnh."
+        ],
+        [
+          "很多时候，我们不得不做一些自己不愿意做、甚至非常讨厌的工作。",
+          "Hěn duō shíhou, wǒmen bùdébù zuò yìxiē zìjǐ bú yuànyì zuò, shènzhì fēicháng tǎoyàn de gōngzuò.",
+          "Rất nhiều lúc, chúng ta buộc phải làm những công việc mình không muốn làm, thậm chí rất ghét."
+        ],
+        [
+          "A：你是不是不太喜欢这份礼物？B：我不是不喜欢，只是觉得太贵了，有点儿不好意思。",
+          "A: Nǐ shì bu shì bú tài xǐhuan zhè fèn lǐwù? B: Wǒ bú shì bù xǐhuan, zhǐshì juéde tài guì le, yǒudiǎnr bù hǎoyìsi.",
+          "A: Có phải bạn không thích lắm món quà này không? B: Không phải là tôi không thích, chỉ là thấy đắt quá nên hơi ngại."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "毕业都十年了，这么重要的同学聚会，我___参加。",
+          "options": [
+            "不能不",
+            "不是不",
+            "没有不",
+            "不太"
+          ],
+          "answer": "不能不",
+          "explain": "Ý là nhất định phải tham gia (một buổi họp lớp quan trọng) → 不能不参加. 不是不 dùng để thanh minh, 没有不 cần chủ ngữ chỉ chung (ai cũng…), 不太 làm câu mất ý nhấn mạnh."
+        },
+        {
+          "type": "choice",
+          "q": "A：每个人都希望别人明白自己的想法，也希望有人关心自己、支持自己。B：是啊，这世界上___想被理解的人。",
+          "options": [
+            "没有不",
+            "不能不",
+            "不是不",
+            "没有什么"
+          ],
+          "answer": "没有不",
+          "explain": "“Không có ai mà không muốn được thấu hiểu” → 没有不想……. 不能不 và 不是不 không đi với “世界上…的人”; 没有什么 làm câu sai nghĩa."
+        },
+        {
+          "type": "choice",
+          "q": "A：这件事这么重要，你为什么不早点儿说？B：我___想说，只是怕说了会让你更担心。",
+          "options": [
+            "不是不",
+            "不能不",
+            "没有不",
+            "不用不"
+          ],
+          "answer": "不是不",
+          "explain": "Vế sau “只是怕……” là lời thanh minh: không phải không muốn nói, chỉ là sợ. Đây là cách dùng điển hình của 不是不. 不能不 mang ý bắt buộc, 没有不 không hợp ngữ cảnh."
+        },
+        {
+          "type": "choice",
+          "q": "大家都说这部电影很好看，我们___去看看。",
+          "options": [
+            "不能不",
+            "没有不",
+            "不是不",
+            "不得没"
+          ],
+          "answer": "不能不",
+          "explain": "“Không thể không đi xem” = nhất định nên đi xem → 不能不. 没有不 và 不是不 không hợp ngữ cảnh, 不得没 không phải cách nói đúng."
+        },
+        {
+          "type": "choice",
+          "q": "雨太大了，我们___取消了出游计划。",
+          "options": [
+            "不得不",
+            "不是不",
+            "没有不",
+            "不再不"
+          ],
+          "answer": "不得不",
+          "explain": "Bất đắc dĩ phải hủy kế hoạch do mưa lớn → 不得不. Các phương án còn lại không tạo thành nghĩa “buộc phải”."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "人的一生",
+            "可以什么也没有",
+            "但不能没有",
+            "健康的身体"
+          ],
+          "answer": "人的一生可以什么也没有，但不能没有健康的身体。",
+          "alt": [],
+          "vi": "Cả đời người có thể không có gì, nhưng không thể không có một cơ thể khỏe mạnh."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我",
+            "不是不想",
+            "去",
+            "只是",
+            "没有时间"
+          ],
+          "answer": "我不是不想去，只是没有时间。",
+          "alt": [],
+          "vi": "Không phải là tôi không muốn đi, chỉ là không có thời gian."
+        }
+      ]
+    },
+    {
+      "id": "8.8",
+      "v3": true,
+      "title": "固定格式：再也不 / 没……",
+      "pattern": "主语 + 再也不 + 动词/动词短语；主语 + 再也没 + 动词/动词短语",
+      "meaning": "Cấu trúc cố định “再也不/没……”: từ một thời điểm trong quá khứ trở đi không còn làm việc gì nữa, nhấn mạnh thái độ dứt khoát hoặc việc không lặp lại; thường dùng trong khẩu ngữ.",
+      "notes": [
+        "再也不 + động từ/cụm động từ: từ nay về sau sẽ không làm nữa, thể hiện quyết tâm hoặc sự thay đổi (我以后再也不乱买东西了).",
+        "再也没 + động từ/cụm động từ: từ một thời điểm trong quá khứ đến nay vẫn chưa làm lại, thường diễn tả hồi tưởng (再也没见过北方的雪).",
+        "再也不 hướng về tương lai (hay có 了 ở cuối câu); 再也没 hướng về quá khứ (hay đi với 过).",
+        "Phó từ 也 làm tăng ngữ khí phủ định: tuyệt đối không còn nữa."
+      ],
+      "examples": [
+        [
+          "上次打折我买了很多没用的东西，现在特别后悔，我以后再也不乱买东西了。",
+          "Shàng cì dǎzhé wǒ mǎi le hěn duō méiyòng de dōngxi, xiànzài tèbié hòuhuǐ, wǒ yǐhòu zài yě bú luàn mǎi dōngxi le.",
+          "Lần giảm giá trước tôi mua nhiều thứ vô dụng, giờ rất hối hận, sau này tôi sẽ không mua đồ lung tung nữa."
+        ],
+        [
+          "大学毕业后，我离开北京，去了南方，再也没见过北方的雪。",
+          "Dàxué bìyè hòu, wǒ líkāi Běijīng, qù le nánfāng, zài yě méi jiànguo běifāng de xuě.",
+          "Sau khi tốt nghiệp đại học, tôi rời Bắc Kinh đi miền Nam, từ đó không còn gặp lại tuyết phương Bắc."
+        ],
+        [
+          "A：你怎么不去那家店买鞋了？B：上次在那家店买的皮鞋穿了一周就坏了，我再也不去那儿买鞋了。",
+          "A: Nǐ zěnme bú qù nà jiā diàn mǎi xié le? B: Shàng cì zài nà jiā diàn mǎi de píxié chuān le yì zhōu jiù huài le, wǒ zài yě bú qù nàr mǎi xié le.",
+          "A: Sao bạn không đến tiệm đó mua giày nữa? B: Đôi giày da mua ở tiệm đó lần trước mang một tuần là hỏng, tôi sẽ không đến đó mua giày nữa."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "那家店的服务态度不好，让人很不舒服，我以后___去了。",
+          "options": [
+            "再也不",
+            "再也没",
+            "一直不",
+            "从来没"
+          ],
+          "answer": "再也不",
+          "explain": "“以后” hướng về tương lai, thể hiện quyết tâm → 再也不……了. 再也没 dùng cho việc đã không xảy ra từ quá khứ; 一直不 và 从来没 không đi với 以后……了."
+        },
+        {
+          "type": "choice",
+          "q": "我买了一双新皮鞋，旧的那双___穿过。",
+          "options": [
+            "再也没",
+            "再也不",
+            "再也要",
+            "再也别"
+          ],
+          "answer": "再也没",
+          "explain": "Có 过, nói về trải nghiệm từ quá khứ đến nay không còn nữa → 再也没……过. 再也不穿过 sai vì 不 không đi với 过; 再也要 và 再也别 không phải cấu trúc này."
+        },
+        {
+          "type": "choice",
+          "q": "我受够了，从明天起我___迟到了。",
+          "options": [
+            "再也不",
+            "再也没",
+            "一直不",
+            "再也过"
+          ],
+          "answer": "再也不",
+          "explain": "“从明天起” nói về tương lai, thể hiện quyết tâm → 再也不迟到了. 再也没 chỉ việc đã xảy ra, các phương án còn lại sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "离开家乡以后，他___回去过。",
+          "options": [
+            "再也没",
+            "再也不",
+            "再也要",
+            "再也会"
+          ],
+          "answer": "再也没",
+          "explain": "Có 过 và nói về việc từ lúc rời quê đến nay chưa quay lại → 再也没……过. 再也不 hướng về ý chí tương lai nên không hợp với 过."
+        },
+        {
+          "type": "choice",
+          "q": "那部电影太无聊了，我___看这个导演的电影了。",
+          "options": [
+            "再也不",
+            "再也没",
+            "再也没有",
+            "从来不"
+          ],
+          "answer": "再也不",
+          "explain": "Quyết tâm sau này không xem nữa, có 了 ở cuối → 再也不……了. 再也没/再也没有 chỉ việc đã không xảy ra, 从来不 không đi với 了."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我",
+            "再也不",
+            "去那家",
+            "商店买东西",
+            "了"
+          ],
+          "answer": "我再也不去那家商店买东西了。",
+          "alt": [],
+          "vi": "Tôi sẽ không đến cửa hàng đó mua đồ nữa."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "大学毕业后",
+            "他",
+            "再也没",
+            "见过",
+            "那个老师"
+          ],
+          "answer": "大学毕业后他再也没见过那个老师。",
+          "alt": [],
+          "vi": "Sau khi tốt nghiệp đại học, anh ấy không còn gặp lại thầy giáo đó."
         }
       ]
     }
@@ -5584,6 +8431,357 @@
           "vi": "Mỗi năm có hàng nghìn hàng vạn người đến du lịch."
         }
       ]
+    },
+    {
+      "id": "9.6",
+      "v3": true,
+      "title": "让步复句：就是……，也……",
+      "pattern": "主语 + 就是 + 情况/困难/假设，（主语）也 + 结果/做法",
+      "meaning": "Câu phức nhượng bộ: “dù là……, cũng……”, thừa nhận một giả thiết, khó khăn hay tình huống, rồi nói kết quả không vì thế mà thay đổi; ngữ khí kiên quyết.",
+      "notes": [
+        "就是 nêu giả thiết hoặc tình huống (thường kèm 再 + tính từ/lượng nhiều: 再多, 再辛苦, 再高), 也 dẫn ra kết quả, cách làm vẫn không đổi.",
+        "Thường dùng để khích lệ, biểu thị thái độ, giảng giải đạo lý; hay dùng trong khẩu ngữ.",
+        "Vế sau thường có 也会/也不会/也要 để thể hiện quyết tâm: 我也不会放弃, 我也会坚持.",
+        "Nghĩa tương đương “即使……也……” nhưng khẩu ngữ hơn."
+      ],
+      "examples": [
+        [
+          "就是遇到再多的困难和失败，我也不会放弃自己的梦想。",
+          "Jiùshì yùdào zài duō de kùnnan hé shībài, wǒ yě bú huì fàngqì zìjǐ de mèngxiǎng.",
+          "Dù gặp bao nhiêu khó khăn và thất bại, tôi cũng sẽ không từ bỏ ước mơ của mình."
+        ],
+        [
+          "A：每天不吃零食、坚持运动，真的太辛苦了。B：是啊，就是再辛苦，我也会坚持减肥，我想变得更健康。",
+          "A: Měi tiān bù chī língshí, jiānchí yùndòng, zhēn de tài xīnkǔ le. B: Shì a, jiùshì zài xīnkǔ, wǒ yě huì jiānchí jiǎnféi, wǒ xiǎng biàn de gèng jiànkāng.",
+          "A: Mỗi ngày không ăn vặt, kiên trì vận động, thật quá vất vả. B: Đúng vậy, dù vất vả đến mấy tôi cũng sẽ kiên trì giảm cân, tôi muốn khỏe mạnh hơn."
+        ],
+        [
+          "A：你一个人在国外学习，肯定会遇到很多问题吧？B：当然会，就是遇到再多麻烦，我也会努力解决，不会让家人担心。",
+          "A: Nǐ yí gè rén zài guówài xuéxí, kěndìng huì yùdào hěn duō wèntí ba? B: Dāngrán huì, jiùshì yùdào zài duō máfan, wǒ yě huì nǔlì jiějué, bú huì ràng jiārén dānxīn.",
+          "A: Bạn học một mình ở nước ngoài chắc chắn gặp nhiều vấn đề nhỉ? B: Tất nhiên rồi, nhưng dù gặp bao nhiêu rắc rối tôi cũng sẽ cố giải quyết, không để người nhà lo."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "在春节的时候，就是机票价格再高，想回家的人___愿意买。",
+          "options": [
+            "也",
+            "才",
+            "却",
+            "又"
+          ],
+          "answer": "也",
+          "explain": "Cấu trúc 就是……，也……: dù vé có đắt đến mấy, người muốn về nhà vẫn chịu mua. 才 mang nghĩa “chỉ khi…mới”, 却 và 又 không phù hợp với cấu trúc này."
+        },
+        {
+          "type": "choice",
+          "q": "___天气不好，我也会按时去上课，不会迟到。",
+          "options": [
+            "就是",
+            "只有",
+            "因为",
+            "除非"
+          ],
+          "answer": "就是",
+          "explain": "Vế sau có 也, vế trước cần 就是 để tạo nghĩa nhượng bộ “dù thời tiết xấu…”. 只有 đi với 才, 因为 nêu nguyên nhân, 除非 đi với 否则/才."
+        },
+        {
+          "type": "choice",
+          "q": "A：最近作业这么多，你能按时完成吗？B：没问题，就是学习任务再多，我也会___。",
+          "options": [
+            "合理安排时间，认真完成",
+            "放弃完成作业",
+            "不想写作业",
+            "让别人帮我写"
+          ],
+          "answer": "合理安排时间，认真完成",
+          "explain": "Cấu trúc nhượng bộ dùng để thể hiện quyết tâm làm được dù khó (“没问题”), nên vế sau phải là hành động tích cực. Các phương án khác trái với ý “không vấn đề”."
+        },
+        {
+          "type": "choice",
+          "q": "就是遇到再多的困难和失败，我也___放弃自己的梦想。",
+          "options": [
+            "不会",
+            "会",
+            "想",
+            "要"
+          ],
+          "answer": "不会",
+          "explain": "Vế sau của 就是……也…… nêu kết quả không đổi bất chấp khó khăn: 不会放弃 (sẽ không từ bỏ). 会放弃, 想放弃, 要放弃 đều trái với ý kiên quyết."
+        },
+        {
+          "type": "choice",
+          "q": "A：你一个人在国外，会遇到很多问题吧？B：当然，就是遇到再多麻烦，我也会___。",
+          "options": [
+            "努力解决",
+            "放弃学习",
+            "马上回国",
+            "不再努力"
+          ],
+          "answer": "努力解决",
+          "explain": "Người nói muốn thể hiện sẽ không để người nhà lo, nên dù gặp nhiều rắc rối vẫn cố giải quyết. Các phương án khác mang ý bỏ cuộc nên không hợp."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "就是",
+            "遇到再多困难",
+            "我也",
+            "不会放弃"
+          ],
+          "answer": "就是遇到再多困难，我也不会放弃。",
+          "alt": [],
+          "vi": "Dù gặp bao nhiêu khó khăn tôi cũng sẽ không bỏ cuộc."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "就是天气再冷",
+            "他也",
+            "坚持",
+            "每天跑步"
+          ],
+          "answer": "就是天气再冷，他也坚持每天跑步。",
+          "alt": [],
+          "vi": "Dù trời lạnh đến mấy, anh ấy vẫn kiên trì chạy bộ mỗi ngày."
+        }
+      ]
+    },
+    {
+      "id": "9.7",
+      "v3": true,
+      "title": "反问句2：由疑问代词构成的反问句",
+      "pattern": "疑问代词（谁 / 哪儿 / 怎么）+ ……？",
+      "meaning": "Câu hỏi tu từ dùng đại từ nghi vấn (谁, 哪儿, 怎么…): chỉ hỏi mà không cần trả lời, dùng ngữ khí nghi vấn để khẳng định hoặc phủ định rõ ràng, mạnh hơn câu trần thuật.",
+      "notes": [
+        "谁 + động từ…?: ai cũng…; 谁不知道? = ai cũng biết. Dạng phủ định ở trong thì nghĩa khẳng định.",
+        "哪儿 + (có/会/能)…?: không có chỗ nào…; 哪儿有时间……? = làm gì có thời gian. Dạng khẳng định hàm ý phủ định.",
+        "怎么 + (会/能)…?: sao lại… (không thể); 我怎么会知道呢? = làm sao tôi biết được. 我怎么会忘记? = tôi nào có quên.",
+        "Thường dùng khi giảng giải, khuyên nhủ, khích lệ, chủ yếu trong khẩu ngữ. Cuối câu thường có 呢 để làm mềm ngữ khí."
+      ],
+      "examples": [
+        [
+          "他今天一句话也没说就走了。他去哪儿，我怎么会知道呢？",
+          "Tā jīntiān yí jù huà yě méi shuō jiù zǒu le. Tā qù nǎr, wǒ zěnme huì zhīdào ne?",
+          "Hôm nay anh ấy không nói một lời đã đi rồi. Anh ấy đi đâu thì làm sao tôi biết được?"
+        ],
+        [
+          "今天的作业这么多，我还要复习明天的考试，哪儿有时间出去玩？",
+          "Jīntiān de zuòyè zhème duō, wǒ hái yào fùxí míngtiān de kǎoshì, nǎr yǒu shíjiān chūqù wán?",
+          "Bài tập hôm nay nhiều thế, tôi còn phải ôn thi ngày mai, đâu có thời gian đi chơi?"
+        ],
+        [
+          "A：你知道长城在中国的哪个城市吗？B：北京啊，这么简单的问题，谁不知道？",
+          "A: Nǐ zhīdào Chángchéng zài Zhōngguó de nǎ ge chéngshì ma? B: Běijīng a, zhème jiǎndān de wèntí, shéi bù zhīdào?",
+          "A: Bạn có biết Vạn Lý Trường Thành ở thành phố nào của Trung Quốc không? B: Bắc Kinh chứ, câu hỏi dễ vậy ai mà chẳng biết?"
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "已经答应别人的事情，我___会随便忘记呢？",
+          "options": [
+            "怎么",
+            "谁",
+            "哪儿",
+            "什么时候"
+          ],
+          "answer": "怎么",
+          "explain": "“Làm sao tôi lại tùy tiện quên được” → 怎么会……呢? (phủ định bằng câu hỏi tu từ). 谁 và 哪儿 không hợp với chủ ngữ 我 và động từ 忘记."
+        },
+        {
+          "type": "choice",
+          "q": "他在我们学校这么有名，长得帅，学习又好，___不知道啊？",
+          "options": [
+            "谁",
+            "怎么",
+            "哪儿",
+            "几个"
+          ],
+          "answer": "谁",
+          "explain": "“Ai mà không biết” = ai cũng biết → 谁不知道. 怎么 và 哪儿 không tạo nghĩa này, 几个 không phải đại từ nghi vấn dùng cho câu hỏi tu từ."
+        },
+        {
+          "type": "choice",
+          "q": "A：我们下午一起去逛街买东西吧？B：我下午要写很多作业，还要复习，___有时间去逛街？",
+          "options": [
+            "哪儿",
+            "多少",
+            "几点",
+            "什么"
+          ],
+          "answer": "哪儿",
+          "explain": "“Làm gì có thời gian đi dạo phố” → 哪儿有时间……? (phủ định). 多少, 几点, 什么 là câu hỏi thật, không tạo ý phủ định."
+        },
+        {
+          "type": "choice",
+          "q": "他今天一句话也没说就走了，他去哪儿，我___会知道呢？",
+          "options": [
+            "怎么",
+            "什么",
+            "几个",
+            "多少"
+          ],
+          "answer": "怎么",
+          "explain": "“Làm sao tôi biết được” → 我怎么会知道呢. 什么, 几个, 多少 không tạo thành câu hỏi tu từ trong ngữ cảnh này."
+        },
+        {
+          "type": "choice",
+          "q": "北京啊，这么简单的问题，___不知道？",
+          "options": [
+            "谁",
+            "哪儿",
+            "几个",
+            "多少"
+          ],
+          "answer": "谁",
+          "explain": "Câu hỏi tu từ “ai mà không biết” = ai cũng biết, nên dùng 谁. 哪儿 hỏi nơi chốn, 几个 và 多少 hỏi số lượng nên không hợp."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "他去哪儿",
+            "我",
+            "怎么会",
+            "知道呢"
+          ],
+          "answer": "他去哪儿，我怎么会知道呢？",
+          "alt": [],
+          "vi": "Anh ấy đi đâu thì làm sao tôi biết được?"
+        },
+        {
+          "type": "order",
+          "parts": [
+            "今天作业这么多",
+            "我",
+            "哪儿有",
+            "时间",
+            "出去玩"
+          ],
+          "answer": "今天作业这么多，我哪儿有时间出去玩？",
+          "alt": [],
+          "vi": "Hôm nay bài tập nhiều thế, tôi đâu có thời gian đi chơi?"
+        }
+      ]
+    },
+    {
+      "id": "9.8",
+      "v3": true,
+      "title": "固定格式：怎么都 / 也 + 不 / 没……",
+      "pattern": "怎么都/也 + 不 + 动词；怎么都/也 + 没 + 动词",
+      "meaning": "Cấu trúc cố định “怎么都/也 + 不/没……”: dù dùng cách nào, làm bao nhiêu lần, kết quả vẫn như vậy; nhấn mạnh “không có cách nào, không làm được, vẫn không…”, ngữ khí kiên quyết, dùng nhiều trong khẩu ngữ.",
+      "notes": [
+        "怎么都不 + động từ / 怎么也不 + động từ: dù thế nào cũng không… (thường chỉ ý chí hoặc thói quen: 怎么也不愿意).",
+        "怎么都没 + động từ / 怎么也没 + động từ: dù thế nào vẫn chưa/không… (chỉ sự việc đã xảy ra: 怎么都没想到).",
+        "Hay đi với bổ ngữ khả năng dạng phủ định: 怎么也睡不着, 怎么都说不好, 怎么也找不到.",
+        "都 và 也 có thể thay cho nhau, nghĩa như nhau; 也 hơi nhấn mạnh sự bất lực hơn."
+      ],
+      "examples": [
+        [
+          "昨天晚上我一直在想今天的考试，心里有点儿紧张，怎么也睡不着。",
+          "Zuótiān wǎnshang wǒ yìzhí zài xiǎng jīntiān de kǎoshì, xīnli yǒudiǎnr jǐnzhāng, zěnme yě shuì bu zháo.",
+          "Tối qua tôi cứ nghĩ về kỳ thi hôm nay, trong lòng hơi căng thẳng, thế nào cũng không ngủ được."
+        ],
+        [
+          "她为这次比赛准备了很久，花了很多时间练习，怎么都没想到自己会失败。",
+          "Tā wèi zhè cì bǐsài zhǔnbèi le hěn jiǔ, huā le hěn duō shíjiān liànxí, zěnme dōu méi xiǎngdào zìjǐ huì shībài.",
+          "Cô ấy đã chuẩn bị cho cuộc thi này rất lâu, dành nhiều thời gian luyện tập, thế mà không ngờ mình lại thất bại."
+        ],
+        [
+          "A：这句话太难了，我怎么都说不好。B：确实不容易，你多练习几遍就会越来越好。",
+          "A: Zhè jù huà tài nán le, wǒ zěnme dōu shuō bu hǎo. B: Quèshí bù róngyì, nǐ duō liànxí jǐ biàn jiù huì yuè lái yuè hǎo.",
+          "A: Câu này khó quá, tôi nói thế nào cũng không tốt được. B: Đúng là không dễ, bạn luyện thêm vài lần sẽ ngày càng tốt hơn."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "女儿特别怕黑，晚上___愿意一个人在房间里睡觉。",
+          "options": [
+            "怎么也不",
+            "怎么也没",
+            "怎么会",
+            "怎么能"
+          ],
+          "answer": "怎么也不",
+          "explain": "Chỉ thói quen/ý chí “thế nào cũng không chịu” → 怎么也不愿意. 怎么也没 dùng cho việc đã xảy ra; 怎么会, 怎么能 là câu hỏi tu từ, không hợp."
+        },
+        {
+          "type": "choice",
+          "q": "这道题有点儿难，我给他讲了好几遍，可他___听不懂。",
+          "options": [
+            "怎么都",
+            "怎么不",
+            "怎么会",
+            "怎么样"
+          ],
+          "answer": "怎么都",
+          "explain": "“Giảng mấy lần mà vẫn không hiểu” → 怎么都听不懂. 怎么不, 怎么会, 怎么样 không tạo thành cấu trúc này (怎么不 + 听不懂 là phủ định chồng chéo)."
+        },
+        {
+          "type": "choice",
+          "q": "我帮你找了半天，桌子上、包里、沙发上都看了，怎么也___到。",
+          "options": [
+            "找不",
+            "不找",
+            "找没",
+            "找了"
+          ],
+          "answer": "找不",
+          "explain": "Cấu trúc 怎么也 + bổ ngữ khả năng phủ định: 怎么也找不到 (tìm thế nào cũng không thấy). 不找, 找没, 找了 không đúng ngữ pháp hay sai nghĩa."
+        },
+        {
+          "type": "choice",
+          "q": "这个字太难写了，我写了很多遍，___写不好。",
+          "options": [
+            "怎么也",
+            "怎么会",
+            "怎么样",
+            "怎么了"
+          ],
+          "answer": "怎么也",
+          "explain": "Dù viết nhiều lần vẫn không viết đẹp → 怎么也写不好. 怎么会, 怎么样, 怎么了 là các nghĩa khác của 怎么."
+        },
+        {
+          "type": "choice",
+          "q": "她为比赛准备了很久，___没想到自己会失败。",
+          "options": [
+            "怎么都",
+            "怎么会",
+            "怎么办",
+            "怎么了"
+          ],
+          "answer": "怎么都",
+          "explain": "“Không ngờ nổi” → 怎么都没想到. 怎么会/怎么办/怎么了 không đi với 没想到 theo nghĩa này."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "这道题",
+            "我",
+            "怎么也",
+            "做不出来"
+          ],
+          "answer": "这道题我怎么也做不出来。",
+          "alt": [],
+          "vi": "Câu này tôi thế nào cũng không làm ra được."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "昨天晚上",
+            "我",
+            "怎么都",
+            "睡不着"
+          ],
+          "answer": "昨天晚上我怎么都睡不着。",
+          "alt": [
+            "我昨天晚上怎么都睡不着。"
+          ],
+          "vi": "Tối qua tôi thế nào cũng không ngủ được."
+        }
+      ]
     }
   ],
   "L10": [
@@ -6209,6 +9407,356 @@
             "有些水果很便宜，比如香蕉和苹果。"
           ],
           "vi": "Một số loại trái cây rất rẻ, ví dụ táo và chuối."
+        }
+      ]
+    },
+    {
+      "id": "10.6",
+      "v3": true,
+      "title": "目的复句：……，好……",
+      "pattern": "主语 + 动作/情况，好 + 目的/结果",
+      "meaning": "Câu phức chỉ mục đích: vế trước nêu hành động đã làm, vế sau dùng 好 dẫn ra mục đích hoặc kết quả mong muốn đạt được, “để cho tiện/để có thể…”.",
+      "notes": [
+        "Vế trước nêu hành động hoặc tình huống, vế sau bắt đầu bằng 好 + mục đích (好让……, 好方便……, 好提高……).",
+        "Mục đích ở vế sau là điều người nói muốn đạt được nhờ hành động ở vế trước.",
+        "Chủ yếu dùng trong khẩu ngữ; 好 đứng đầu vế sau, sau dấu phẩy.",
+        "Gần nghĩa với 为了……, nhưng 好 đứng sau hành động, còn 为了 thường đứng trước hành động."
+      ],
+      "examples": [
+        [
+          "她每天都给家里打电话，好让父母放心。",
+          "Tā měi tiān dōu gěi jiā lǐ dǎ diànhuà, hǎo ràng fùmǔ fàngxīn.",
+          "Ngày nào cô ấy cũng gọi điện về nhà để bố mẹ yên tâm."
+        ],
+        [
+          "我每天早上都大声读课文，好提高自己的汉语水平。",
+          "Wǒ měi tiān zǎoshang dōu dàshēng dú kèwén, hǎo tígāo zìjǐ de Hànyǔ shuǐpíng.",
+          "Mỗi sáng tôi đều đọc to bài khóa để nâng cao trình độ tiếng Trung của mình."
+        ],
+        [
+          "A：你这个周末有什么安排？我看你买了好多零食和水果。B：我约了朋友来家里玩，提前准备点儿吃的喝的，好方便大家聊天儿。",
+          "A: Nǐ zhège zhōumò yǒu shénme ānpái? Wǒ kàn nǐ mǎi le hǎo duō língshí hé shuǐguǒ. B: Wǒ yuē le péngyou lái jiā lǐ wán, tíqián zhǔnbèi diǎnr chī de hē de, hǎo fāngbiàn dàjiā liáotiānr.",
+          "A: Cuối tuần này bạn có kế hoạch gì? Tôi thấy bạn mua nhiều đồ ăn vặt và trái cây. B: Tôi hẹn bạn bè đến nhà chơi, chuẩn bị trước ít đồ ăn thức uống để mọi người tiện trò chuyện."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "上课要认真记笔记，___方便课后复习。",
+          "options": [
+            "好",
+            "才",
+            "所以",
+            "却"
+          ],
+          "answer": "好",
+          "explain": "Vế sau nêu mục đích của việc ghi chép → …，好方便课后复习. 才, 所以, 却 không dùng để dẫn mục đích."
+        },
+        {
+          "type": "choice",
+          "q": "课前要准备好学习用品，___让课堂学习更加顺利。",
+          "options": [
+            "好",
+            "却",
+            "而",
+            "还"
+          ],
+          "answer": "好",
+          "explain": "Chuẩn bị đồ dùng học tập là hành động, “để giờ học thuận lợi hơn” là mục đích → 好让…. 却, 而, 还 không có nghĩa chỉ mục đích."
+        },
+        {
+          "type": "choice",
+          "q": "我们要多支持经理的工作，___减轻他的压力。",
+          "options": [
+            "好",
+            "才",
+            "还",
+            "对"
+          ],
+          "answer": "好",
+          "explain": "Hành động “ủng hộ công việc của giám đốc”, mục đích “giảm áp lực cho ông ấy” → 好减轻他的压力. Các phương án còn lại không dẫn ra mục đích."
+        },
+        {
+          "type": "choice",
+          "q": "她每天都给家里打电话，好___父母放心。",
+          "options": [
+            "让",
+            "把",
+            "被",
+            "给"
+          ],
+          "answer": "让",
+          "explain": "Cấu trúc 好让 + người + trạng thái: 好让父母放心 (để bố mẹ yên tâm). 把, 被, 给 không hợp với 放心 trong câu này."
+        },
+        {
+          "type": "choice",
+          "q": "我每天早上都大声读课文，好___自己的汉语水平。",
+          "options": [
+            "提高",
+            "提前",
+            "提醒",
+            "提供"
+          ],
+          "answer": "提高",
+          "explain": "Mục đích là nâng cao trình độ → 提高汉语水平. 提前 là làm sớm, 提醒 là nhắc nhở, 提供 là cung cấp, không đi với 水平."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "我约了朋友来家里玩",
+            "提前准备点儿吃的喝的",
+            "好",
+            "方便大家聊天儿"
+          ],
+          "answer": "我约了朋友来家里玩，提前准备点儿吃的喝的，好方便大家聊天儿。",
+          "alt": [],
+          "vi": "Tôi hẹn bạn bè đến nhà chơi, chuẩn bị trước ít đồ ăn thức uống để mọi người tiện trò chuyện."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "她",
+            "每天都给家里打电话",
+            "好让",
+            "父母放心"
+          ],
+          "answer": "她每天都给家里打电话，好让父母放心。",
+          "alt": [],
+          "vi": "Ngày nào cô ấy cũng gọi điện về nhà để bố mẹ yên tâm."
+        }
+      ]
+    },
+    {
+      "id": "10.7",
+      "v3": true,
+      "title": "介词：作为（引出凭借、依据）",
+      "pattern": "作为 + 名词 / 名词短语，主句",
+      "meaning": "Giới từ 作为: nêu thân phận, vai trò, tư cách hoặc chức năng của người/vật; “với tư cách là…, là…” để đánh giá hoặc nói rõ lập trường, dựa vào tư cách đó mà đưa ra yêu cầu, ý kiến.",
+      "notes": [
+        "作为 + danh từ chỉ người/chức vụ (父母, 厨师, 学生, 老师, 部门经理…) làm trạng ngữ chỉ tư cách, đứng đầu câu.",
+        "Mệnh đề sau thường nói về trách nhiệm, việc nên làm hoặc cách đánh giá ứng với tư cách đó (应该, 要, 最重要的是…).",
+        "Sau danh từ thường có dấu phẩy rồi mới đến mệnh đề chính.",
+        "Khác 成为: 成为 nghĩa là “trở thành” (một sự thay đổi), còn 作为 nêu tư cách đang có."
+      ],
+      "examples": [
+        [
+          "作为父母，你们平时要多陪伴孩子，耐心听他们说话。",
+          "Zuòwéi fùmǔ, nǐmen píngshí yào duō péibàn háizi, nàixīn tīng tāmen shuōhuà.",
+          "Là cha mẹ, bình thường các bạn nên ở bên con nhiều hơn, kiên nhẫn lắng nghe con nói."
+        ],
+        [
+          "作为厨师，我要用心做好每一道菜，保证食物干净卫生，让客人吃得放心、吃得满意。",
+          "Zuòwéi chúshī, wǒ yào yòngxīn zuòhǎo měi yí dào cài, bǎozhèng shíwù gānjìng wèishēng, ràng kèrén chī de fàngxīn, chī de mǎnyì.",
+          "Là đầu bếp, tôi phải dụng tâm nấu tốt từng món, bảo đảm thức ăn sạch sẽ, vệ sinh, để khách ăn yên tâm, ăn hài lòng."
+        ],
+        [
+          "A：作为公司的部门经理，最重要的工作是什么？B：除了安排好大家的工作以外，还应该多和他们交流。",
+          "A: Zuòwéi gōngsī de bùmén jīnglǐ, zuì zhòngyào de gōngzuò shì shénme? B: Chúle ānpái hǎo dàjiā de gōngzuò yǐwài, hái yīnggāi duō hé tāmen jiāoliú.",
+          "A: Là giám đốc bộ phận của công ty, công việc quan trọng nhất là gì? B: Ngoài sắp xếp tốt công việc cho mọi người, còn nên trao đổi nhiều với họ."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "___学生，你应该认真学习，按时完成作业。",
+          "options": [
+            "作为",
+            "因为",
+            "对于",
+            "关于"
+          ],
+          "answer": "作为",
+          "explain": "Nêu tư cách “là học sinh” rồi nói việc nên làm → 作为学生. 因为 nêu nguyên nhân, 对于 và 关于 chỉ đối tượng/chủ đề, không chỉ tư cách."
+        },
+        {
+          "type": "choice",
+          "q": "___老师，我们应该关心学生，耐心帮助有困难的学生。",
+          "options": [
+            "作为",
+            "作用",
+            "成为",
+            "行为"
+          ],
+          "answer": "作为",
+          "explain": "“Là giáo viên” → 作为老师. 成为 là “trở thành”, 作用 và 行为 là danh từ, không mở đầu cho câu chỉ tư cách."
+        },
+        {
+          "type": "choice",
+          "q": "___应聘者，除了认真准备面试之外，还应该诚实地回答问题。",
+          "options": [
+            "作为",
+            "成为",
+            "认为",
+            "为了"
+          ],
+          "answer": "作为",
+          "explain": "“Với tư cách là người ứng tuyển” → 作为应聘者. 成为 nghĩa là trở thành, 认为 nghĩa là cho rằng, 为了 nêu mục đích."
+        },
+        {
+          "type": "choice",
+          "q": "我的梦想是___一名医生。",
+          "options": [
+            "成为",
+            "作为",
+            "因为",
+            "认为"
+          ],
+          "answer": "成为",
+          "explain": "Câu nói về việc trở thành (thay đổi thân phận) nên dùng 成为. 作为 chỉ tư cách đã có và đứng đầu câu nêu thân phận."
+        },
+        {
+          "type": "choice",
+          "q": "他是公司的经理，___经理，他应该多关心员工。",
+          "options": [
+            "作为",
+            "成为",
+            "认为",
+            "因为"
+          ],
+          "answer": "作为",
+          "explain": "“Với tư cách là giám đốc” → 作为经理, sau đó nói trách nhiệm cần làm. Các phương án khác không chỉ tư cách."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "作为",
+            "学生",
+            "我们",
+            "应该",
+            "认真听课"
+          ],
+          "answer": "作为学生，我们应该认真听课。",
+          "alt": [],
+          "vi": "Là học sinh, chúng ta nên nghe giảng nghiêm túc."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "作为父母",
+            "你们",
+            "要多陪伴",
+            "孩子"
+          ],
+          "answer": "作为父母，你们要多陪伴孩子。",
+          "alt": [],
+          "vi": "Là cha mẹ, các bạn nên ở bên con nhiều hơn."
+        }
+      ]
+    },
+    {
+      "id": "10.8",
+      "v3": true,
+      "title": "固定格式：动词 + 一 X 是一 X",
+      "pattern": "动词 + 一 + 量词 + 是 + 一 + 量词",
+      "meaning": "Cấu trúc cố định “động từ + 一 X 是一 X”: trong điều kiện có hạn hoặc không có cách tốt hơn thì cố gắng hết sức, làm được chút nào hay chút ấy; mang ngữ khí cố gắng, không so đo kết quả cuối cùng.",
+      "notes": [
+        "X thường là lượng từ đi với động từ (个, 天, 次, 步, 道, 件…); toàn bộ cấu trúc nhấn mạnh bản thân hành động.",
+        "Dạng: 动词 + 一 + 量词 + 是 + 一 + 量词, ví dụ: 帮一个是一个, 走一步是一步, 做一道是一道, 过一天是一天, 学一个是一个.",
+        "Thể hiện thái độ thực tế, cố hết sức mình: làm được bao nhiêu hay bấy nhiêu, không đòi hỏi hoàn hảo.",
+        "Chủ yếu dùng trong khẩu ngữ; 过一天是一天 còn mang sắc thái buông xuôi (sống qua ngày)."
+      ],
+      "examples": [
+        [
+          "看到别人遇到困难时，我们要热心帮忙，能帮一个是一个。",
+          "Kàndào biérén yùdào kùnnan shí, wǒmen yào rèxīn bāngmáng, néng bāng yí ge shì yí ge.",
+          "Thấy người khác gặp khó khăn, chúng ta nên nhiệt tình giúp đỡ, giúp được người nào hay người đó."
+        ],
+        [
+          "以后的事不要太担心，走一步是一步，每天认真努力，生活就会慢慢变好。",
+          "Yǐhòu de shì bú yào tài dānxīn, zǒu yí bù shì yí bù, měi tiān rènzhēn nǔlì, shēnghuó jiù huì mànmàn biàn hǎo.",
+          "Chuyện sau này đừng lo quá, đi được bước nào hay bước đó, mỗi ngày nghiêm túc nỗ lực, cuộc sống sẽ dần tốt lên."
+        ],
+        [
+          "A：这么多练习题，我什么时候才能做完啊？B：别着急，做一道是一道，坚持做下去总能做完的。",
+          "A: Zhème duō liànxítí, wǒ shénme shíhou cái néng zuòwán a? B: Bié zháojí, zuò yí dào shì yí dào, jiānchí zuò xiàqù zǒng néng zuòwán de.",
+          "A: Nhiều bài tập thế này, bao giờ tôi mới làm xong? B: Đừng vội, làm được câu nào hay câu đó, kiên trì làm tiếp rồi sẽ làm xong."
+        ]
+      ],
+      "questions": [
+        {
+          "type": "choice",
+          "q": "事情太多了，别想一下子做完，我们___，慢慢来。",
+          "options": [
+            "做一件是一件",
+            "做一件一件",
+            "做一件是两件",
+            "一件做一件"
+          ],
+          "answer": "做一件是一件",
+          "explain": "Cấu trúc đúng là động từ + 一 + lượng từ + 是 + 一 + lượng từ: 做一件是一件. Các phương án còn lại thiếu 是 hoặc sai trật tự/số lượng."
+        },
+        {
+          "type": "choice",
+          "q": "虽然现在经济比较紧张，但我们也得认真做好计划，不能___。",
+          "options": [
+            "过一天是一天",
+            "过一天一天",
+            "一天过一天",
+            "过一天是两天"
+          ],
+          "answer": "过一天是一天",
+          "explain": "“Sống qua ngày” → 过一天是一天, dùng với 不能 để nói không nên buông xuôi. Các phương án khác sai cấu trúc."
+        },
+        {
+          "type": "choice",
+          "q": "别着急，___，你会的生词一定会越来越多。",
+          "options": [
+            "学一个是一个",
+            "学一个一个",
+            "学一是一个",
+            "一个学一个"
+          ],
+          "answer": "学一个是一个",
+          "explain": "Học được từ nào hay từ đó, đủ cho ý “đừng vội, cứ từng chút”: 学一个是一个. Các phương án khác thiếu 是 hoặc sai trật tự."
+        },
+        {
+          "type": "choice",
+          "q": "看到别人遇到困难时，我们要热心帮忙，能___是一个。",
+          "options": [
+            "帮一个",
+            "一个帮",
+            "帮助",
+            "帮忙"
+          ],
+          "answer": "帮一个",
+          "explain": "Cấu trúc cần động từ + 一 + lượng từ ở vế đầu: 能帮一个是一个. Các phương án khác không có số lượng nên không tạo thành khuôn “X 是一 X”."
+        },
+        {
+          "type": "choice",
+          "q": "以后的事不要太担心，走一步___一步，生活会慢慢变好。",
+          "options": [
+            "是",
+            "就",
+            "也",
+            "有"
+          ],
+          "answer": "是",
+          "explain": "Khuôn cố định là 走一步是一步 (đi được bước nào hay bước đó). 就, 也, 有 không dùng trong cấu trúc này."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "以后的事",
+            "不要太担心",
+            "走一步",
+            "是一步"
+          ],
+          "answer": "以后的事不要太担心，走一步是一步。",
+          "alt": [],
+          "vi": "Chuyện sau này đừng lo quá, đi được bước nào hay bước đó."
+        },
+        {
+          "type": "order",
+          "parts": [
+            "别着急",
+            "做一道",
+            "是一道",
+            "坚持下去",
+            "就能做完"
+          ],
+          "answer": "别着急，做一道是一道，坚持下去就能做完。",
+          "alt": [],
+          "vi": "Đừng vội, làm được câu nào hay câu đó, kiên trì thì sẽ làm xong."
         }
       ]
     }

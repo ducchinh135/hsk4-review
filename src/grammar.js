@@ -163,7 +163,11 @@ export function validateGrammar(data, lessonKeys) {
       errors.push(`${lesson}: phải là mảng`);
       continue;
     }
-    if (points.length && points.length !== 5) errors.push(`${lesson}: cần đúng 5 điểm, có ${points.length}`);
+    // 5 textbook points, plus the 3 HSK 3.0 points (flagged v3) once a lesson has them.
+    const base = points.filter((p) => !p.v3).length;
+    const extra = points.length - base;
+    if (points.length && (base !== 5 || (extra !== 0 && extra !== 3))) errors.push(`${lesson}: cần đúng 5 điểm (và 0 hoặc 3 điểm 3.0), có ${points.length}`);
+    if (points.slice(0, base).some((p) => p.v3) || points.slice(base).some((p) => !p.v3)) errors.push(`${lesson}: các điểm 3.0 phải nằm cuối`);
     points.forEach((p, i) => {
       const id = `${lesson.slice(1)}.${i + 1}`;
       if (p.id !== id) errors.push(`${lesson}[${i}]: id phải là "${id}", đang là "${p.id}"`);

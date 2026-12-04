@@ -9,7 +9,7 @@ export default function GrammarPoint({ point, mark, onMark, speech }) {
   const speaking = (id) => (speech.speakingId === id ? ' speaking' : '');
   return (
     <div className="detail-box">
-      <div className="detail-title">{point.title}</div>
+      <div className="detail-title">{point.title}{point.v3 && <span className="badge-v3">3.0</span>}</div>
       <div className="gp-pattern">{point.pattern}</div>
       <div className="gp-meaning">{point.meaning}</div>
       <div className="wd-marks">

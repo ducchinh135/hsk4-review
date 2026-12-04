@@ -112,6 +112,7 @@ has a client-made id, so devices add up and resends count once) and settings syn
 | `/reading/p2/practice/<type>` | A run over one part II type (`pair`, `ref`, `time`, `topic`) or `mix` (10 questions across the types) |
 | `/reading/p3`, `/reading/p3/tips`, `/reading/p3/review` | The same pages for reading part III (review: at most 20 passages, each with only its questions marked "needs review") |
 | `/reading/p3/practice/<type>` | A run over one part III type (`detail`, `gist`, `infer`, `word`, `long`) or `mix` (14 short passages and 3 long ones, 20 questions) |
+| `/speaking` | Nói & Viết (HSK 3.0): per lesson (Bài 1–10) the 说一说 and 写一写 prompts of the 升级指南, with hints and the book's model answers (pinyin switch, shown on request) |
 | `/games` | Word settings (lesson, filter, order, count) and one card per game; the Gõ từ card asks for a mode |
 | `/games/type/<meaning\|pinyin>` | Gõ từ: type the word from its meaning, or the pinyin from the hanzi |
 | `/games/meteor` | Bắn thiên thạch (a notice instead on narrow screens) |
@@ -144,6 +145,7 @@ that when `dist/` has no `404.html`; `/api/*` still goes to the Functions.
 | `public/audio/tips/` | One mp3 per example on the listening (`l-…`) and reading (`r-…`) tips pages, named `<l|r>-<part>-<section>-<example>.mp3`, made by `scripts/tts.py` |
 | `scripts/tts.py` | Makes the listening audio with `edge-tts` (see below) |
 | `src/data/vocab.json` | The vocabulary, one array per word: `[hanzi, pinyin, meaning, example zh, example vi]` |
+| `src/data/vocab-v3.json` | The 10 HSK 3.0 words per lesson (Bài 1–10) of the 升级指南, rows like `vocab.json` plus `[phrases, sentences]` (exactly 2 each); `lessons.js` appends them to their lesson and `isV3()` flags them ("3.0" badge). Grammar points flagged `v3: true` (ids `N.6`–`N.8`) sit at the end of `grammar.json`; `output-v3.json` holds the speaking and writing prompts (`src/output.js`) |
 | `src/data/practice.json` | Expanded HSK 4 textbook/workbook collocations (`phrases`) and context sentences (`sentences`) per word |
 | `server/app.js` | The Hono API: middleware (no-store, CSRF guard) and routes |
 | `server/routes/` | `auth.js` (`me`, `register`, `login`, `logout`) and `sync.js` |

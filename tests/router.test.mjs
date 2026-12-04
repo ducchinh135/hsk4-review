@@ -87,7 +87,7 @@ test('matchRoute() sends an unknown or over-long practice path to /vocab/practic
 
 test('PAGES and SECTIONS list the navigation entries in order', () => {
   assert.deepEqual(PAGES.map((p) => p.path), ['/vocab/words', '/vocab/review', '/vocab/practice']);
-  assert.deepEqual(SECTIONS.map((s) => s.id), ['dashboard', 'vocab', 'grammar', 'compare', 'listening', 'reading', 'exam', 'mistakes', 'games', 'tree', 'badges', 'settings']);
+  assert.deepEqual(SECTIONS.map((s) => s.id), ['dashboard', 'vocab', 'grammar', 'compare', 'listening', 'reading', 'speaking', 'exam', 'mistakes', 'games', 'tree', 'badges', 'settings']);
   for (const s of SECTIONS) assert.equal(matchRoute(s.path).path, s.path);
 });
 
@@ -224,7 +224,7 @@ test('the old root-level vocabulary URLs still work', () => {
 test('sections carry their sidebar group', () => {
   assert.deepEqual(SECTIONS.map((s) => [s.id, s.group]), [
     ['dashboard', null], ['vocab', 'Học'], ['grammar', 'Học'], ['compare', 'Học'],
-    ['listening', 'Kỹ năng'], ['reading', 'Kỹ năng'], ['exam', 'Thi'], ['mistakes', 'Thi'], ['games', 'Khác'],
+    ['listening', 'Kỹ năng'], ['reading', 'Kỹ năng'], ['speaking', 'Kỹ năng'], ['exam', 'Thi'], ['mistakes', 'Thi'], ['games', 'Khác'],
     ['tree', 'Tôi'], ['badges', 'Tôi'], ['settings', 'Tôi'],
   ]);
   for (const s of SECTIONS) assert.ok(s.group === null || SECTION_GROUPS.includes(s.group));

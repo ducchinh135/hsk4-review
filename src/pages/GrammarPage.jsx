@@ -133,7 +133,7 @@ export default function GrammarPage() {
                   <button key={p.id} id={p.id} type="button" className={'item-card' + (sel ? ' selected' : '')} aria-pressed={!!sel} onClick={() => setPicked(p.id)}>
                     <span className={'dot' + (m ? ' dot-' + m : '')} aria-label={m === 'k' ? 'Đã nắm' : m === 'r' ? 'Cần ôn' : 'Chưa học'} />
                     <span className="item-text">
-                      <span className="item-title">{p.title}</span>
+                      <span className="item-title">{p.title}{p.v3 && <span className="badge-v3">3.0</span>}</span>
                       <span className="item-sub">{p.pattern}</span>
                     </span>
                   </button>

@@ -199,8 +199,9 @@ const WRITTEN = Object.keys(TEXTBOOK_KEYS); // every lesson of the textbook is w
 
 test('every lesson has the 5 points the textbook lists, in order', () => {
   for (const l of WRITTEN) {
-    assert.equal(GRAMMAR[l]?.length, 5, l + ' should have 5 points');
-    GRAMMAR[l].forEach((p, i) => assert.ok(p.title.includes(TEXTBOOK_KEYS[l][i]), `${p.id} "${p.title}" should contain "${TEXTBOOK_KEYS[l][i]}"`));
+    const own = GRAMMAR[l]?.filter((p) => !p.v3) || [];
+    assert.equal(own.length, 5, l + ' should have 5 points');
+    own.forEach((p, i) => assert.ok(p.title.includes(TEXTBOOK_KEYS[l][i]), `${p.id} "${p.title}" should contain "${TEXTBOOK_KEYS[l][i]}"`));
   }
 });
 
@@ -238,7 +239,7 @@ test('explanations have no known wording errors', () => {
   assert.ok(!first.explain.includes('即使 cần vế chuyển ý'), '即使 pairs with 也, not a turning clause');
 });
 
-const ALL_TEXT = JSON.stringify([GRAMMAR.L1, GRAMMAR.L2]); // these checks are about lessons 1-2 only
+const ALL_TEXT = JSON.stringify([GRAMMAR.L1, GRAMMAR.L2].map((l) => l.filter((p) => !p.v3))); // these checks are about the textbook's own points of lessons 1-2
 const POINT = (id) => Object.values(GRAMMAR).flat().find((p) => p.id === id);
 
 test('usages the textbook does not teach in lessons 1-2 are not included', () => {

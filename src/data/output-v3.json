@@ -1,0 +1,778 @@
+{
+  "L1": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "关于人生不同年龄段的划分，目前并没有全球统一的标准，以下只是一种较为通用、贴近大众日常理解的划分方式：",
+          "少年：6～12岁，尚未成年，一般为小学阶段。",
+          "青少年：12～18岁，即将成年，一般为中学阶段。",
+          "青年：18～40岁，已经成年，充满朝气与活力。",
+          "中年：40～60岁，工作与生活状态相对稳定。",
+          "老年：60岁以上，大多已经退休，可以享受闲适生活。"
+        ],
+        "vi": "Hiện chưa có chuẩn chung toàn cầu để chia các giai đoạn tuổi; đây là cách chia phổ biến: thiếu niên 6–12 tuổi, thanh thiếu niên 12–18, thanh niên 18–40, trung niên 40–60, lão niên trên 60 tuổi."
+      },
+      "prompt": [
+        {
+          "zh": "你们国家划分少年、青年、中年、老年的年龄标准是什么？",
+          "vi": "Ở nước bạn, tiêu chuẩn tuổi để chia thiếu niên, thanh niên, trung niên, lão niên là gì?"
+        },
+        {
+          "zh": "你今年多少岁，属于哪个年龄段？",
+          "vi": "Năm nay bạn bao nhiêu tuổi, thuộc nhóm tuổi nào?"
+        },
+        {
+          "zh": "你现在的学习或工作情况如何？日常会做些什么？心情怎么样？对未来有什么打算？",
+          "vi": "Hiện nay việc học hoặc công việc của bạn thế nào? Thường làm gì? Tâm trạng ra sao? Có dự định gì cho tương lai?"
+        }
+      ],
+      "hint": [
+        "Nói rõ nước mình chia các độ tuổi thiếu niên, thanh niên, trung niên, lão niên thế nào.",
+        "Nêu rõ mình thuộc nhóm tuổi nào.",
+        "Kể việc học/làm hằng ngày trước, rồi nói tâm trạng và dự định cho tương lai."
+      ],
+      "sample": [
+        {
+          "zh": "在我们国家，6到18岁是少年，18到35岁是青年，36到60岁是中年，60岁以上是老年。",
+          "pinyin": "Zài wǒmen guójiā, liù dào shíbā suì shì shàonián, shíbā dào sānshíwǔ suì shì qīngnián, sānshíliù dào liùshí suì shì zhōngnián, liùshí suì yǐshàng shì lǎonián.",
+          "vi": "Ở nước chúng tôi, 6 đến 18 tuổi là thiếu niên, 18 đến 35 là thanh niên, 36 đến 60 là trung niên, trên 60 là lão niên."
+        },
+        {
+          "zh": "我今年20岁，是青年。",
+          "pinyin": "Wǒ jīnnián èrshí suì, shì qīngnián.",
+          "vi": "Năm nay tôi 20 tuổi, thuộc nhóm thanh niên."
+        },
+        {
+          "zh": "现在我在上大学，每天上课、看书，周末会和同学一起吃饭、逛街、看电影，生活很幸福。我有自己的想法，现在努力学习，毕业以后找一份自己喜欢的工作。",
+          "pinyin": "Xiànzài wǒ zài shàng dàxué, měi tiān shàngkè, kàn shū, zhōumò huì hé tóngxué yìqǐ chīfàn, guàngjiē, kàn diànyǐng, shēnghuó hěn xìngfú. Wǒ yǒu zìjǐ de xiǎngfǎ, xiànzài nǔlì xuéxí, bìyè yǐhòu zhǎo yí fèn zìjǐ xǐhuan de gōngzuò.",
+          "vi": "Bây giờ tôi đang học đại học, mỗi ngày đi học, đọc sách, cuối tuần cùng bạn ăn cơm, dạo phố, xem phim, cuộc sống rất hạnh phúc. Tôi có suy nghĩ riêng, hiện đang cố gắng học, tốt nghiệp xong sẽ tìm một công việc mình thích."
+        }
+      ]
+    },
+    "write": {
+      "title": "我眼中的爱情",
+      "prompt": {
+        "zh": "结合你的年龄和经历，谈谈你对爱情的理解。以《我眼中的爱情》为题，写一篇不少于80字的短文。",
+        "vi": "Dựa vào độ tuổi và trải nghiệm của bạn, hãy nói về cách hiểu của bạn về tình yêu. Viết một đoạn văn không ít hơn 80 chữ với đề «Tình yêu trong mắt tôi»."
+      },
+      "hint": [
+        "Mở bài: nêu ngắn gọn cách nhìn chung của bạn về tình yêu.",
+        "Thân bài: dựa vào bài khóa hoặc chuyện nhỏ quanh mình, nói điều đẹp trong tình yêu, ví dụ hiểu nhau.",
+        "Kết bài: tóm tắt ngắn, nói cách hiểu của bạn về tình yêu đẹp."
+      ],
+      "sample": [
+        {
+          "zh": "在我看来，爱情是简单又幸福的。",
+          "pinyin": "Zài wǒ kànlái, àiqíng shì jiǎndān yòu xìngfú de.",
+          "vi": "Theo tôi, tình yêu là điều giản đơn mà hạnh phúc."
+        },
+        {
+          "zh": "两个人在一起，最好有共同的爱好，这样就可以一起做很多事情，比如一起打球、唱歌、做菜什么的。爱情不是仅仅互相喜欢就够了，还要接受对方的缺点，互相理解。",
+          "pinyin": "Liǎng ge rén zài yìqǐ, zuìhǎo yǒu gòngtóng de àihào, zhèyàng jiù kěyǐ yìqǐ zuò hěn duō shìqing, bǐrú yìqǐ dǎ qiú, chàng gē, zuò cài shénme de. Àiqíng bú shì jǐnjǐn hùxiāng xǐhuan jiù gòu le, hái yào jiēshòu duìfāng de quēdiǎn, hùxiāng lǐjiě.",
+          "vi": "Hai người ở bên nhau, tốt nhất có sở thích chung, như vậy có thể cùng làm nhiều việc, như chơi bóng, hát, nấu ăn. Tình yêu không chỉ là thích nhau là đủ, còn phải chấp nhận khuyết điểm của đối phương và thấu hiểu nhau."
+        },
+        {
+          "zh": "和喜欢的人一起好好生活，每天都觉得很幸福，这就是我眼中的爱情。",
+          "pinyin": "Hé xǐhuan de rén yìqǐ hǎohāo shēnghuó, měi tiān dōu juéde hěn xìngfú, zhè jiù shì wǒ yǎn zhōng de àiqíng.",
+          "vi": "Sống tốt cùng người mình yêu, mỗi ngày đều thấy hạnh phúc, đó chính là tình yêu trong mắt tôi."
+        }
+      ]
+    }
+  },
+  "L2": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "不同的人对“朋友”有不同的理解：有人觉得朋友是能一起分享快乐的人；有人觉得朋友像镜子，能帮自己看到缺点；还有人觉得真正的朋友会在你遇到困难时及时帮助你。"
+        ],
+        "vi": "Mỗi người hiểu \"bạn bè\" một cách khác nhau: người cho rằng bạn là người cùng chia sẻ niềm vui, người cho rằng bạn như tấm gương giúp ta thấy khuyết điểm, người cho rằng bạn thật sự sẽ kịp thời giúp ta khi gặp khó khăn. Hãy kết hợp nội dung bài khóa và trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你觉得真正的朋友是什么样的？（可以用课文里的句子回答）",
+          "vi": "Bạn cho rằng bạn bè thực sự là người như thế nào? (Có thể dùng câu trong bài khóa để trả lời)"
+        },
+        {
+          "zh": "你和好朋友是怎么认识的？平时你们常常一起做什么？",
+          "vi": "Bạn quen người bạn thân như thế nào? Thường ngày hai người hay cùng làm gì?"
+        },
+        {
+          "zh": "朋友做过的哪件事，让你觉得“他/她是我真正的朋友”？",
+          "vi": "Việc nào bạn bè từng làm khiến bạn cảm thấy \"anh ấy/cô ấy là người bạn thực sự của mình\"?"
+        }
+      ],
+      "hint": [
+        "Có thể mượn trực tiếp cách bài khóa miêu tả bạn bè thực sự, bám sát ý chính như \"lúc khó khăn giúp đỡ, lúc buồn thì ở bên\".",
+        "Nói ngắn gọn hoàn cảnh quen nhau, rồi tả những việc thường cùng làm.",
+        "Kể một việc nhỏ cụ thể để thể hiện sự giúp đỡ hoặc đồng hành của bạn."
+      ],
+      "sample": [
+        {
+          "zh": "我觉得真正的朋友，就是在遇到困难的时候能及时帮忙，无聊、难过的时候能陪在身边的人。",
+          "pinyin": "Wǒ juéde zhēnzhèng de péngyou, jiù shì zài yùdào kùnnan de shíhou néng jíshí bāngmáng, wúliáo, nánguò de shíhou néng péi zài shēnbiān de rén.",
+          "vi": "Tôi cho rằng bạn bè thực sự là người khi gặp khó khăn có thể kịp thời giúp đỡ, lúc chán, lúc buồn thì ở bên cạnh mình."
+        },
+        {
+          "zh": "我和好朋友是在学校认识的，我们是同班同学。平时我们常常一起上课、吃饭，周末还会一起逛街、看书。",
+          "pinyin": "Wǒ hé hǎo péngyou shì zài xuéxiào rènshi de, wǒmen shì tóngbān tóngxué. Píngshí wǒmen chángcháng yìqǐ shàngkè, chīfàn, zhōumò hái huì yìqǐ guàngjiē, kàn shū.",
+          "vi": "Tôi quen bạn thân ở trường, chúng tôi là bạn cùng lớp. Thường ngày chúng tôi hay cùng đi học, ăn cơm, cuối tuần còn cùng dạo phố, đọc sách."
+        },
+        {
+          "zh": "有一次我生病请假，他专门来看我，还帮我补课，把我不懂的地方一点点讲清楚，这件事让我觉得他是我真正的朋友。",
+          "pinyin": "Yǒu yí cì wǒ shēngbìng qǐngjià, tā zhuānmén lái kàn wǒ, hái bāng wǒ bǔkè, bǎ wǒ bù dǒng de dìfang yìdiǎn yìdiǎn jiǎng qīngchu, zhè jiàn shì ràng wǒ juéde tā shì wǒ zhēnzhèng de péngyou.",
+          "vi": "Có lần tôi ốm xin nghỉ, bạn ấy đặc biệt đến thăm tôi, còn giúp tôi học bù, giảng rõ từng chút chỗ tôi chưa hiểu, việc này khiến tôi thấy bạn ấy là người bạn thực sự của mình."
+        }
+      ]
+    },
+    "write": {
+      "title": "我的朋友",
+      "prompt": {
+        "zh": "结合你的年龄和经历，谈谈你对朋友的理解。以《我的朋友》为题，写一篇不少于80字的短文。",
+        "vi": "Dựa vào độ tuổi và trải nghiệm của bạn, hãy nói về cách hiểu của bạn về bạn bè. Viết một đoạn văn không ít hơn 80 chữ với đề «Bạn của tôi»."
+      },
+      "hint": [
+        "Mở bài: giới thiệu ngắn gọn, nêu rõ bạn bè quan trọng.",
+        "Thân bài: dựa vào trải nghiệm của mình, nói bạn bè thực sự sẽ làm gì, ví dụ cùng nhau trải qua chuyện thường ngày, giúp đỡ nhau khi gặp vấn đề.",
+        "Kết bài: tóm tắt ngắn gọn, nói quan điểm của bạn về bạn bè."
+      ],
+      "sample": [
+        {
+          "zh": "在我的日常生活里，朋友是特别重要的人。",
+          "pinyin": "Zài wǒ de rìcháng shēnghuó lǐ, péngyou shì tèbié zhòngyào de rén.",
+          "vi": "Trong cuộc sống thường ngày của tôi, bạn bè là những người đặc biệt quan trọng."
+        },
+        {
+          "zh": "我和好朋友是在学校认识的，我们平时一起学习、一起吃饭，放学后还会一起走路回家。有一次我忘了带笔，他马上把自己的借给我。我心情不好的时候，他也会陪我聊天儿。",
+          "pinyin": "Wǒ hé hǎo péngyou shì zài xuéxiào rènshi de, wǒmen píngshí yìqǐ xuéxí, yìqǐ chīfàn, fàngxué hòu hái huì yìqǐ zǒulù huíjiā. Yǒu yí cì wǒ wàng le dài bǐ, tā mǎshàng bǎ zìjǐ de jiè gěi wǒ. Wǒ xīnqíng bù hǎo de shíhou, tā yě huì péi wǒ liáotiānr.",
+          "vi": "Tôi quen bạn thân ở trường, thường ngày chúng tôi cùng học, cùng ăn cơm, tan học còn cùng đi bộ về nhà. Có lần tôi quên mang bút, bạn ấy lập tức cho tôi mượn cây của mình. Khi tâm trạng tôi không tốt, bạn ấy cũng ở bên trò chuyện cùng tôi."
+        },
+        {
+          "zh": "朋友就是能互相关心、互相帮助的人。有这样的朋友，我的生活变得很快乐。",
+          "pinyin": "Péngyou jiù shì néng hùxiāng guānxīn, hùxiāng bāngzhù de rén. Yǒu zhèyàng de péngyou, wǒ de shēnghuó biàn de hěn kuàilè.",
+          "vi": "Bạn bè chính là những người có thể quan tâm và giúp đỡ lẫn nhau. Có người bạn như vậy, cuộc sống của tôi trở nên rất vui vẻ."
+        }
+      ]
+    }
+  },
+  "L3": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "在学习和生活中，小组一起做事很重要。和组员一起，既能互相帮忙解决问题，还能感受到一起做事的快乐。不论做什么事，小组里的人一起做，做事会更轻松、更快。"
+        ],
+        "vi": "Trong học tập và cuộc sống, làm việc theo nhóm rất quan trọng. Làm cùng các thành viên vừa giúp nhau giải quyết vấn đề, vừa cảm nhận niềm vui làm việc chung; dù làm việc gì, cả nhóm cùng làm sẽ nhẹ nhàng và nhanh hơn. Hãy kết hợp nội dung bài khóa và trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你参加过什么小组？你的小组里有几个人？",
+          "vi": "Bạn đã tham gia nhóm nào? Nhóm của bạn có mấy người?"
+        },
+        {
+          "zh": "和小组的人一起做事，你首先会做什么，然后再做什么？",
+          "vi": "Khi làm việc cùng cả nhóm, trước tiên bạn làm gì, sau đó làm gì?"
+        },
+        {
+          "zh": "和组员一起完成一项任务之后，你有什么感受？",
+          "vi": "Sau khi cùng các thành viên hoàn thành một nhiệm vụ, bạn có cảm nhận gì?"
+        }
+      ],
+      "hint": [
+        "Nói ra nhóm học tập mình từng tham gia và nêu cụ thể số người của nhóm.",
+        "Dùng mẫu \"首先……然后……\" để tả thứ tự trước sau khi cả nhóm cùng làm việc.",
+        "Nói cảm nhận thật của bạn sau khi hoàn thành nhiệm vụ học tập."
+      ],
+      "sample": [
+        {
+          "zh": "我参加过班级的中文学习小组，我们小组一共有四个人，其中一个是我的同班同学，还有两位是中国同学。",
+          "pinyin": "Wǒ cānjiā guo bānjí de Zhōngwén xuéxí xiǎozǔ, wǒmen xiǎozǔ yígòng yǒu sì ge rén, qízhōng yí ge shì wǒ de tóngbān tóngxué, hái yǒu liǎng wèi shì Zhōngguó tóngxué.",
+          "vi": "Tôi từng tham gia nhóm học tiếng Trung của lớp, nhóm chúng tôi tổng cộng có bốn người, trong đó một người là bạn cùng lớp của tôi, hai người còn lại là bạn Trung Quốc."
+        },
+        {
+          "zh": "我们小组一起练习中文，那次的学习任务是采访中国学生。接到任务后，我首先和大家一起弄清楚任务要求，然后我们分好工，各自准备：有人准备采访的问题，有人联系要采访的人，有人负责记笔记，还有人负责拍照。",
+          "pinyin": "Wǒmen xiǎozǔ yìqǐ liànxí Zhōngwén, nà cì de xuéxí rènwù shì cǎifǎng Zhōngguó xuésheng. Jiēdào rènwù hòu, wǒ shǒuxiān hé dàjiā yìqǐ nòng qīngchu rènwù yāoqiú, ránhòu wǒmen fēnhǎo gōng, gèzì zhǔnbèi: yǒu rén zhǔnbèi cǎifǎng de wèntí, yǒu rén liánxì yào cǎifǎng de rén, yǒu rén fùzé jì bǐjì, hái yǒu rén fùzé pāizhào.",
+          "vi": "Nhóm chúng tôi cùng luyện tiếng Trung, nhiệm vụ học tập lần đó là phỏng vấn sinh viên Trung Quốc. Nhận nhiệm vụ xong, trước tiên tôi cùng mọi người làm rõ yêu cầu, sau đó chúng tôi phân công, mỗi người tự chuẩn bị: có người chuẩn bị câu hỏi phỏng vấn, có người liên hệ người cần phỏng vấn, có người phụ trách ghi chép, còn có người phụ trách chụp ảnh."
+        },
+        {
+          "zh": "和组员一起完成这次学习任务后，我不但练习了汉语，还提高了解决问题的能力，我特别开心，以后要多参加小组活动。",
+          "pinyin": "Hé zǔyuán yìqǐ wánchéng zhè cì xuéxí rènwù hòu, wǒ búdàn liànxí le Hànyǔ, hái tígāo le jiějué wèntí de nénglì, wǒ tèbié kāixīn, yǐhòu yào duō cānjiā xiǎozǔ huódòng.",
+          "vi": "Sau khi cùng các thành viên hoàn thành nhiệm vụ học tập lần này, tôi không chỉ luyện được tiếng Hán mà còn nâng cao khả năng giải quyết vấn đề, tôi rất vui, sau này sẽ tham gia hoạt động nhóm nhiều hơn."
+        }
+      ]
+    },
+    "write": {
+      "title": "一次难忘的小组活动",
+      "prompt": {
+        "zh": "介绍一次难忘的小组活动，以《一次难忘的小组活动》为题，写一篇不少于80字的短文。",
+        "vi": "Hãy giới thiệu một hoạt động nhóm khó quên, viết một đoạn văn không ít hơn 80 chữ với đề «Một hoạt động nhóm khó quên»."
+      },
+      "hint": [
+        "Mở bài: nêu rõ hoạt động trao đổi trong nhóm học tập khó quên, nói số người của nhóm và chủ đề hoạt động.",
+        "Thân bài: miêu tả quá trình hoạt động, viết ra những chi tiết khi trao đổi.",
+        "Kết bài: viết thu hoạch và cảm nhận sau hoạt động, nói vì sao khó quên."
+      ],
+      "sample": [
+        {
+          "zh": "我有一个班级学习小组，一共有四个人。上周我们一起练习汉语，讨论的话题是小组里谁给你的第一印象最深。",
+          "pinyin": "Wǒ yǒu yí ge bānjí xuéxí xiǎozǔ, yígòng yǒu sì ge rén. Shàng zhōu wǒmen yìqǐ liànxí Hànyǔ, tǎolùn de huàtí shì xiǎozǔ lǐ shéi gěi nǐ de dì-yī yìnxiàng zuì shēn.",
+          "vi": "Tôi có một nhóm học tập của lớp, tổng cộng bốn người. Tuần trước chúng tôi cùng luyện tiếng Hán, chủ đề thảo luận là trong nhóm ai để lại ấn tượng đầu tiên sâu sắc nhất với bạn."
+        },
+        {
+          "zh": "我觉得班长给我的印象最深。因为第一次上课的时候，我还没有课本，班长主动把他的课本借给我看，还约我下课后一起去食堂吃饭。其他同学也说了自己的想法，我们聊得很开心。",
+          "pinyin": "Wǒ juéde bānzhǎng gěi wǒ de yìnxiàng zuì shēn. Yīnwèi dì-yī cì shàngkè de shíhou, wǒ hái méiyǒu kèběn, bānzhǎng zhǔdòng bǎ tā de kèběn jiè gěi wǒ kàn, hái yuē wǒ xiàkè hòu yìqǐ qù shítáng chīfàn. Qítā tóngxué yě shuō le zìjǐ de xiǎngfǎ, wǒmen liáo de hěn kāixīn.",
+          "vi": "Tôi thấy lớp trưởng để lại ấn tượng sâu nhất. Vì buổi học đầu tiên tôi chưa có sách, lớp trưởng chủ động cho tôi mượn sách của bạn ấy xem, còn rủ tôi tan học cùng đi ăn ở nhà ăn. Các bạn khác cũng nói suy nghĩ của mình, chúng tôi trò chuyện rất vui."
+        },
+        {
+          "zh": "这次小组活动让我更加了解同学们，我们的关系也更好了。这真是一次难忘的小组活动。",
+          "pinyin": "Zhè cì xiǎozǔ huódòng ràng wǒ gèngjiā liǎojiě tóngxuémen, wǒmen de guānxi yě gèng hǎo le. Zhè zhēn shì yí cì nánwàng de xiǎozǔ huódòng.",
+          "vi": "Hoạt động nhóm lần này giúp tôi hiểu các bạn hơn, quan hệ của chúng tôi cũng tốt hơn. Đây thật sự là một hoạt động nhóm khó quên."
+        }
+      ]
+    }
+  },
+  "L4": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "不同的人对“工作”有不同的理解：有人觉得工作是为了赚钱，有人觉得工作能积累经验、学习知识，还有人觉得认真负责、做好每一件事才是工作最重要的意义。"
+        ],
+        "vi": "Mỗi người hiểu \"công việc\" một cách khác nhau: có người cho rằng làm việc là để kiếm tiền, có người cho rằng làm việc giúp tích lũy kinh nghiệm, học kiến thức, lại có người cho rằng có trách nhiệm và làm tốt từng việc mới là ý nghĩa quan trọng nhất. Hãy kết hợp nội dung bài khóa và trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你觉得工作最重要的是什么？",
+          "vi": "Bạn cho rằng điều quan trọng nhất của công việc là gì?"
+        },
+        {
+          "zh": "你现在的学习/工作忙吗？你是怎么安排时间的？",
+          "vi": "Việc học/làm của bạn hiện nay có bận không? Bạn sắp xếp thời gian như thế nào?"
+        },
+        {
+          "zh": "有没有一件事，让你觉得“认真负责才能把事情做好”？",
+          "vi": "Có việc nào khiến bạn cảm thấy \"có trách nhiệm, nghiêm túc mới làm tốt được việc\" không?"
+        }
+      ],
+      "hint": [
+        "Chọn 1–2 góc độ trong ba hướng \"tích lũy kinh nghiệm, học kiến thức, có trách nhiệm\", kết hợp câu then chốt trong bài như \"người trẻ mới đi làm đừng chỉ nhìn vào lương\", dùng câu đơn giản để diễn đạt.",
+        "Dựa vào thực tế của mình, dùng các cách nói như \"mỗi ngày/mỗi tuần\", \"làm việc gì trước rồi làm việc gì\", \"lên kế hoạch trước\" để nói cách làm cụ thể.",
+        "Chọn một việc nhỏ trong học tập hoặc đời sống (như \"nộp bài đúng hạn\", \"tìm tài liệu\", \"làm lớp trưởng hoặc tổ trưởng\"), nhấn mạnh chủ đề \"trách nhiệm\"."
+      ],
+      "sample": [
+        {
+          "zh": "我觉得工作最重要的是认真负责。工作不只是为了赚钱，还能学习知识、积累经验。我们要努力把每一件事做好。",
+          "pinyin": "Wǒ juéde gōngzuò zuì zhòngyào de shì rènzhēn fùzé. Gōngzuò bù zhǐ shì wèile zhuàn qián, hái néng xuéxí zhīshi, jīlěi jīngyàn. Wǒmen yào nǔlì bǎ měi yí jiàn shì zuòhǎo.",
+          "vi": "Tôi cho rằng điều quan trọng nhất của công việc là nghiêm túc và có trách nhiệm. Làm việc không chỉ để kiếm tiền mà còn học được kiến thức, tích lũy kinh nghiệm. Chúng ta phải cố gắng làm tốt từng việc."
+        },
+        {
+          "zh": "我现在的学习有点儿忙。我每天按时上课，下课以后先写作业，再复习。我会合理安排时间，认真学习。",
+          "pinyin": "Wǒ xiànzài de xuéxí yǒudiǎnr máng. Wǒ měi tiān ànshí shàngkè, xiàkè yǐhòu xiān xiě zuòyè, zài fùxí. Wǒ huì hélǐ ānpái shíjiān, rènzhēn xuéxí.",
+          "vi": "Việc học của tôi hiện nay hơi bận. Mỗi ngày tôi đi học đúng giờ, tan học xong thì làm bài tập trước, rồi ôn bài. Tôi sẽ sắp xếp thời gian hợp lý, học hành nghiêm túc."
+        },
+        {
+          "zh": "上次考试前，我认真复习，按时完成作业，最后考得很好。所以我知道，认真负责才能把事情做好。",
+          "pinyin": "Shàng cì kǎoshì qián, wǒ rènzhēn fùxí, ànshí wánchéng zuòyè, zuìhòu kǎo de hěn hǎo. Suǒyǐ wǒ zhīdào, rènzhēn fùzé cái néng bǎ shìqing zuòhǎo.",
+          "vi": "Trước kỳ thi lần trước, tôi ôn tập nghiêm túc, nộp bài tập đúng hạn, cuối cùng thi được điểm rất tốt. Vì vậy tôi biết rằng có trách nhiệm, nghiêm túc mới làm tốt được việc."
+        }
+      ]
+    },
+    "write": {
+      "title": "我喜欢的工作",
+      "prompt": {
+        "zh": "结合你的年龄和经历，谈谈你对理想工作的理解。以《我喜欢的工作》为题，写一篇不少于80字的短文。",
+        "vi": "Dựa vào độ tuổi và trải nghiệm của bạn, hãy nói về cách hiểu của bạn về công việc lý tưởng. Viết một đoạn văn không ít hơn 80 chữ với đề «Công việc tôi yêu thích»."
+      },
+      "hint": [
+        "Mở bài: nói thẳng công việc bạn thích (như giáo viên, bác sĩ…).",
+        "Thân bài: dùng câu đơn giản nêu lý do thích (như \"có thể giúp người khác\", \"có thể học điều mới\", \"rất thú vị\"); kết hợp bài khóa, nói bạn sẽ làm thế nào (như \"nghiêm túc có trách nhiệm\", \"tích lũy kinh nghiệm\", \"sắp xếp tốt thời gian\").",
+        "Kết bài: bày tỏ mong muốn của bạn (như \"tôi sẽ học hành chăm chỉ, cố gắng làm một bác sĩ giỏi\")."
+      ],
+      "sample": [
+        {
+          "zh": "我喜欢的工作是医生。",
+          "pinyin": "Wǒ xǐhuan de gōngzuò shì yīshēng.",
+          "vi": "Công việc tôi yêu thích là bác sĩ."
+        },
+        {
+          "zh": "我觉得医生的工作很重要，可以帮助生病的人，让他们身体变好。",
+          "pinyin": "Wǒ juéde yīshēng de gōngzuò hěn zhòngyào, kěyǐ bāngzhù shēngbìng de rén, ràng tāmen shēntǐ biànhǎo.",
+          "vi": "Tôi thấy công việc của bác sĩ rất quan trọng, có thể giúp người bệnh, giúp họ khỏe lại."
+        },
+        {
+          "zh": "工作的时候，我会认真负责，努力学习更多知识，积累更多经验。虽然有时候会很忙，但我不怕困难。",
+          "pinyin": "Gōngzuò de shíhou, wǒ huì rènzhēn fùzé, nǔlì xuéxí gèng duō zhīshi, jīlěi gèng duō jīngyàn. Suīrán yǒu shíhou huì hěn máng, dàn wǒ bú pà kùnnan.",
+          "vi": "Khi làm việc, tôi sẽ nghiêm túc có trách nhiệm, cố gắng học thêm nhiều kiến thức, tích lũy thêm nhiều kinh nghiệm. Tuy đôi lúc sẽ rất bận, nhưng tôi không sợ khó khăn."
+        },
+        {
+          "zh": "我希望以后能成为一名好医生，用我的专业帮助更多的人，让大家都健健康康的。",
+          "pinyin": "Wǒ xīwàng yǐhòu néng chéngwéi yì míng hǎo yīshēng, yòng wǒ de zhuānyè bāngzhù gèng duō de rén, ràng dàjiā dōu jiànjiànkāngkāng de.",
+          "vi": "Tôi hy vọng sau này có thể trở thành một bác sĩ giỏi, dùng chuyên môn của mình giúp nhiều người hơn, để mọi người đều khỏe mạnh."
+        }
+      ]
+    }
+  },
+  "L5": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "不同的人有不同的购物习惯：有人买东西只看价格，有人会认真检查质量，还有人买食品前一定要看一看日期。",
+          "结合课文内容和自己的生活经历，说一说："
+        ],
+        "vi": "Mỗi người có thói quen mua sắm khác nhau: người chỉ xem giá, người kiểm tra kỹ chất lượng, người mua thực phẩm nhất định phải xem ngày tháng. Hãy dựa vào bài khóa và trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你平时买东西最注意什么？（可以用课文里的句子回答）",
+          "vi": "Bình thường khi mua đồ bạn chú ý nhất điều gì? (Có thể dùng câu trong bài khóa để trả lời)"
+        },
+        {
+          "zh": "你喜欢去超市购物，还是在网上购物？为什么？",
+          "vi": "Bạn thích đi siêu thị mua sắm hay mua trên mạng? Vì sao?"
+        },
+        {
+          "zh": "结合你的购物经历，分享一些好的购物经验。",
+          "vi": "Dựa vào trải nghiệm mua sắm của bạn, hãy chia sẻ một số kinh nghiệm mua sắm hay."
+        }
+      ],
+      "hint": [
+        "Nói rõ “chú ý nhất điều gì” (giá cả, chất lượng, ngày tháng…), rồi dùng “不光……还……” bổ sung, cuối cùng nêu ngắn gọn lý do.",
+        "Trả lời rõ ràng trước, rồi nêu 2 lý do đơn giản (ví dụ: đi siêu thị thì nhìn thấy hàng thật có tươi không; mua trên mạng thì giá rẻ, nhiều lựa chọn…).",
+        "Nói cụ thể 1–2 kinh nghiệm mua sắm."
+      ],
+      "sample": [
+        {
+          "zh": "我平时买东西最注意质量。买食品的时候，我先看日期，要买最新鲜的；买衣服的时候，我会把衣服穿上试一试，不光要好看，还要穿着舒服才行。",
+          "pinyin": "Wǒ píngshí mǎi dōngxi zuì zhùyì zhìliàng. Mǎi shípǐn de shíhou, wǒ xiān kàn rìqī, yào mǎi zuì xīnxiān de; mǎi yīfu de shíhou, wǒ huì bǎ yīfu chuān shang shì yi shì, bùguāng yào hǎokàn, hái yào chuānzhe shūfu cái xíng.",
+          "vi": "Bình thường khi mua đồ tôi chú ý nhất đến chất lượng. Khi mua thực phẩm, tôi xem ngày tháng trước, phải mua loại tươi nhất; khi mua quần áo, tôi mặc vào thử, không chỉ phải đẹp mà còn phải mặc thoải mái mới được."
+        },
+        {
+          "zh": "我更喜欢去超市购物。因为去超市可以直接看到商品的样子，不用担心买到不合适的；而且超市里的食品都很新鲜，说不定还能赶上打折活动，买到又便宜又好的东西，比网上购物更放心。",
+          "pinyin": "Wǒ gèng xǐhuan qù chāoshì gòuwù. Yīnwèi qù chāoshì kěyǐ zhíjiē kàndào shāngpǐn de yàngzi, bú yòng dānxīn mǎidào bù héshì de; érqiě chāoshì li de shípǐn dōu hěn xīnxiān, shuōbudìng hái néng gǎnshang dǎzhé huódòng, mǎidào yòu piányi yòu hǎo de dōngxi, bǐ wǎngshàng gòuwù gèng fàngxīn.",
+          "vi": "Tôi thích đi siêu thị mua sắm hơn. Vì đến siêu thị có thể nhìn thấy trực tiếp hình dáng hàng hóa, không lo mua phải đồ không hợp; hơn nữa thực phẩm trong siêu thị đều rất tươi, biết đâu còn gặp đợt giảm giá, mua được đồ vừa rẻ vừa tốt, yên tâm hơn mua trên mạng."
+        },
+        {
+          "zh": "我平时去超市买食品时，有一条购物经验可以分享：买面包、牛奶这种需要保证新鲜的食品时，不要拿最外面的，一般放在里面的更新鲜。",
+          "pinyin": "Wǒ píngshí qù chāoshì mǎi shípǐn shí, yǒu yì tiáo gòuwù jīngyàn kěyǐ fēnxiǎng: mǎi miànbāo, niúnǎi zhè zhǒng xūyào bǎozhèng xīnxiān de shípǐn shí, bú yào ná zuì wàimiàn de, yìbān fàng zài lǐmiàn de gèng xīnxiān.",
+          "vi": "Bình thường khi đi siêu thị mua thực phẩm, tôi có một kinh nghiệm có thể chia sẻ: khi mua bánh mì, sữa là loại thực phẩm cần đảm bảo tươi, đừng lấy cái ngoài cùng, thường cái để bên trong sẽ tươi hơn."
+        }
+      ]
+    },
+    "write": {
+      "title": "我的购物习惯",
+      "prompt": {
+        "zh": "结合你的生活经历，介绍一下你平时的购物习惯。以《我的购物习惯》为题，写一篇不少于80字的短文。",
+        "vi": "Dựa vào trải nghiệm của bạn, hãy giới thiệu thói quen mua sắm thường ngày. Viết một đoạn văn không ít hơn 80 chữ với đề «Thói quen mua sắm của tôi»."
+      },
+      "hint": [
+        "Mở bài: nêu rõ mình có thói quen mua sắm rõ ràng.",
+        "Thân bài: nói cụ thể thói quen (như xem giá, xem chất lượng…), rồi bổ sung chi tiết (như nơi mua sắm…).",
+        "Kết bài: tóm tắt ngắn gọn thói quen của mình và nêu cảm nhận."
+      ],
+      "sample": [
+        {
+          "zh": "我有自己的购物习惯：只买真正需要的东西。",
+          "pinyin": "Wǒ yǒu zìjǐ de gòuwù xíguàn: zhǐ mǎi zhēnzhèng xūyào de dōngxi.",
+          "vi": "Tôi có thói quen mua sắm riêng: chỉ mua những thứ thật sự cần."
+        },
+        {
+          "zh": "我买东西不光会看价格，还会看质量好不好。买衣服的时候，我更愿意去商场，我会把喜欢的衣服穿上试一试，然后再决定买不买。有时候我也会在网上买一些日常需要用的商品，既便宜又方便。",
+          "pinyin": "Wǒ mǎi dōngxi bùguāng huì kàn jiàgé, hái huì kàn zhìliàng hǎo bu hǎo. Mǎi yīfu de shíhou, wǒ gèng yuànyì qù shāngchǎng, wǒ huì bǎ xǐhuan de yīfu chuān shang shì yi shì, ránhòu zài juédìng mǎi bu mǎi. Yǒu shíhou wǒ yě huì zài wǎngshàng mǎi yìxiē rìcháng xūyào yòng de shāngpǐn, jì piányi yòu fāngbiàn.",
+          "vi": "Khi mua đồ tôi không chỉ xem giá mà còn xem chất lượng tốt hay không. Khi mua quần áo, tôi thích đến trung tâm thương mại hơn, mặc thử bộ mình thích rồi mới quyết định mua hay không. Đôi khi tôi cũng mua trên mạng một số hàng dùng hằng ngày, vừa rẻ vừa tiện."
+        },
+        {
+          "zh": "我的购物习惯很简单，就是根据自己的需要选择价格合适、质量不错的东西，我很喜欢这样的购物方式。",
+          "pinyin": "Wǒ de gòuwù xíguàn hěn jiǎndān, jiùshì gēnjù zìjǐ de xūyào xuǎnzé jiàgé héshì, zhìliàng búcuò de dōngxi, wǒ hěn xǐhuan zhèyàng de gòuwù fāngshì.",
+          "vi": "Thói quen mua sắm của tôi rất đơn giản, là dựa vào nhu cầu của mình để chọn đồ giá phù hợp, chất lượng tốt, tôi rất thích cách mua sắm như vậy."
+        }
+      ]
+    }
+  },
+  "L6": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "不同的人买东西有不同的想法：有人觉得一分钱一分货，贵的东西质量更好；有人会等打折、换季降价等优惠活动，买到物美价廉的商品；还有人买东西时会看牌子、看质量，选择适合自己的东西。",
+          "结合课文内容和自己的生活经历，说一说："
+        ],
+        "vi": "Mỗi người có suy nghĩ khác nhau khi mua đồ: người cho rằng tiền nào của nấy, đồ đắt chất lượng tốt hơn; người chờ giảm giá, đổi mùa để mua hàng tốt giá rẻ; người xem nhãn hiệu, chất lượng để chọn đồ hợp với mình. Hãy dựa vào bài khóa và trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你同意“一分钱一分货”这句话吗？为什么？",
+          "vi": "Bạn có đồng ý với câu “một phân tiền một phân hàng” (tiền nào của nấy) không? Vì sao?"
+        },
+        {
+          "zh": "你买东西时，会注意看牌子和质量吗？说说你的做法。",
+          "vi": "Khi mua đồ, bạn có chú ý xem nhãn hiệu và chất lượng không? Hãy nói cách làm của bạn."
+        },
+        {
+          "zh": "你知道哪些优惠活动？遇到活动时，你会怎么买东西？",
+          "vi": "Bạn biết những chương trình khuyến mãi nào? Gặp khuyến mãi bạn sẽ mua đồ thế nào?"
+        }
+      ],
+      "hint": [
+        "Trước hết nói rõ đồng ý hay không đồng ý, rồi dùng “价格高一般质量好”, “打折时也能物美价廉” để giải thích ngắn gọn.",
+        "Trả lời “có/không” trước, rồi kết hợp xem nhãn hiệu, xem hình ảnh và video, xem ngày tháng của thực phẩm để nói rõ.",
+        "Trước hết nêu các chương trình (giảm giá, giảm khi đủ mức chi, mua một tặng một, món thứ hai nửa giá…), rồi nói “chỉ mua thứ cần”."
+      ],
+      "sample": [
+        {
+          "zh": "我基本同意“一分钱一分货”。一般来说，价格高的东西牌子和质量更好；不过节日打折或者换季降价的时候，我们也能买到物美价廉的东西。",
+          "pinyin": "Wǒ jīběn tóngyì “yì fēn qián yì fēn huò”. Yìbān lái shuō, jiàgé gāo de dōngxi páizi hé zhìliàng gèng hǎo; búguò jiérì dǎzhé huòzhě huànjì jiàngjià de shíhou, wǒmen yě néng mǎidào wùměi-jiàlián de dōngxi.",
+          "vi": "Tôi cơ bản đồng ý với “tiền nào của nấy”. Nói chung, đồ giá cao thì nhãn hiệu và chất lượng tốt hơn; có điều khi giảm giá dịp lễ hoặc hạ giá đổi mùa, chúng ta cũng có thể mua được đồ tốt giá rẻ."
+        },
+        {
+          "zh": "我买东西时会注意看牌子和质量。买食品时，我会看日期；网上买东西时，我会认真看介绍商品的图片和视频，不随便买。",
+          "pinyin": "Wǒ mǎi dōngxi shí huì zhùyì kàn páizi hé zhìliàng. Mǎi shípǐn shí, wǒ huì kàn rìqī; wǎngshàng mǎi dōngxi shí, wǒ huì rènzhēn kàn jièshào shāngpǐn de túpiàn hé shìpín, bù suíbiàn mǎi.",
+          "vi": "Khi mua đồ tôi chú ý xem nhãn hiệu và chất lượng. Khi mua thực phẩm tôi xem ngày tháng; khi mua trên mạng tôi xem kỹ hình ảnh và video giới thiệu hàng hóa, không mua tùy tiện."
+        },
+        {
+          "zh": "我知道“打折”“满一百减十元”“买一送一”“第二件半价”这些活动。遇到降价活动时，我不会因为便宜就乱买，只会买自己真正需要的。",
+          "pinyin": "Wǒ zhīdào “dǎzhé” “mǎn yìbǎi jiǎn shí yuán” “mǎi yī sòng yī” “dì-èr jiàn bàn jià” zhèxiē huódòng. Yùdào jiàngjià huódòng shí, wǒ bú huì yīnwèi piányi jiù luàn mǎi, zhǐ huì mǎi zìjǐ zhēnzhèng xūyào de.",
+          "vi": "Tôi biết các chương trình như “giảm giá”, “đủ một trăm giảm mười tệ”, “mua một tặng một”, “món thứ hai nửa giá”. Gặp khuyến mãi, tôi không vì rẻ mà mua bừa, chỉ mua thứ mình thật sự cần."
+        }
+      ]
+    },
+    "write": {
+      "title": "一分钱一分货",
+      "prompt": {
+        "zh": "结合你的购物经历，谈谈你对质量和价格的理解。以《一分钱一分货》为题，写一篇不少于80字的短文。",
+        "vi": "Dựa vào trải nghiệm mua sắm của bạn, hãy nói về cách hiểu của bạn về chất lượng và giá cả. Viết một đoạn văn không ít hơn 80 chữ với đề «Tiền nào của nấy»."
+      },
+      "hint": [
+        "Mở bài: nói cách hiểu của bạn về “一分钱一分货”.",
+        "Thân bài: viết cách mua sắm của mình (xem chất lượng, so sánh ba nhà…).",
+        "Kết bài: tóm tắt kinh nghiệm mua sắm: không mua đồ đắt, chỉ mua đồ phù hợp."
+      ],
+      "sample": [
+        {
+          "zh": "买东西时，质量和价格都很重要。俗话说“一分钱一分货”，一般来说，价格高的东西质量更好。",
+          "pinyin": "Mǎi dōngxi shí, zhìliàng hé jiàgé dōu hěn zhòngyào. Súhuà shuō “yì fēn qián yì fēn huò”, yìbān lái shuō, jiàgé gāo de dōngxi zhìliàng gèng hǎo.",
+          "vi": "Khi mua đồ, chất lượng và giá cả đều rất quan trọng. Tục ngữ nói “tiền nào của nấy”, nói chung đồ giá cao thì chất lượng tốt hơn."
+        },
+        {
+          "zh": "网上购物时，我会认真看商品的图片和视频，做到货比三家。如果商场推出打折活动，我也只买需要的东西。",
+          "pinyin": "Wǎngshàng gòuwù shí, wǒ huì rènzhēn kàn shāngpǐn de túpiàn hé shìpín, zuòdào huò bǐ sān jiā. Rúguǒ shāngchǎng tuīchū dǎzhé huódòng, wǒ yě zhǐ mǎi xūyào de dōngxi.",
+          "vi": "Khi mua sắm trên mạng, tôi xem kỹ hình ảnh và video của hàng hóa, làm được việc so sánh nhiều nơi. Nếu trung tâm thương mại tung ra khuyến mãi giảm giá, tôi cũng chỉ mua thứ cần."
+        },
+        {
+          "zh": "我认为，买东西不要只看价格，更要看质量，选择适合自己、物美价廉的商品才是最聪明的做法。",
+          "pinyin": "Wǒ rènwéi, mǎi dōngxi bú yào zhǐ kàn jiàgé, gèng yào kàn zhìliàng, xuǎnzé shìhé zìjǐ, wùměi-jiàlián de shāngpǐn cái shì zuì cōngmíng de zuòfǎ.",
+          "vi": "Tôi cho rằng khi mua đồ đừng chỉ xem giá, càng phải xem chất lượng, chọn hàng phù hợp với mình, tốt mà rẻ mới là cách làm thông minh nhất."
+        }
+      ]
+    }
+  },
+  "L7": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "每个人都希望身体健康。有人觉得只有生病时才需要看医生；有人认为平时多运动、养成好习惯最重要；还有人觉得健康既要靠自己，也要靠科学的生活方式。",
+          "结合课文内容和自己的生活经历，说一说："
+        ],
+        "vi": "Ai cũng mong có sức khỏe tốt. Có người cho rằng chỉ khi bệnh mới cần gặp bác sĩ; có người cho rằng bình thường vận động nhiều, hình thành thói quen tốt là quan trọng nhất; có người cho rằng sức khỏe vừa dựa vào bản thân, vừa dựa vào lối sống khoa học. Hãy dựa vào bài khóa và trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你同意“最好的医生是自己”这句话吗？为什么？",
+          "vi": "Bạn có đồng ý với câu “bác sĩ giỏi nhất là chính mình” không? Vì sao?"
+        },
+        {
+          "zh": "你平时有哪些保持健康的好习惯？请具体说一说。",
+          "vi": "Bình thường bạn có những thói quen tốt nào để giữ gìn sức khỏe? Hãy nói cụ thể."
+        },
+        {
+          "zh": "如果你身边有人抽烟、久坐或长时间看手机，你会怎么提醒他？",
+          "vi": "Nếu quanh bạn có người hút thuốc, ngồi lâu hoặc xem điện thoại thời gian dài, bạn sẽ nhắc nhở họ thế nào?"
+        }
+      ],
+      "hint": [
+        "Trước hết nói rõ đồng ý hay không đồng ý, rồi dùng “健康靠平时习惯”, “自己最了解身体” để giải thích ngắn gọn.",
+        "Trước hết nêu thói quen tốt, rồi kết hợp đi dạo, ít xem máy tính, mở cửa thông gió, sinh hoạt điều độ… để nói cụ thể.",
+        "Trước hết nói rõ tác hại, rồi nhắc họ vận động nhiều, hút thuốc ít, nghỉ ngơi đúng giờ, quan tâm cơ thể."
+      ],
+      "sample": [
+        {
+          "zh": "我同意“最好的医生是自己”这句话。平时自己注意饮食、运动和休息，比生病后吃药更重要。",
+          "pinyin": "Wǒ tóngyì “zuì hǎo de yīshēng shì zìjǐ” zhè jù huà. Píngshí zìjǐ zhùyì yǐnshí, yùndòng hé xiūxi, bǐ shēngbìng hòu chī yào gèng zhòngyào.",
+          "vi": "Tôi đồng ý với câu “bác sĩ giỏi nhất là chính mình”. Bình thường tự mình chú ý ăn uống, vận động và nghỉ ngơi quan trọng hơn là uống thuốc sau khi bệnh."
+        },
+        {
+          "zh": "我平时有很多好习惯：每天饭后散步，不长时间看电脑，经常开窗换新鲜空气，早睡早起，多吃新鲜的蔬菜和水果。",
+          "pinyin": "Wǒ píngshí yǒu hěn duō hǎo xíguàn: měi tiān fàn hòu sànbù, bù cháng shíjiān kàn diànnǎo, jīngcháng kāi chuāng huàn xīnxiān kōngqì, zǎo shuì zǎo qǐ, duō chī xīnxiān de shūcài hé shuǐguǒ.",
+          "vi": "Bình thường tôi có nhiều thói quen tốt: mỗi ngày sau bữa ăn đi dạo, không xem máy tính lâu, thường mở cửa sổ để đổi không khí trong lành, ngủ sớm dậy sớm, ăn nhiều rau và trái cây tươi."
+        },
+        {
+          "zh": "我会提醒他：抽烟不仅对自己不好，还影响别人；久坐不动身体会不舒服，最好每小时起来活动一下；少看手机，保护眼睛。",
+          "pinyin": "Wǒ huì tíxǐng tā: chōuyān bùjǐn duì zìjǐ bù hǎo, hái yǐngxiǎng biérén; jiǔ zuò bú dòng shēntǐ huì bù shūfu, zuìhǎo měi xiǎoshí qǐlái huódòng yíxià; shǎo kàn shǒujī, bǎohù yǎnjing.",
+          "vi": "Tôi sẽ nhắc anh ấy: hút thuốc không chỉ không tốt cho bản thân mà còn ảnh hưởng người khác; ngồi lâu không động thì cơ thể sẽ khó chịu, tốt nhất mỗi giờ nên đứng dậy vận động một chút; xem điện thoại ít thôi, bảo vệ đôi mắt."
+        }
+      ]
+    },
+    "write": {
+      "title": "最好的医生是自己",
+      "prompt": {
+        "zh": "结合你的生活经历，谈谈你对健康与习惯的理解。以《最好的医生是自己》为题，写一篇不少于80字的短文。",
+        "vi": "Dựa vào trải nghiệm sống của bạn, hãy nói về cách hiểu của bạn về sức khỏe và thói quen. Viết một đoạn văn không ít hơn 80 chữ với đề «Bác sĩ giỏi nhất là chính mình»."
+      },
+      "hint": [
+        "Mở bài: nói cách hiểu của bạn về “最好的医生是自己”.",
+        "Thân bài: viết những việc mình làm để giữ sức khỏe (đi dạo, hít thở không khí trong lành, ít xem điện thoại…).",
+        "Kết bài: tóm tắt kinh nghiệm sức khỏe: sức khỏe dựa vào bản thân, kiên trì thói quen tốt là quan trọng nhất."
+      ],
+      "sample": [
+        {
+          "zh": "我非常同意“最好的医生是自己”这句话。健康不是等到生病以后才去重视，而是要从每天的小事认真做起。",
+          "pinyin": "Wǒ fēicháng tóngyì “zuì hǎo de yīshēng shì zìjǐ” zhè jù huà. Jiànkāng bú shì děngdào shēngbìng yǐhòu cái qù zhòngshì, ér shì yào cóng měi tiān de xiǎoshì rènzhēn zuò qǐ.",
+          "vi": "Tôi rất đồng ý với câu “bác sĩ giỏi nhất là chính mình”. Sức khỏe không phải đợi đến khi bệnh rồi mới coi trọng, mà phải bắt đầu nghiêm túc từ những việc nhỏ mỗi ngày."
+        },
+        {
+          "zh": "我每天都会出去散步，既可以活动身体，又可以放松心情。我不抽烟，不长时间看手机，经常开窗通风，呼吸新鲜空气。",
+          "pinyin": "Wǒ měi tiān dōu huì chūqù sànbù, jì kěyǐ huódòng shēntǐ, yòu kěyǐ fàngsōng xīnqíng. Wǒ bù chōuyān, bù cháng shíjiān kàn shǒujī, jīngcháng kāi chuāng tōngfēng, hūxī xīnxiān kōngqì.",
+          "vi": "Mỗi ngày tôi đều ra ngoài đi dạo, vừa vận động cơ thể vừa thư giãn tinh thần. Tôi không hút thuốc, không xem điện thoại lâu, thường mở cửa sổ thông gió, hít thở không khí trong lành."
+        },
+        {
+          "zh": "我认为，最好的药是时间，最好的运动是散步。只要坚持好习惯，我们就能健康、快乐地生活。",
+          "pinyin": "Wǒ rènwéi, zuì hǎo de yào shì shíjiān, zuì hǎo de yùndòng shì sànbù. Zhǐyào jiānchí hǎo xíguàn, wǒmen jiù néng jiànkāng, kuàilè de shēnghuó.",
+          "vi": "Tôi cho rằng thuốc tốt nhất là thời gian, môn vận động tốt nhất là đi dạo. Chỉ cần kiên trì thói quen tốt, chúng ta sẽ sống khỏe mạnh và vui vẻ."
+        }
+      ]
+    }
+  },
+  "L8": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "每个人对美的理解各有不同。有人觉得美在远方的风景里，有人认为美就在身边的小事中，还有人觉得美需要用心发现、用心珍惜。",
+          "结合课文内容和自己的生活经历，说一说："
+        ],
+        "vi": "Mỗi người hiểu về cái đẹp một khác: có người thấy cái đẹp nằm ở phong cảnh phương xa, có người cho rằng cái đẹp ở những việc nhỏ quanh mình, có người thấy cái đẹp cần dụng tâm phát hiện và trân trọng. Hãy kết hợp nội dung bài khóa với trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你同意“生活中不缺少美，缺少的是发现美的眼睛”这句话吗？为什么？",
+          "vi": "Bạn có đồng ý với câu “Cuộc sống không thiếu cái đẹp, cái thiếu là đôi mắt biết phát hiện cái đẹp” không? Vì sao?"
+        },
+        {
+          "zh": "你平时在生活中发现过哪些美？请具体说一说。",
+          "vi": "Bình thường bạn đã phát hiện những cái đẹp nào trong cuộc sống? Hãy nói cụ thể."
+        },
+        {
+          "zh": "如果你身边的人常常不开心，你会怎么帮助他？",
+          "vi": "Nếu người bên cạnh bạn thường không vui, bạn sẽ giúp họ thế nào?"
+        }
+      ],
+      "hint": [
+        "Trước hết nói rõ đồng ý hay không đồng ý, rồi giải thích ngắn gọn bằng ý “cái đẹp ở ngay bên mình”, “dụng tâm là có thể nhìn thấy”.",
+        "Kết hợp hoa cỏ, bầu trời, ánh nắng, sự quan tâm của người nhà, sự giúp đỡ của bạn bè, nụ cười của người khác… để nói cụ thể cái đẹp trong cuộc sống.",
+        "Trước tiên ở bên trò chuyện, đi dạo cùng họ, rồi khuyên họ nhìn nhiều hơn những điều tốt đẹp xung quanh, giữ tâm trạng tốt."
+      ],
+      "sample": [
+        {
+          "zh": "我同意这句话。因为生活中到处都有美，美就在我们的身边，只要我们用心感受，就能发现。",
+          "pinyin": "Wǒ tóngyì zhè jù huà. Yīnwèi shēnghuó zhōng dàochù dōu yǒu měi, měi jiù zài wǒmen de shēnbiān, zhǐyào wǒmen yòngxīn gǎnshòu, jiù néng fāxiàn.",
+          "vi": "Tôi đồng ý với câu này. Vì trong cuộc sống đâu đâu cũng có cái đẹp, cái đẹp ở ngay bên chúng ta, chỉ cần dụng tâm cảm nhận là có thể phát hiện ra."
+        },
+        {
+          "zh": "我平时发现过很多美：早上的阳光很温暖，路边的小花很漂亮，家人的关心很让人感动，朋友的帮助也很美好。",
+          "pinyin": "Wǒ píngshí fāxiàn guo hěn duō měi: zǎoshang de yángguāng hěn wēnnuǎn, lùbiān de xiǎohuā hěn piàoliang, jiārén de guānxīn hěn ràng rén gǎndòng, péngyou de bāngzhù yě hěn měihǎo.",
+          "vi": "Bình thường tôi đã phát hiện nhiều cái đẹp: ánh nắng buổi sáng rất ấm áp, hoa nhỏ ven đường rất xinh, sự quan tâm của người nhà rất cảm động, sự giúp đỡ của bạn bè cũng thật đẹp."
+        },
+        {
+          "zh": "我会陪他聊聊天儿，一起去公园散步、看美丽的风景，让他多感受身边美好的事情，开心一点儿。",
+          "pinyin": "Wǒ huì péi tā liáoliao tiānr, yìqǐ qù gōngyuán sànbù, kàn měilì de fēngjǐng, ràng tā duō gǎnshòu shēnbiān měihǎo de shìqing, kāixīn yìdiǎnr.",
+          "vi": "Tôi sẽ ở bên trò chuyện với họ, cùng ra công viên đi dạo, ngắm phong cảnh đẹp, để họ cảm nhận nhiều hơn những điều tốt đẹp quanh mình và vui lên một chút."
+        }
+      ]
+    },
+    "write": {
+      "title": "生活中不缺少美",
+      "prompt": {
+        "zh": "结合你的生活经历，谈谈你对“发现美”与“心情”的理解。以《生活中不缺少美》为题，写一篇不少于80字的短文。",
+        "vi": "Dựa vào trải nghiệm sống của bạn, hãy nói về cách hiểu của bạn về “phát hiện cái đẹp” và “tâm trạng”. Viết một đoạn văn không ít hơn 80 chữ với đề «Cuộc sống không thiếu cái đẹp»."
+      },
+      "hint": [
+        "Mở bài: nói cách hiểu của bạn về câu “Cuộc sống không thiếu cái đẹp”.",
+        "Thân bài: viết những việc nhỏ mà bạn thấy đẹp (ngắm cảnh, cảm nhận sự quan tâm, giữ tâm trạng tốt…).",
+        "Kết bài: tổng kết kinh nghiệm: dụng tâm cảm nhận cái đẹp thì sẽ có tâm trạng tốt."
+      ],
+      "sample": [
+        {
+          "zh": "生活中不缺少美，缺少的是发现美的眼睛。美就在我们身边，需要我们用心去看，用心去感受。",
+          "pinyin": "Shēnghuó zhōng bù quēshǎo měi, quēshǎo de shì fāxiàn měi de yǎnjing. Měi jiù zài wǒmen shēnbiān, xūyào wǒmen yòngxīn qù kàn, yòngxīn qù gǎnshòu.",
+          "vi": "Cuộc sống không thiếu cái đẹp, cái thiếu là đôi mắt biết phát hiện cái đẹp. Cái đẹp ở ngay bên chúng ta, cần ta dụng tâm nhìn, dụng tâm cảm nhận."
+        },
+        {
+          "zh": "我喜欢旅游，去各地看美丽的风景。我也常常和家人、朋友一起聊天儿，感受他们对我的关心。我常常提醒自己保持好心情，用心发现生活里的美好。",
+          "pinyin": "Wǒ xǐhuan lǚyóu, qù gèdì kàn měilì de fēngjǐng. Wǒ yě chángcháng hé jiārén, péngyou yìqǐ liáotiānr, gǎnshòu tāmen duì wǒ de guānxīn. Wǒ chángcháng tíxǐng zìjǐ bǎochí hǎo xīnqíng, yòngxīn fāxiàn shēnghuó lǐ de měihǎo.",
+          "vi": "Tôi thích du lịch, đến nhiều nơi ngắm phong cảnh đẹp. Tôi cũng thường trò chuyện cùng người nhà và bạn bè, cảm nhận sự quan tâm của họ dành cho tôi. Tôi thường nhắc mình giữ tâm trạng tốt, dụng tâm phát hiện những điều đẹp đẽ trong cuộc sống."
+        },
+        {
+          "zh": "我认为，只要有心，生活中的美到处都是。学会发现美，我们的生活一定会更快乐、更幸福。",
+          "pinyin": "Wǒ rènwéi, zhǐyào yǒuxīn, shēnghuó zhōng de měi dàochù dōu shì. Xuéhuì fāxiàn měi, wǒmen de shēnghuó yídìng huì gèng kuàilè, gèng xìngfú.",
+          "vi": "Tôi cho rằng chỉ cần có lòng thì cái đẹp trong cuộc sống đâu đâu cũng có. Học được cách phát hiện cái đẹp, cuộc sống của chúng ta nhất định sẽ vui hơn, hạnh phúc hơn."
+        }
+      ]
+    }
+  },
+  "L9": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "成长过程中，我们都会参加各种各样的比赛。有人觉得比赛最重要的是赢；有人认为输赢不重要，重要的是积极参加；还有人觉得坚持到底、不怕困难就是成功。",
+          "结合课文内容和自己的生活经历，说一说："
+        ],
+        "vi": "Trong quá trình trưởng thành, ai cũng tham gia đủ loại cuộc thi. Có người cho rằng quan trọng nhất là thắng; có người nghĩ thắng thua không quan trọng, quan trọng là tích cực tham gia; có người thấy kiên trì đến cùng, không sợ khó khăn chính là thành công. Hãy kết hợp bài khóa và trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你参加过什么比赛？你觉得比赛最重要的是什么？",
+          "vi": "Bạn đã tham gia cuộc thi nào? Bạn cho rằng điều quan trọng nhất của cuộc thi là gì?"
+        },
+        {
+          "zh": "比赛前你会做哪些准备？请具体说一说。",
+          "vi": "Trước cuộc thi bạn sẽ chuẩn bị những gì? Hãy nói cụ thể."
+        },
+        {
+          "zh": "如果比赛输了，你会怎么安慰自己或朋友？",
+          "vi": "Nếu thua cuộc thi, bạn sẽ an ủi bản thân hoặc bạn bè thế nào?"
+        }
+      ],
+      "hint": [
+        "Trước hết nói cuộc thi bạn từng tham gia, rồi nói rõ cuộc thi quan trọng ở chỗ nỗ lực, kiên trì và tiến bộ.",
+        "Nói cách làm cụ thể: luyện tập nghiêm túc, không ngại vất vả…",
+        "Trước tiên an ủi bản thân/đối phương đừng buồn, rồi khích lệ tiếp tục cố gắng, lần sau nhất định sẽ tốt hơn."
+      ],
+      "sample": [
+        {
+          "zh": "我参加过演讲比赛。我觉得比赛最重要的不是输赢，而是努力和坚持。",
+          "pinyin": "Wǒ cānjiā guo yǎnjiǎng bǐsài. Wǒ juéde bǐsài zuì zhòngyào de bú shì shūyíng, ér shì nǔlì hé jiānchí.",
+          "vi": "Tôi từng tham gia cuộc thi hùng biện. Tôi thấy điều quan trọng nhất của cuộc thi không phải thắng thua mà là nỗ lực và kiên trì."
+        },
+        {
+          "zh": "比赛前我每天认真练习，多读多背，纠正发音，努力做到最好。",
+          "pinyin": "Bǐsài qián wǒ měi tiān rènzhēn liànxí, duō dú duō bèi, jiūzhèng fāyīn, nǔlì zuòdào zuì hǎo.",
+          "vi": "Trước cuộc thi, mỗi ngày tôi luyện tập nghiêm túc, đọc nhiều, học thuộc nhiều, sửa phát âm, cố gắng làm tốt nhất."
+        },
+        {
+          "zh": "我会告诉自己/朋友别难过，只要努力过就是成功，继续加油，下次一定会更好。",
+          "pinyin": "Wǒ huì gàosu zìjǐ / péngyou bié nánguò, zhǐyào nǔlì guo jiù shì chénggōng, jìxù jiāyóu, xià cì yídìng huì gèng hǎo.",
+          "vi": "Tôi sẽ nói với bản thân/bạn bè đừng buồn, chỉ cần đã nỗ lực là thành công rồi, tiếp tục cố lên, lần sau nhất định sẽ tốt hơn."
+        }
+      ]
+    },
+    "write": {
+      "title": "一次难忘的比赛",
+      "prompt": {
+        "zh": "结合你的生活经历，介绍一下你印象最深的一次比赛。以《一次难忘的比赛》为题，写一篇不少于80字的短文。",
+        "vi": "Dựa vào trải nghiệm của bạn, hãy giới thiệu cuộc thi để lại ấn tượng sâu sắc nhất. Viết một đoạn văn không ít hơn 80 chữ với đề «Một cuộc thi khó quên»."
+      },
+      "hint": [
+        "Mở bài: nêu rõ cuộc thi để lại ấn tượng sâu nhất là cuộc thi nào.",
+        "Thân bài: viết về việc chuẩn bị trước thi, diễn biến cuộc thi, màn thể hiện của bản thân.",
+        "Kết bài: viết thu hoạch và cảm nhận, nêu rõ kiên trì và nỗ lực là quan trọng nhất."
+      ],
+      "sample": [
+        {
+          "zh": "我最难忘的是一次汉语演讲比赛。",
+          "pinyin": "Wǒ zuì nánwàng de shì yí cì Hànyǔ yǎnjiǎng bǐsài.",
+          "vi": "Cuộc thi khiến tôi khó quên nhất là một cuộc thi hùng biện tiếng Trung."
+        },
+        {
+          "zh": "比赛前，我每天认真练习，认真记好要说的内容，努力把音发准。",
+          "pinyin": "Bǐsài qián, wǒ měi tiān rènzhēn liànxí, rènzhēn jìhǎo yào shuō de nèiróng, nǔlì bǎ yīn fāzhǔn.",
+          "vi": "Trước cuộc thi, mỗi ngày tôi luyện tập nghiêm túc, ghi nhớ kỹ nội dung cần nói, cố gắng phát âm chuẩn."
+        },
+        {
+          "zh": "比赛那天，我有点儿紧张，但我勇敢地走上台，顺利完成了演讲。虽然没有得奖，可我的汉语水平提高了很多。",
+          "pinyin": "Bǐsài nà tiān, wǒ yǒudiǎnr jǐnzhāng, dàn wǒ yǒnggǎn de zǒushàng tái, shùnlì wánchéng le yǎnjiǎng. Suīrán méiyǒu dé jiǎng, kě wǒ de Hànyǔ shuǐpíng tígāo le hěn duō.",
+          "vi": "Hôm thi, tôi hơi căng thẳng nhưng vẫn dũng cảm bước lên sân khấu và hoàn thành bài nói suôn sẻ. Dù không đoạt giải, trình độ tiếng Trung của tôi đã tiến bộ rất nhiều."
+        },
+        {
+          "zh": "这次比赛让我变得更自信，也让我明白：只要努力坚持，就是成功。",
+          "pinyin": "Zhè cì bǐsài ràng wǒ biàn de gèng zìxìn, yě ràng wǒ míngbai: zhǐyào nǔlì jiānchí, jiù shì chénggōng.",
+          "vi": "Cuộc thi này khiến tôi tự tin hơn, cũng khiến tôi hiểu ra rằng: chỉ cần nỗ lực kiên trì thì đó chính là thành công."
+        }
+      ]
+    }
+  },
+  "L10": {
+    "speak": {
+      "intro": {
+        "zh": [
+          "每个人对幸福的理解都不一样。有人觉得赚很多钱就是幸福，有人认为和家人在一起最幸福，还有人觉得做自己喜欢的事、身体健康才是幸福。",
+          "结合课文内容和自己的生活经历，说一说："
+        ],
+        "vi": "Mỗi người hiểu về hạnh phúc một khác. Có người cho rằng kiếm được nhiều tiền là hạnh phúc, có người thấy ở bên gia đình là hạnh phúc nhất, có người thấy làm việc mình thích, cơ thể khỏe mạnh mới là hạnh phúc. Hãy kết hợp bài khóa và trải nghiệm của bạn để nói."
+      },
+      "prompt": [
+        {
+          "zh": "你觉得“有钱”和“幸福”是什么关系？你同意“有钱不一定幸福，但没有钱很难幸福”这个说法吗？",
+          "vi": "Bạn thấy “có tiền” và “hạnh phúc” có quan hệ thế nào? Bạn có đồng ý với cách nói “có tiền chưa chắc hạnh phúc, nhưng không có tiền thì khó hạnh phúc” không?"
+        },
+        {
+          "zh": "请分享一件让你感到幸福的小事，并具体说一说你当时的感受。",
+          "vi": "Hãy chia sẻ một việc nhỏ khiến bạn cảm thấy hạnh phúc và nói cụ thể cảm nhận của bạn lúc đó."
+        },
+        {
+          "zh": "如果你发现你的朋友总是羡慕别人的生活，你会怎么帮助他？",
+          "vi": "Nếu bạn phát hiện bạn mình luôn ghen tị với cuộc sống của người khác, bạn sẽ giúp bạn ấy thế nào?"
+        }
+      ],
+      "hint": [
+        "Nói rõ “tiền” giải quyết được một số vấn đề (như cuộc sống cơ bản) nhưng nhiều thứ (như thời gian, tình cảm) tiền không mua được. Dẫn quan điểm trong bài khóa và nêu lý do mình đồng ý hoặc đồng ý một phần.",
+        "Chọn một tình huống đời sống cụ thể để miêu tả chi tiết, chú trọng cảm nhận và chi tiết lúc đó.",
+        "Có thể khuyên bạn nhìn nhiều hơn những thứ mình đã có (như sức khỏe, gia đình)."
+      ],
+      "sample": [
+        {
+          "zh": "钱确实重要，生活的方方面面都需要钱。但幸福不只是有钱，比如和家人在一起的时间、自己的好心情，这些是钱买不到的。我觉得，有足够的钱保证生活，同时用心感受爱和快乐，这样最幸福。",
+          "pinyin": "Qián quèshí zhòngyào, shēnghuó de fāngfāngmiànmiàn dōu xūyào qián. Dàn xìngfú bù zhǐshì yǒu qián, bǐrú hé jiārén zài yìqǐ de shíjiān, zìjǐ de hǎo xīnqíng, zhèxiē shì qián mǎi bu dào de. Wǒ juéde, yǒu zúgòu de qián bǎozhèng shēnghuó, tóngshí yòngxīn gǎnshòu ài hé kuàilè, zhèyàng zuì xìngfú.",
+          "vi": "Tiền quả thật quan trọng, mọi mặt của cuộc sống đều cần tiền. Nhưng hạnh phúc không chỉ là có tiền, ví dụ thời gian bên gia đình, tâm trạng tốt của bản thân, những thứ này tiền không mua được. Tôi thấy có đủ tiền để đảm bảo cuộc sống, đồng thời dụng tâm cảm nhận yêu thương và niềm vui, như vậy là hạnh phúc nhất."
+        },
+        {
+          "zh": "让我感到幸福的事往往很简单。比如上周有一天我特别累，下班回家，妈妈已经准备好了晚饭。我们一起坐在窗边，吃着饭，随便聊聊天儿。那一刻，什么烦恼都没有了。",
+          "pinyin": "Ràng wǒ gǎndào xìngfú de shì wǎngwǎng hěn jiǎndān. Bǐrú shàng zhōu yǒu yì tiān wǒ tèbié lèi, xiàbān huí jiā, māma yǐjīng zhǔnbèi hǎo le wǎnfàn. Wǒmen yìqǐ zuò zài chuāngbiān, chī zhe fàn, suíbiàn liáoliao tiānr. Nà yí kè, shénme fánnǎo dōu méiyǒu le.",
+          "vi": "Những việc khiến tôi hạnh phúc thường rất đơn giản. Ví dụ tuần trước có hôm tôi rất mệt, tan làm về nhà thì mẹ đã chuẩn bị xong bữa tối. Chúng tôi cùng ngồi bên cửa sổ, vừa ăn cơm vừa trò chuyện bâng quơ. Khoảnh khắc đó, mọi phiền muộn đều tan biến."
+        },
+        {
+          "zh": "我会对他说：“不用羡慕别人，说不定别人还在羡慕你呢。你看，你有一个健康的身体，有工作，还有关心你的朋友，这已经很好了。”",
+          "pinyin": "Wǒ huì duì tā shuō: “Bú yòng xiànmù biérén, shuōbudìng biérén hái zài xiànmù nǐ ne. Nǐ kàn, nǐ yǒu yí gè jiànkāng de shēntǐ, yǒu gōngzuò, hái yǒu guānxīn nǐ de péngyou, zhè yǐjīng hěn hǎo le.”",
+          "vi": "Tôi sẽ nói với bạn ấy: “Không cần ghen tị với người khác, biết đâu người ta còn đang ghen tị với bạn đấy. Bạn xem, bạn có cơ thể khỏe mạnh, có việc làm, lại có bạn bè quan tâm, thế đã rất tốt rồi.”"
+        }
+      ]
+    },
+    "write": {
+      "title": "我眼中的幸福",
+      "prompt": {
+        "zh": "每个人都有自己的“幸福标准”。结合你的生活经历，谈谈你对幸福的理解。以《我眼中的幸福》为题，写一篇不少于80字的短文。",
+        "vi": "Mỗi người đều có “tiêu chuẩn hạnh phúc” của riêng mình. Dựa vào trải nghiệm sống, hãy nói về cách hiểu của bạn về hạnh phúc. Viết một đoạn văn không ít hơn 80 chữ với đề «Hạnh phúc trong mắt tôi»."
+      },
+      "hint": [
+        "Mở bài: nói cách hiểu của bạn về hạnh phúc.",
+        "Thân bài: viết 1–2 ví dụ cụ thể khiến bạn cảm thấy hạnh phúc, có thể đến từ gia đình, bạn bè, sở thích hoặc cuộc sống thường ngày.",
+        "Kết bài: tổng kết cảm nhận: hạnh phúc có thể rất giản đơn, cần chúng ta tự phát hiện."
+      ],
+      "sample": [
+        {
+          "zh": "我觉得，幸福没有统一的标准。对我来说，幸福常常来自生活里的小事。",
+          "pinyin": "Wǒ juéde, xìngfú méiyǒu tǒngyī de biāozhǔn. Duì wǒ lái shuō, xìngfú chángcháng láizì shēnghuó lǐ de xiǎoshì.",
+          "vi": "Tôi thấy hạnh phúc không có tiêu chuẩn thống nhất. Với tôi, hạnh phúc thường đến từ những việc nhỏ trong cuộc sống."
+        },
+        {
+          "zh": "幸福是周末不用早起床，可以听喜欢的音乐。幸福也是和朋友一起去逛街，一边散步一边聊天儿。这些小事都让我很开心。",
+          "pinyin": "Xìngfú shì zhōumò bú yòng zǎo qǐchuáng, kěyǐ tīng xǐhuan de yīnyuè. Xìngfú yě shì hé péngyou yìqǐ qù guàngjiē, yìbiān sànbù yìbiān liáotiānr. Zhèxiē xiǎoshì dōu ràng wǒ hěn kāixīn.",
+          "vi": "Hạnh phúc là cuối tuần không phải dậy sớm, được nghe nhạc mình thích. Hạnh phúc cũng là cùng bạn bè đi dạo phố, vừa đi bộ vừa trò chuyện. Những việc nhỏ này đều khiến tôi rất vui."
+        },
+        {
+          "zh": "我没有很多钱，但是我有健康的身体、爱我的家人，也有时间做自己喜欢的事。这样的生活我很满意。",
+          "pinyin": "Wǒ méiyǒu hěn duō qián, dànshì wǒ yǒu jiànkāng de shēntǐ, ài wǒ de jiārén, yě yǒu shíjiān zuò zìjǐ xǐhuan de shì. Zhèyàng de shēnghuó wǒ hěn mǎnyì.",
+          "vi": "Tôi không có nhiều tiền, nhưng tôi có cơ thể khỏe mạnh, người nhà yêu thương tôi, và cũng có thời gian làm việc mình thích. Cuộc sống như vậy tôi rất hài lòng."
+        },
+        {
+          "zh": "其实，只要用心感受，你就能发现自己身边的幸福。",
+          "pinyin": "Qíshí, zhǐyào yòngxīn gǎnshòu, nǐ jiù néng fāxiàn zìjǐ shēnbiān de xìngfú.",
+          "vi": "Thật ra, chỉ cần dụng tâm cảm nhận, bạn sẽ phát hiện ra hạnh phúc ngay bên mình."
+        }
+      ]
+    }
+  }
+}

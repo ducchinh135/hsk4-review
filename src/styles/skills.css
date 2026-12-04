@@ -80,3 +80,13 @@
 
 .lp-tip{ max-width:72ch; margin:0 auto; }
 .rd-word:hover,.rd-sent:hover,.order-tile:hover{ border-color:var(--accent); }
+
+/* Nói & Viết (HSK 3.0) */
+.sp-task{margin-top:16px;}
+.sp-task h3{margin:0 0 8px;}
+.sp-intro p{margin:2px 0;}
+.sp-prompt{margin:10px 0 14px; padding-left:22px; display:grid; gap:8px;}
+.sp-title{margin:8px 0 12px; font-weight:700;}
+.sp-answer{margin-top:14px; display:grid; gap:6px;}
+.sp-hint{margin:0; padding-left:22px;}
+.sp-toggle{display:inline-flex; align-items:center; gap:6px; font-size:14px; cursor:pointer;}

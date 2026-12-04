@@ -174,3 +174,7 @@ kbd{font:inherit; font-size:11px; border:1px solid currentColor; border-radius:4
 .item-card.mistake{cursor:default;}
 .mistake-link{text-decoration:none; color:inherit;}
 .mistake-link:hover .item-title{color:var(--accent);}
+
+.badge-v3{display:inline-block; font-size:11px; font-weight:700; line-height:1; padding:3px 6px; border-radius:var(--r-sm, 6px); background:var(--accent-wash); color:var(--accent); letter-spacing:.02em;}
+.word-card .badge-v3{position:absolute; top:10px; right:30px;}
+.wd-head .badge-v3,.detail-title .badge-v3,.item-title .badge-v3{margin-left:8px; vertical-align:middle;}

@@ -1,3 +1,4 @@
+import { isV3 } from '../lessons.js';
 import { Link } from '../router.jsx';
 
 const MARKS = [
@@ -15,6 +16,7 @@ export default function WordDetail({ word, mark, onMark, speech, pageLink = fals
     <div className="word-detail-box">
       <div className="wd-head">
         <div className="wd-hanzi">{hanzi}</div>
+        {isV3(hanzi) && <span className="badge-v3">3.0</span>}
         {speech.supported && (
           <button type="button" className={'speak-btn mini' + speaking(id)} aria-label={'Nghe ' + hanzi} onClick={() => speech.speak(hanzi, id)}>
             🔊

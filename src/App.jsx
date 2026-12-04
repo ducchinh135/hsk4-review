@@ -31,6 +31,7 @@ import ReadingPracticePage from './pages/ReadingPracticePage.jsx';
 import ReadingTipsPage from './pages/ReadingTipsPage.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
 import BadgesPage from './pages/BadgesPage.jsx';
+import SpeakingPage from './pages/SpeakingPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 import TreePage from './pages/TreePage.jsx';
 import MistakesPage from './pages/MistakesPage.jsx';
@@ -52,6 +53,7 @@ function Page({ route, viewVersion, onLogin }) {
   if (route.page === 'tree') return <TreePage />;
   if (route.page === 'mistakes') return <MistakesPage />;
   if (route.page === 'mistakes-vocab') return <ExercisePage key={'review:' + viewVersion} type="meaning" review />;
+  if (route.page === 'speaking') return <SpeakingPage />;
   if (route.page === 'badges') return <BadgesPage />;
   if (route.page === 'settings') return <SettingsPage onLogin={onLogin} />;
   if (route.page === 'exam') return <ExamHubPage key={viewVersion} />;
@@ -112,7 +114,7 @@ function Shell() {
       <div className="app-main">
         {shell && <TopBar account={account} onLogin={login} />}
         <div className="content">
-          {['games', 'exam', 'dashboard', 'tree', 'badges', 'settings', 'mistakes', 'search'].includes(section) ? null : section === 'grammar' ? (
+          {['games', 'exam', 'dashboard', 'tree', 'badges', 'settings', 'mistakes', 'search', 'speaking'].includes(section) ? null : section === 'grammar' ? (
             <GrammarNav page={route.page} />
           ) : section === 'compare' ? (
             <CompareNav page={route.page} />

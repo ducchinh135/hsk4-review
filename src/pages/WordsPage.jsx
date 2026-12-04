@@ -4,7 +4,7 @@ import Sheet from '../components/Sheet.jsx';
 import WordDetail from '../components/WordDetail.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { useMedia } from '../hooks/useMedia.js';
-import { LESSON_LABELS } from '../lessons.js';
+import { LESSON_LABELS, isV3 } from '../lessons.js';
 import { Link } from '../router.jsx';
 import { matchesWord } from '../search.js';
 
@@ -68,6 +68,7 @@ export default function WordsPage() {
               return (
                 <button key={w[0]} type="button" className={'word-card' + (current && current[0] === w[0] ? ' selected' : '')} onClick={() => setPicked(w[0])} aria-pressed={current && current[0] === w[0]}>
                   <span className={'dot' + (m ? ' dot-' + m : '')} aria-label={m === 'k' ? 'Đã thuộc' : m === 'r' ? 'Cần ôn' : 'Chưa học'} />
+                  {isV3(w[0]) && <span className="badge-v3">3.0</span>}
                   <span className="wc-hanzi">{w[0]}</span>
                   <span className="wc-pinyin">{w[1]}</span>
                   <span className="wc-meaning">{w[2]}</span>
