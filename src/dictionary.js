@@ -96,11 +96,13 @@ const matchesAny = (texts, q) => texts.some((t) => t && foldText(t).includes(q))
 
 // Results for a query, grouped: { words, points, pairs, sentences, total }. A blank query finds nothing.
 export function searchAll(index, query, { limit } = {}) {
-  const raw = String(query ?? '').trim();
-  const q = foldText(raw);
+  let raw = String(query ?? '').trim();
   const empty = { words: [], points: [], pairs: [], sentences: [], total: 0 };
-  if (!raw || !q) return empty;
+  if (!/[\p{L}\p{N}]/u.test(raw)) return empty;
   const han = HAN.test(raw);
+  if (han) raw = raw.replace(/\s+/g, '');
+  const q = foldText(raw);
+  if (!q) return empty;
   const max = (k) => limit ?? LIMITS[k];
   const words = searchWords(index, raw, q, han, max('words'));
   const points = index.points

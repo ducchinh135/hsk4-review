@@ -37,6 +37,11 @@ export function useSearch() {
   return useSyncExternalStore(subscribe, getSearch);
 }
 
+// The URL hash, so a page can follow "#id" links that keep the same path.
+export function useHash() {
+  return useSyncExternalStore(subscribe, () => window.location.hash);
+}
+
 export function Link({ to, onClick, target, ...props }) {
   const click = (e) => {
     onClick?.(e);

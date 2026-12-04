@@ -17,7 +17,11 @@ export default function SearchBox() {
   const load = () => {
     if (loading.current) return;
     loading.current = true;
-    import('../dictionary.js').then((m) => setDict({ index: m.getIndex(), searchAll: m.searchAll }));
+    import('../dictionary.js')
+      .then((m) => setDict({ index: m.getIndex(), searchAll: m.searchAll }))
+      .catch(() => {
+        loading.current = false;
+      });
   };
 
   useEffect(() => {
@@ -52,6 +56,7 @@ export default function SearchBox() {
     navigate(to);
   };
   const onKeyDown = (e) => {
+    if (e.nativeEvent?.isComposing || e.keyCode === 229) return;
     if (e.key === 'Escape') {
       setOpen(false);
       input.current?.blur();

@@ -7,7 +7,7 @@ export const foldText = (s) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/đ/g, 'd')
-    .replace(/\s+/g, '');
+    .replace(/[\s'’]+/g, '');
 
 // True when any of the texts contains the query, folded. An empty query matches everything.
 export function matchesText(texts, query) {

@@ -126,3 +126,11 @@ test('a passage is cut into sentences and a repeated passage shows once', () => 
   assert.deepEqual(wordInfo(big, '经验').exam.map((s) => s.zh), ['他很有经验。']);
   assert.equal(searchAll(big, '努力').sentences.length, 1);
 });
+
+test('searchAll() ignores apostrophes in pinyin, internal spaces in hanzi, and punctuation-only queries', () => {
+  const w = buildIndex({ words: [['答案', "dá'àn", 'đáp án, (kết quả)', '这是答案。', 'Đây là đáp án.']], lessons: {}, points: [], pairs: [], tests: [] });
+  assert.equal(searchAll(w, 'daan').words.length, 1);
+  assert.equal(searchAll(w, "da'an").words.length, 1);
+  assert.equal(searchAll(w, '答 案').words.length, 1);
+  for (const q of [',', '(', '/', ';', '…']) assert.equal(searchAll(w, q).total, 0, q);
+});

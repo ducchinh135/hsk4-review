@@ -35,7 +35,7 @@ import SettingsPage from './pages/SettingsPage.jsx';
 import TreePage from './pages/TreePage.jsx';
 import MistakesPage from './pages/MistakesPage.jsx';
 import WordsPage from './pages/WordsPage.jsx';
-import { useRoute } from './router.jsx';
+import { useHash, useRoute } from './router.jsx';
 import { PAGE_TITLES, isResumable, sectionOf, showsBottomNav, showsShell } from './routes.js';
 const SearchPage = lazy(() => import('./pages/SearchPage.jsx'));
 const WordPage = lazy(() => import('./pages/WordPage.jsx'));
@@ -45,6 +45,7 @@ import { BADGES } from './progress.js';
 // The study pages are remounted (via `key`) when the lesson, filter or account data changes, so
 // their lists and positions are rebuilt.
 function Page({ route, viewVersion, onLogin }) {
+  const hash = useHash();
   if (route.page === 'dashboard') return <DashboardPage key={viewVersion} />;
   if (route.page === 'search') return <SearchPage />;
   if (route.page === 'word') return <WordPage key={route.params.hanzi} hanzi={route.params.hanzi} />;
@@ -76,10 +77,10 @@ function Page({ route, viewVersion, onLogin }) {
   }
   if (route.page === 'reading-review') return <ReadingPracticePage key={`review:${route.params.part}:${viewVersion}`} part={route.params.part} scope="review" />;
   if (route.page === 'reading-hub') return <ReadingHubPage key={route.params.part + ':' + viewVersion} part={route.params.part} />;
-  if (route.page === 'compare') return <ComparePage />;
+  if (route.page === 'compare') return <ComparePage key={hash} />;
   if (route.page === 'compare-practice') return <ComparePracticePage key={'lesson:' + viewVersion} scope="lesson" />;
   if (route.page === 'compare-review') return <ComparePracticePage key={'review:' + viewVersion} scope="review" />;
-  if (route.page === 'grammar') return <GrammarPage />;
+  if (route.page === 'grammar') return <GrammarPage key={hash} />;
   if (route.page === 'grammar-practice') return <GrammarPracticePage key={'lesson:' + viewVersion} scope="lesson" />;
   if (route.page === 'grammar-review') return <GrammarPracticePage key={'review:' + viewVersion} scope="review" />;
   if (route.page === 'words') return <WordsPage key={viewVersion} />;
