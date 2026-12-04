@@ -1,0 +1,18 @@
+# The study-reminder Worker. Deploy: npm run deploy:reminder
+# Secrets (never in git): wrangler secret put VAPID_PRIVATE_KEY -c workers/reminder/wrangler.toml
+#                         wrangler secret put VAPID_SUBJECT -c workers/reminder/wrangler.toml   (e.g. mailto:you@example.com)
+name = "hsk4-reminder"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+# The public key printed by `node scripts/vapid-keys.mjs`; the same value goes in the Pages project's VAPID_PUBLIC_KEY.
+VAPID_PUBLIC_KEY = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hsk4"
+database_id = "f9513e61-36be-491f-9e0e-70ebf9686795"

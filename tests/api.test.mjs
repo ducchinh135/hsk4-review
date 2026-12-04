@@ -233,3 +233,37 @@ test('activity: events spread over many days in one batch are accepted, and the 
   assert.deepEqual(again.data.accepted.sort(), ['d0', 'd1', 'd2'], 'a resent id is kept, not counted twice');
   assert.equal(again.data.total, 150);
 });
+
+const sub = (over = {}) => ({
+  endpoint: 'https://push.example.com/send/' + Math.random().toString(36).slice(2),
+  p256dh: 'B' + 'x'.repeat(86),
+  auth: 'a'.repeat(22),
+  tz: 'Asia/Ho_Chi_Minh',
+  hour: 20,
+  ...over,
+});
+
+test('push: the public key is served, subscribing needs a login and valid data', async () => {
+  const k = await call('GET', '/api/push/key');
+  assert.equal(k.status, 200);
+  assert.match(k.data.key, /^[A-Za-z0-9_-]{80,100}$/);
+  assert.equal((await call('POST', '/api/push/subscribe', { body: sub() })).status, 401);
+  const u = await newUser();
+  assert.equal((await call('POST', '/api/push/subscribe', { cookie: u.cookie, body: sub() })).status, 200);
+  for (const bad of [sub({ endpoint: 'http://push.example.com/x' }), sub({ endpoint: 'nope' }), sub({ p256dh: '' }), sub({ auth: 5 }), sub({ tz: 'Mars/Base' }), sub({ tz: '' }), sub({ hour: 24 }), sub({ hour: -1 }), sub({ hour: 1.5 })]) {
+    assert.equal((await call('POST', '/api/push/subscribe', { cookie: u.cookie, body: bad })).status, 400, JSON.stringify(bad));
+  }
+});
+
+test('push: subscribing again with the same endpoint updates the hour; at most 10 devices; unsubscribe removes', async () => {
+  const u = await newUser();
+  const s = sub();
+  assert.equal((await call('POST', '/api/push/subscribe', { cookie: u.cookie, body: s })).status, 200);
+  assert.equal((await call('POST', '/api/push/subscribe', { cookie: u.cookie, body: { ...s, hour: 7 } })).status, 200);
+  for (let i = 0; i < 9; i++) assert.equal((await call('POST', '/api/push/subscribe', { cookie: u.cookie, body: sub() })).status, 200);
+  assert.equal((await call('POST', '/api/push/subscribe', { cookie: u.cookie, body: sub() })).status, 429, 'the 11th device');
+  assert.equal((await call('POST', '/api/push/subscribe', { cookie: u.cookie, body: { ...s, hour: 8 } })).status, 200, 'an existing device can still change its hour');
+  assert.equal((await call('POST', '/api/push/unsubscribe', { cookie: u.cookie, body: { endpoint: s.endpoint } })).status, 200);
+  assert.equal((await call('POST', '/api/push/unsubscribe', { body: { endpoint: s.endpoint } })).status, 401);
+  assert.equal((await call('POST', '/api/push/unsubscribe', { cookie: u.cookie, body: {} })).status, 400);
+});

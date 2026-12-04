@@ -1,0 +1,16 @@
+{
+  "name": "HSK4 – Ôn thi tiếng Trung",
+  "short_name": "HSK4",
+  "description": "Ôn từ vựng, ngữ pháp và luyện đề HSK4 mỗi ngày.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF6EE",
+  "theme_color": "#A8201A",
+  "lang": "vi",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

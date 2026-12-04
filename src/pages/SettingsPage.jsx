@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ReminderBox from '../components/ReminderBox.jsx';
 import { GoalChoices } from '../components/ProgressBits.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { studyDay } from '../day.js';
@@ -33,6 +34,7 @@ export default function SettingsPage({ onLogin }) {
         </label>
         {left !== null && <p className="muted">{left > 0 ? `Còn ${left} ngày nữa.` : left === 0 ? 'Hôm nay là ngày thi. Chúc bạn may mắn!' : 'Ngày thi đã qua.'}</p>}
       </section>
+      <ReminderBox user={account.user} onLogin={onLogin} />
       <section className="card settings-box">
         <h2>Âm thanh</h2>
         <label className="settings-row">

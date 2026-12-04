@@ -283,3 +283,23 @@ plus the API from wrangler alone.
 6. Redeploy once (`npm run deploy`) so the secrets take effect.
 
 Registration is closed unless `INVITE_CODE` is set.
+
+## Study reminders (Web Push)
+
+The app is installable (manifest + icons) and can remind learners to study. Reminders are a separate
+Worker, `workers/reminder/`, that runs every hour and sends at most one push a day to each device whose
+local hour is its reminder hour, only when today's XP goal is not reached yet.
+
+1. Make a VAPID key pair: `npm run vapid` (prints `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`).
+2. Pages project: set the public key (`npx wrangler pages secret put VAPID_PUBLIC_KEY --project-name hsk4-review`)
+   and redeploy. Without it the Settings page hides the reminder switch (`GET /api/push/key` answers 503).
+3. Reminder Worker: paste the public key into `[vars]` of `workers/reminder/wrangler.toml`, then
+   `npx wrangler secret put VAPID_PRIVATE_KEY -c workers/reminder/wrangler.toml` and
+   `npx wrangler secret put VAPID_SUBJECT -c workers/reminder/wrangler.toml` (e.g. `mailto:you@example.com`),
+   then `npm run deploy:reminder`. Run `npx wrangler d1 migrations apply hsk4 --remote` first (`push_subs`).
+4. Never commit the private key. `.dev.vars` is git-ignored.
+
+iPhone: web push only works for a site added to the Home Screen (iOS 16.4+). Open the site in Safari,
+Share > Add to Home Screen, open it from the new icon, then turn on "Nhắc học" in Settings.
+Try it locally: `npx wrangler dev -c workers/reminder/wrangler.toml --test-scheduled`, then
+`curl "http://localhost:8787/__scheduled?cron=0+*+*+*+*"` at a time when a subscription's hour matches.

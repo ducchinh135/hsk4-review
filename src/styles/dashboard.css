@@ -98,5 +98,11 @@
 .settings-box h2{margin:0; font-size:18px;}
 .settings-box p{margin:0;}
 .settings-row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
-.settings-row input[type=date]{font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink);}
+.settings-row input[type=date],.settings-row select{font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink);}
 .settings-row input[type=checkbox]{width:22px; height:22px; accent-color:var(--accent);}
+
+/* settings: reminder */
+.install-guide{margin-top:10px; font-size:14px;}
+.install-guide summary{cursor:pointer; font-weight:700; color:var(--accent);}
+.install-guide p{margin:8px 0 0; color:var(--ink-2);}
+.settings-error{color:var(--bad); font-size:14px; margin:8px 0 0;}
