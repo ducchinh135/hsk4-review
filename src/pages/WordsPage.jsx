@@ -32,7 +32,7 @@ export default function WordsPage() {
   );
   const current = lessonWords.find((w) => w[0] === picked) || (wide ? shown[0] : null);
   const detail = current && (
-    <WordDetail word={current} mark={getMark(current[0])} onMark={(s) => marks.toggleMark(current[0], s)} speech={speech} />
+    <WordDetail word={current} mark={getMark(current[0])} onMark={(s) => marks.toggleMark(current[0], s)} speech={speech} pageLink />
   );
 
   return (

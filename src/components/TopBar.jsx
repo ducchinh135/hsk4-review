@@ -1,6 +1,7 @@
 import { Link } from '../router.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import AccountBlock from './AccountBlock.jsx';
+import SearchBox from './SearchBox.jsx';
 import { XpRing } from './ProgressBits.jsx';
 
 // Sticky bar above the content: the logo on phones; the streak, today's XP ring and the account on the right.
@@ -13,6 +14,7 @@ export default function TopBar({ account, onLogin }) {
         <span className="brand-mark han" aria-hidden="true">汉</span>
         <span className="brand-text">HSK4</span>
       </Link>
+      <SearchBox />
       <div className="topbar-right">
         <Link to="/dashboard" className={'topbar-streak' + (streak.studiedToday ? ' on' : '')} title={streak.studiedToday ? `Chuỗi ${streak.streak} ngày` : 'Học hôm nay để giữ chuỗi'}>
           <span aria-hidden="true">🔥</span> {streak.streak}

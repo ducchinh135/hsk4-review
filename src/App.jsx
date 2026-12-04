@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import AuthModal from './components/AuthModal.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import Celebration from './components/Celebration.jsx';
@@ -37,6 +37,8 @@ import MistakesPage from './pages/MistakesPage.jsx';
 import WordsPage from './pages/WordsPage.jsx';
 import { useRoute } from './router.jsx';
 import { PAGE_TITLES, isResumable, sectionOf, showsBottomNav, showsShell } from './routes.js';
+const SearchPage = lazy(() => import('./pages/SearchPage.jsx'));
+const WordPage = lazy(() => import('./pages/WordPage.jsx'));
 import { saveLastPage } from './dashboard.js';
 import { BADGES } from './progress.js';
 
@@ -44,6 +46,8 @@ import { BADGES } from './progress.js';
 // their lists and positions are rebuilt.
 function Page({ route, viewVersion, onLogin }) {
   if (route.page === 'dashboard') return <DashboardPage key={viewVersion} />;
+  if (route.page === 'search') return <SearchPage />;
+  if (route.page === 'word') return <WordPage key={route.params.hanzi} hanzi={route.params.hanzi} />;
   if (route.page === 'tree') return <TreePage />;
   if (route.page === 'mistakes') return <MistakesPage />;
   if (route.page === 'mistakes-vocab') return <ExercisePage key={'review:' + viewVersion} type="meaning" review />;
@@ -107,7 +111,7 @@ function Shell() {
       <div className="app-main">
         {shell && <TopBar account={account} onLogin={login} />}
         <div className="content">
-          {['games', 'exam', 'dashboard', 'tree', 'badges', 'settings', 'mistakes'].includes(section) ? null : section === 'grammar' ? (
+          {['games', 'exam', 'dashboard', 'tree', 'badges', 'settings', 'mistakes', 'search'].includes(section) ? null : section === 'grammar' ? (
             <GrammarNav page={route.page} />
           ) : section === 'compare' ? (
             <CompareNav page={route.page} />
@@ -119,7 +123,9 @@ function Shell() {
             <NavBar page={route.page} />
           )}
           <main>
-            <Page route={route} viewVersion={viewVersion} onLogin={login} />
+            <Suspense fallback={null}>
+              <Page route={route} viewVersion={viewVersion} onLogin={login} />
+            </Suspense>
           </main>
         </div>
       </div>

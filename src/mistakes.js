@@ -63,7 +63,7 @@ export function mistakesOf(allMarks, attempts = []) {
     let kind = null;
     if (!key.includes(':')) {
       const w = WORD_BY_HANZI[key];
-      if (w) [kind, item] = ['vocab', { key, title: w[0], sub: `${w[1]} · ${w[2]}`, link: '/vocab/words' }];
+      if (w) [kind, item] = ['vocab', { key, title: w[0], sub: `${w[1]} · ${w[2]}`, link: '/word/' + encodeURIComponent(w[0]) }];
     } else if (p === 'g:') {
       const pt = POINT_BY_ID[key.slice(2)];
       if (pt) [kind, item] = ['grammar', { key, title: pt.title, sub: pt.pattern, link: '/grammar#' + pt.id }];

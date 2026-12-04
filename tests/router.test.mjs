@@ -270,3 +270,22 @@ test('the mistakes notebook: /mistakes and its vocabulary run, a bottom-bar tab,
   assert.equal(bottomTabOf('mistakes'), 'mistakes');
   assert.ok(PAGE_TITLES.mistakes && PAGE_TITLES['mistakes-vocab']);
 });
+
+test('matchRoute() maps /search and /word/<hanzi>', () => {
+  assert.deepEqual(matchRoute('/search'), { page: 'search', params: {}, path: '/search' });
+  assert.deepEqual(matchRoute('/search/'), { page: 'search', params: {}, path: '/search' });
+  assert.deepEqual(matchRoute('/search/x'), { page: 'search', params: {}, path: '/search' });
+  assert.deepEqual(matchRoute('/word/' + encodeURIComponent('经验')), { page: 'word', params: { hanzi: '经验' }, path: '/word/' + encodeURIComponent('经验') });
+  assert.deepEqual(matchRoute('/word/%E7%BB%8F%E9%AA%8C/extra'), { page: 'search', params: {}, path: '/search' });
+  assert.deepEqual(matchRoute('/word'), { page: 'search', params: {}, path: '/search' });
+  assert.deepEqual(matchRoute('/word/%E0%A4%A'), { page: 'search', params: {}, path: '/search' });
+});
+
+test('search and word are their own section, titled, and not offered as "Tiếp tục"', () => {
+  for (const p of ['search', 'word']) {
+    assert.equal(sectionOf(p), 'search');
+    assert.ok(PAGE_TITLES[p]);
+    assert.equal(isResumable(p), false);
+    assert.equal(bottomTabOf(p), 'learn');
+  }
+});

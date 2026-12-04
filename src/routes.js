@@ -42,7 +42,7 @@ export const showsBottomNav = (page) => page !== 'game-meteor' && page !== 'exam
 // The real exam room takes the whole screen: no sidebar or top bar to tap out of a timed run.
 export const showsShell = (page) => page !== 'exam-real';
 // Pages worth offering as "Tiếp tục" on the dashboard.
-export const isResumable = (page) => page !== 'dashboard' && !SINGLE.includes(page);
+export const isResumable = (page) => page !== 'dashboard' && !SINGLE.includes(page) && page !== 'search' && page !== 'word';
 
 // Tabs inside the vocabulary section.
 export const PAGES = [
@@ -67,6 +67,8 @@ export const PAGE_TITLES = {
   dashboard: 'Tổng quan',
   mistakes: 'Sổ lỗi sai',
   'mistakes-vocab': 'Ôn từ cần ôn',
+  search: 'Tra từ',
+  word: 'Từ vựng',
   tree: 'Cây chữ Hán',
   badges: 'Huy hiệu',
   settings: 'Cài đặt',
@@ -99,7 +101,7 @@ export const PAGE_TITLES = {
 };
 
 export const sectionOf = (page) =>
-  page === 'dashboard' || SINGLE.includes(page) ? page : page.startsWith('mistakes') ? 'mistakes' : page.startsWith('game') ? 'games' : page.startsWith('exam') ? 'exam' : page.startsWith('reading') ? 'reading' : page.startsWith('listening') ? 'listening' : page.startsWith('compare') ? 'compare' : page.startsWith('grammar') ? 'grammar' : 'vocab';
+  page === 'dashboard' || SINGLE.includes(page) ? page : page === 'search' || page === 'word' ? 'search' : page.startsWith('mistakes') ? 'mistakes' : page.startsWith('game') ? 'games' : page.startsWith('exam') ? 'exam' : page.startsWith('reading') ? 'reading' : page.startsWith('listening') ? 'listening' : page.startsWith('compare') ? 'compare' : page.startsWith('grammar') ? 'grammar' : 'vocab';
 
 const EXERCISE_TYPES = QUIZ_TYPES.map(([t]) => t);
 const SIMPLE = ['words', 'review'];
@@ -171,6 +173,17 @@ function matchParts(section, findPart, parts) {
 export function matchRoute(pathname) {
   const parts = String(pathname).split('/').filter(Boolean);
   if (!parts.length || parts[0] === 'dashboard') return { page: 'dashboard', params: {}, path: '/dashboard' };
+  if (parts[0] === 'search') return { page: 'search', params: {}, path: '/search' };
+  if (parts[0] === 'word') {
+    let hanzi = '';
+    try {
+      hanzi = decodeURIComponent(parts[1] || '');
+    } catch {
+      hanzi = '';
+    }
+    if (hanzi && parts.length === 2) return { page: 'word', params: { hanzi }, path: '/word/' + encodeURIComponent(hanzi) };
+    return { page: 'search', params: {}, path: '/search' };
+  }
   if (parts[0] === 'mistakes') return parts[1] === 'vocab' && !parts[2] ? { page: 'mistakes-vocab', params: {}, path: '/mistakes/vocab' } : { page: 'mistakes', params: {}, path: '/mistakes' };
   if (SINGLE.includes(parts[0])) return { page: parts[0], params: {}, path: '/' + parts[0] };
   if (parts[0] === 'listening') return matchParts('listening', partById, parts.slice(1));

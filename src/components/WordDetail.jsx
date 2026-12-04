@@ -1,10 +1,12 @@
+import { Link } from '../router.jsx';
+
 const MARKS = [
   ['k', '✅ Đã thuộc'],
   ['r', '🔁 Cần ôn'],
 ];
 
 // Everything about one word: pinyin, meaning, marks, phrases and example sentences.
-export default function WordDetail({ word, mark, onMark, speech }) {
+export default function WordDetail({ word, mark, onMark, speech, pageLink = false }) {
   const [hanzi, pinyin, meaning, zh, vi, phrases = [], extraSentences = []] = word;
   const id = 'wd-' + hanzi;
   const speaking = (x) => (speech.speakingId === x ? ' speaking' : '');
@@ -21,6 +23,7 @@ export default function WordDetail({ word, mark, onMark, speech }) {
       </div>
       <div className="wd-pinyin">{pinyin}</div>
       <div className="wd-meaning">{meaning}</div>
+      {pageLink && <Link to={'/word/' + encodeURIComponent(hanzi)} className="link-btn">Mở trang từ →</Link>}
       <div className="wd-marks">
         {MARKS.map(([s, label]) => (
           <button key={s} type="button" className={'mark-btn' + (mark === s ? ' active' : '')} data-s={s} onClick={() => onMark(s)}>

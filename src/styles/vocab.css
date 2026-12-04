@@ -63,6 +63,7 @@ kbd{font:inherit; font-size:11px; border:1px solid currentColor; border-radius:4
 .wc-meaning{color:var(--ink-2); font-size:13px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
 .word-detail-box{display:flex; flex-direction:column; gap:6px;}
 .wd-head{display:flex; align-items:center; gap:12px;}
+.wd-head .speak-btn.mini{flex:0 0 auto;}
 .wd-hanzi{font-family:var(--font-han); font-size:52px; font-weight:700; line-height:1.1;}
 .wd-pinyin{color:var(--accent); font-size:19px; font-weight:700;}
 .wd-meaning{font-size:16px; font-weight:600;}

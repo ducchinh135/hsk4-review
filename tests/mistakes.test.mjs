@@ -21,6 +21,7 @@ test('mistakesOf() puts every needs-review mark in its tab, with a summary and a
   assert.deepEqual(MISTAKE_KINDS.map((k) => k.id), ['vocab', 'grammar', 'compare', 'listening', 'reading', 'exam']);
   assert.equal(m.vocab.length, 1);
   assert.equal(m.vocab[0].title, w);
+  assert.equal(m.vocab[0].link, '/word/' + encodeURIComponent(w), 'a word opens its own page');
   assert.equal(m.grammar[0].link, '/grammar#1.1');
   assert.equal(m.compare[0].link, '/compare#' + cid);
   assert.equal(m.listening[0].link, '/listening/p1/review');

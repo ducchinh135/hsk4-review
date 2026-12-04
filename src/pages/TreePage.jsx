@@ -61,6 +61,7 @@ export default function TreePage() {
             </div>
             <div className="wd-pinyin">{w[1]}</div>
             <div className="wd-meaning">{w[2]}</div>
+            <Link to={'/word/' + encodeURIComponent(w[0])} className="link-btn">Mở trang từ →</Link>
           </div>
         ) : (
           <div className="card side-box muted small-text">

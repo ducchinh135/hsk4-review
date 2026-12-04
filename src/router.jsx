@@ -11,6 +11,7 @@ const subscribe = (cb) => {
   };
 };
 const getPath = () => window.location.pathname;
+const getSearch = () => window.location.search;
 
 export function navigate(to, { replace = false } = {}) {
   if (to !== window.location.pathname) {
@@ -29,6 +30,11 @@ export function useRoute() {
     if (route.path !== pathname) navigate(route.path, { replace: true });
   }, [route.path, pathname]);
   return route;
+}
+
+// The query string of the current URL ("?q=…"), kept up to date when only the query changes.
+export function useSearch() {
+  return useSyncExternalStore(subscribe, getSearch);
 }
 
 export function Link({ to, onClick, target, ...props }) {

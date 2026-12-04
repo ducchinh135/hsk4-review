@@ -73,3 +73,52 @@
   .topbar .account .sync-status{display:none;}
 }
 .me-links{margin-bottom:14px;}
+
+/* search box in the top bar */
+.searchbox{position:relative; flex:1 1 auto; max-width:440px; min-width:0;}
+.searchbox-icon{position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:14px; pointer-events:none; opacity:.6;}
+.searchbox-input{width:100%; box-sizing:border-box; height:38px; padding:0 14px 0 34px; border:1px solid var(--line); border-radius:999px; background:var(--card);
+  font:inherit; font-size:14px; color:var(--ink);}
+.searchbox-input:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent;}
+.searchbox-drop{position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:30; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow-lg); padding:6px; max-height:70vh; overflow:auto;}
+.searchbox-empty{padding:10px 12px; color:var(--ink-2); font-size:14px;}
+.searchbox-row{display:flex; align-items:baseline; gap:10px; width:100%; text-align:left; border:0; background:none; font:inherit; color:var(--ink); padding:8px 10px;
+  border-radius:var(--radius-sm); cursor:pointer;}
+.searchbox-row.active{background:var(--accent-wash);}
+.sb-hanzi{font-size:20px; font-weight:700;}
+.sb-hanzi.small{font-size:16px;}
+.sb-py{color:var(--accent); font-size:13px; white-space:nowrap;}
+.sb-vi{color:var(--ink-2); font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
+.sb-tag{font-size:11px; font-weight:700; color:var(--ink-2); background:var(--subtle); border-radius:999px; padding:2px 8px;}
+.sb-all{font-size:13px; font-weight:600; color:var(--accent);}
+@media (max-width:767px){
+  .topbar{gap:8px;}
+  .topbar-brand .brand-text{display:none;}
+  .topbar-right{gap:8px;}
+  .topbar-streak{padding:4px 6px;}
+}
+
+/* search and word pages */
+.search-page,.word-page{max-width:820px; margin:0 auto;}
+.search-form{display:flex; gap:8px; margin-bottom:16px;}
+.search-input{flex:1; min-width:0; height:44px; padding:0 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); font:inherit; font-size:16px; color:var(--ink);}
+.search-input:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent;}
+.search-group{margin-top:22px;}
+.search-group h2{font-size:15px; margin:0 0 10px; color:var(--ink-2); text-transform:uppercase; letter-spacing:.04em;}
+.search-group .count{font-weight:600; background:var(--subtle); border-radius:999px; padding:1px 8px; margin-left:4px; font-size:12px;}
+.search-words{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+.search-word{display:flex; flex-direction:column; gap:2px; padding:12px; text-decoration:none; color:var(--ink);}
+.search-word:hover,.search-row:hover,.search-sentence:hover{border-color:var(--accent);}
+.sw-hanzi{font-size:26px; font-weight:700;}
+.sw-py{color:var(--accent); font-size:13px;}
+.sw-vi{color:var(--ink-2); font-size:13px;}
+.search-row,.search-sentence{display:flex; flex-direction:column; gap:3px; padding:12px 14px; margin-bottom:8px; text-decoration:none; color:var(--ink);}
+.sr-sub,.sr-src{font-size:13px; color:var(--ink-2);}
+.search-sentence .zh{font-size:17px;}
+.search-sentence .vi{font-size:14px; color:var(--ink-2);}
+.search-sentence mark{background:var(--gold-wash); color:inherit; border-radius:3px; padding:0 1px;}
+.search-none{padding:20px; text-align:center;}
+.word-hero{padding:20px; display:flex; flex-direction:column; align-items:stretch; gap:14px;}
+.word-hero .btn{align-self:flex-start;}
+.back-row{margin:0 0 10px;}
