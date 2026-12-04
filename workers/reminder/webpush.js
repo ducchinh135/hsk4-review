@@ -69,6 +69,7 @@ export async function sendPush(sub, payload, keys, subject) {
     method: 'POST',
     headers: { authorization, 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: '3600', urgency: 'normal' },
     body,
+    signal: AbortSignal.timeout(10_000),
   });
   return res.status;
 }

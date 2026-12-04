@@ -4,7 +4,7 @@ import { streakOf, DEFAULT_GOAL } from '../../src/progress.js';
 import { isDue, localParts, reminderText } from './schedule.js';
 import { sendPush } from './webpush.js';
 
-const HISTORY_DAYS = 60;
+const HISTORY_DAYS = 400;
 
 async function progressOf(db, uid, today) {
   const { results } = await db

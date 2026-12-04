@@ -267,3 +267,17 @@ test('push: subscribing again with the same endpoint updates the hour; at most 1
   assert.equal((await call('POST', '/api/push/unsubscribe', { body: { endpoint: s.endpoint } })).status, 401);
   assert.equal((await call('POST', '/api/push/unsubscribe', { cookie: u.cookie, body: {} })).status, 400);
 });
+
+test('push: a device belongs to one account, and malformed keys or endpoints are refused', async () => {
+  const a = await newUser();
+  const b = await newUser();
+  const shared = sub();
+  const mine = [shared, ...Array.from({ length: 9 }, () => sub())];
+  for (const s of mine) assert.equal((await call('POST', '/api/push/subscribe', { cookie: a.cookie, body: s })).status, 200);
+  assert.equal((await call('POST', '/api/push/subscribe', { cookie: a.cookie, body: sub() })).status, 429, 'A is full');
+  assert.equal((await call('POST', '/api/push/subscribe', { cookie: b.cookie, body: shared })).status, 200, 'B takes over the browser');
+  assert.equal((await call('POST', '/api/push/subscribe', { cookie: a.cookie, body: sub() })).status, 200, 'A lost that device, so has room again');
+  for (const bad of [sub({ endpoint: ['https://x.example/p'] }), sub({ p256dh: 'x'.repeat(60) }), sub({ auth: 'a'.repeat(30) })]) {
+    assert.equal((await call('POST', '/api/push/subscribe', { cookie: b.cookie, body: bad })).status, 400, JSON.stringify(bad).slice(0, 60));
+  }
+});

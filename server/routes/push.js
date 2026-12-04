@@ -3,7 +3,8 @@ import { readJson, requireUser } from '../middleware.js';
 
 const MAX_DEVICES = 10;
 const INVALID = { error: 'Dữ liệu không hợp lệ.' };
-const b64u = (s, min, max) => typeof s === 'string' && s.length >= min && s.length <= max && /^[A-Za-z0-9_-]+$/.test(s);
+// p256dh is 65 bytes and auth 16 bytes, unpadded base64url.
+const b64u = (s, len) => typeof s === 'string' && s.length === len && /^[A-Za-z0-9_-]+$/.test(s);
 
 function validTz(tz) {
   if (typeof tz !== 'string' || !tz || tz.length > 64) return false;
@@ -30,14 +31,17 @@ push.post('/push/subscribe', requireUser, async (c) => {
   const b = await readJson(c);
   let host = '';
   try {
-    const u = new URL(b?.endpoint);
+    if (typeof b?.endpoint !== 'string') throw new Error('endpoint');
+    const u = new URL(b.endpoint);
     host = u.protocol === 'https:' ? u.host : '';
   } catch {
     host = '';
   }
-  if (!b || !host || b.endpoint.length > 600 || !b64u(b.p256dh, 40, 200) || !b64u(b.auth, 10, 60) || !validTz(b.tz) || !Number.isInteger(b.hour) || b.hour < 0 || b.hour > 23) {
+  if (!b || !host || b.endpoint.length > 600 || !b64u(b.p256dh, 87) || !b64u(b.auth, 22) || !validTz(b.tz) || !Number.isInteger(b.hour) || b.hour < 0 || b.hour > 23) {
     return c.json(INVALID, 400);
   }
+  // A browser belongs to one account: signing in as someone else takes the subscription over.
+  await db.prepare('DELETE FROM push_subs WHERE endpoint = ? AND user_id != ?').bind(b.endpoint, uid).run();
   const have = await db.prepare('SELECT 1 AS x FROM push_subs WHERE user_id = ? AND endpoint = ?').bind(uid, b.endpoint).first();
   if (!have) {
     const { n } = await db.prepare('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?').bind(uid).first();

@@ -25,3 +25,8 @@ test('the reminder hours are 0-23 and default to 20:00', () => {
   assert.equal(HOURS.length, 24);
   assert.equal(DEFAULT_HOUR, 20);
 });
+
+test('pushState() treats an iPad (which says Macintosh but has touch) like an iPhone', () => {
+  assert.equal(pushState({ userAgent: MAC, hasPush: false, standalone: false, permission: 'default', maxTouchPoints: 5 }), 'ios-install');
+  assert.equal(pushState({ userAgent: MAC, hasPush: true, standalone: false, permission: 'default', maxTouchPoints: 0 }), 'ready');
+});

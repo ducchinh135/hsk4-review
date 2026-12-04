@@ -1,3 +1,4 @@
+import { unsubscribeThisDevice } from '../push.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { clearActivity, eventsToPush, loadActivity, markSent, mergeServerSummary, mergeServerToday, subscribeActivity, updateActivity } from '../activity.js';
 import { studyDay } from '../day.js';
@@ -185,6 +186,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
         return;
       }
     }
+    await unsubscribeThisDevice(); // while still signed in, so the server row goes too
     try {
       await api('POST', '/api/logout', {});
     } catch {
