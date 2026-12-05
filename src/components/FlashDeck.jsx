@@ -99,22 +99,8 @@ export default function FlashDeck({ words, speech, marks }) {
   return (
     <section className="deck" ref={deckRef} aria-label="Thẻ từ">
       <div className="deck-tools">
-        <div className="deck-seg" role="group" aria-label="Mặt trước">
-          <button type="button" className={'chip' + (prefs.dir === 'zh' ? ' active' : '')} aria-pressed={prefs.dir === 'zh'} onClick={() => setPref('dir', 'zh')}>
-            中 → Việt
-          </button>
-          <button type="button" className={'chip' + (prefs.dir === 'vi' ? ' active' : '')} aria-pressed={prefs.dir === 'vi'} onClick={() => setPref('dir', 'vi')}>
-            Việt → 中
-          </button>
-        </div>
-        <div className="deck-seg" role="group" aria-label="Nội dung thẻ">
-          <button type="button" className={'chip' + (prefs.show === 'word' ? ' active' : '')} aria-pressed={prefs.show === 'word'} onClick={() => setPref('show', 'word')}>
-            Từ
-          </button>
-          <button type="button" className={'chip' + (prefs.show === 'example' ? ' active' : '')} aria-pressed={prefs.show === 'example'} onClick={() => setPref('show', 'example')}>
-            Ví dụ
-          </button>
-        </div>
+        <Seg label="Mặt trước" value={prefs.dir} onChange={(v) => setPref('dir', v)} options={[['zh', 'Chữ Hán'], ['vi', 'Nghĩa Việt']]} />
+        <Seg label="Thẻ hiện" value={prefs.show} onChange={(v) => setPref('show', v)} options={[['word', 'Từ'], ['example', 'Câu ví dụ']]} />
         <button
           type="button"
           className={'chip' + (mixed ? ' active' : '')}
@@ -185,5 +171,21 @@ export default function FlashDeck({ words, speech, marks }) {
         <i style={{ width: ((pos + 1) / n) * 100 + '%' }} />
       </div>
     </section>
+  );
+}
+
+// A labelled choice of one option, drawn as one joined bar ("Mặt trước: [Chữ Hán | Nghĩa Việt]").
+function Seg({ label, value, options, onChange }) {
+  return (
+    <div className="deck-opt">
+      <span className="deck-opt-label">{label}</span>
+      <div className="deck-seg" role="radiogroup" aria-label={label}>
+        {options.map(([v, text]) => (
+          <button key={v} type="button" role="radio" aria-checked={value === v} className={value === v ? 'on' : ''} onClick={() => onChange(v)}>
+            {value === v && <Icon name="check" />} {text}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -214,8 +214,14 @@ kbd{font:inherit; font-size:11px; border:1px solid currentColor; border-radius:4
 .vlesson-h2{font-size:20px; margin:28px 0 12px;}
 
 .deck{display:flex; flex-direction:column; gap:12px;}
-.deck-tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
-.deck-seg{display:inline-flex; gap:4px;}
+.deck-tools{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center;}
+.deck-opt{display:inline-flex; align-items:center; gap:8px;}
+.deck-opt-label{font-size:13px; color:var(--ink-2); min-width:62px;}
+.deck-seg{display:inline-flex; border:2px solid var(--border); border-radius:var(--radius); background:var(--card); overflow:hidden;}
+.deck-seg button{display:inline-flex; align-items:center; gap:4px; border:0; background:none; color:var(--ink-2); font:inherit; font-size:14px; padding:6px 12px; cursor:pointer; white-space:nowrap;}
+.deck-seg button + button{border-left:2px solid var(--border);}
+.deck-seg button:hover{color:var(--ink); background:var(--paper-1);}
+.deck-seg button.on{background:var(--ink); color:var(--paper-0); font-weight:700;}
 .deck-card{position:relative; min-height:260px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:36px 24px 28px; text-align:center; cursor:pointer;
   background:var(--card); border:2px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-lg); user-select:none;}
 .deck-card.back{background:var(--paper-1);}
@@ -273,7 +279,7 @@ a.vmode:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:n
   .vmode-icon{width:34px; height:34px;}
   .vmode-name{font-size:14px;}
   .vmode-status{font-size:12px;}
-  .deck-tools{gap:6px;}
+  .deck-tools{gap:8px 10px;}
   .deck-tools .chip{padding:6px 10px; font-size:13px;}
   .deck-card{min-height:220px;}
   .vlesson-title{font-size:22px;}
