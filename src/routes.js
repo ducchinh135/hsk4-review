@@ -3,6 +3,7 @@ import { partById } from './listening.js';
 import { partById as readingPartById } from './reading.js';
 import { QUIZ_TYPES } from './quiz.js';
 import { testByNo } from './exam.js';
+import { test3ByNo } from './exam3.js';
 
 // Top-level sections shown in the sidebar. Add an entry here (and its pages below) for a new one.
 export const SECTIONS = [
@@ -95,6 +96,8 @@ export const PAGE_TITLES = {
   exam: 'Luyện đề',
   'exam-study': 'Ôn tập đề',
   'exam-real': 'Thi thật',
+  exam3: 'Luyện đề 3.0',
+  'exam3-run': 'Đề HSK 3.0',
   'exam-history': 'Lịch sử làm bài',
   'exam-review': 'Xem lại bài làm',
   games: 'Game phản xạ',
@@ -145,6 +148,13 @@ function matchExam(parts) {
   return { page: 'exam', params: {}, path: '/exam' };
 }
 
+// /exam3 (the ten HSK 3.0 tests) and /exam3/<n> (one test); an unknown number lands on the list.
+function matchExam3(parts) {
+  const [n, ...rest] = parts;
+  if (n && /^\d+$/.test(n) && test3ByNo(n) && !rest.length) return { page: 'exam3-run', params: { test: Number(n) }, path: `/exam3/${Number(n)}` };
+  return { page: 'exam3', params: {}, path: '/exam3' };
+}
+
 function matchGames(parts) {
   const [a, b, ...rest] = parts;
   if (a === 'type' && (b === 'meaning' || b === 'pinyin') && !rest.length) return { page: 'game-type', params: { mode: b }, path: '/games/type/' + b };
@@ -192,6 +202,7 @@ export function matchRoute(pathname) {
   if (parts[0] === 'listening') return matchParts('listening', partById, parts.slice(1));
   if (parts[0] === 'reading') return matchParts('reading', readingPartById, parts.slice(1));
   if (parts[0] === 'exam') return matchExam(parts.slice(1));
+  if (parts[0] === 'exam3') return matchExam3(parts.slice(1));
   if (parts[0] === 'games') return matchGames(parts.slice(1));
   if (parts[0] === 'compare') return matchCompare(parts.slice(1));
   if (parts[0] === 'grammar') return matchGrammar(parts.slice(1));

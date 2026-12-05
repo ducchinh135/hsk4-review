@@ -98,9 +98,14 @@ export default function ExamHubPage() {
             </button>
           ))}
         </div>
-        <Link to="/exam/history" className="btn secondary small">
-          🕘 Lịch sử làm bài
-        </Link>
+        <div className="filter-chips">
+          <Link to="/exam3" className="btn small">
+            🆕 Đề HSK 3.0 (10 đề)
+          </Link>
+          <Link to="/exam/history" className="btn secondary small">
+            🕘 Lịch sử làm bài
+          </Link>
+        </div>
       </div>
       {!order.length && <div className="empty-note">Bạn đã làm hết các đề ở mục này. 🎉</div>}
       <div className="cover-grid">

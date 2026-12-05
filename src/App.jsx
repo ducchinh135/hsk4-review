@@ -17,6 +17,8 @@ import ComparePracticePage from './pages/ComparePracticePage.jsx';
 import ExamHubPage from './pages/ExamHubPage.jsx';
 import ExamHistoryPage from './pages/ExamHistoryPage.jsx';
 import ExamRunPage from './pages/ExamRunPage.jsx';
+import Exam3HubPage from './pages/Exam3HubPage.jsx';
+import Exam3RunPage from './pages/Exam3RunPage.jsx';
 import GamesHubPage from './pages/GamesHubPage.jsx';
 import MeteorGamePage from './pages/MeteorGamePage.jsx';
 import TypeGamePage from './pages/TypeGamePage.jsx';
@@ -57,6 +59,8 @@ function Page({ route, viewVersion, onLogin }) {
   if (route.page === 'badges') return <BadgesPage />;
   if (route.page === 'settings') return <SettingsPage onLogin={onLogin} />;
   if (route.page === 'exam') return <ExamHubPage key={viewVersion} />;
+  if (route.page === 'exam3') return <Exam3HubPage key={viewVersion} />;
+  if (route.page === 'exam3-run') return <Exam3RunPage key={'e3:' + route.params.test + ':' + viewVersion} test={route.params.test} />;
   if (route.page === 'exam-history') return <ExamHistoryPage key={viewVersion} />;
   if (route.page === 'exam-review') return <ExamRunPage key={'review:' + route.params.id} attemptId={route.params.id} />;
   if (route.page === 'exam-study' || route.page === 'exam-real') {
