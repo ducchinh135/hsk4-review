@@ -81,9 +81,11 @@ has a client-made id, so devices add up and resends count once) and settings syn
 | Path | Page |
 |---|---|
 | `/`, `/dashboard` | Tổng quan: continue where you left off, the word of the day, progress numbers (known words, needs review, latest real exam out of 300) and a shortcut to every section |
+| `/vocab` | Từ vựng: the 20 lessons, one row each (title, words, known words as a bar, words to review) and "Học tiếp" for the lesson studied last |
+| `/vocab/L<n>` | One lesson (it becomes the lesson the pages below work on): flip cards of its words (中 → Việt or Việt → 中, the word or its example, Xáo trộn, Tự động; Space flips, ← → move; Cần ôn / Đã thuộc), "Chọn chế độ học" with the last run of each exercise type, and the word list |
 | `/words` | Vocabulary of the chosen lesson as a grid of cards with search (hanzi, pinyin without tones, meaning) and a status filter; the picked word's phrases, examples and marks show beside it (a bottom sheet on phones) |
 | `/review` | A flashcard session of 20 cards from the lesson (needs review + new, needs review only, or the whole lesson), each flipped and graded Quên / Khó / Nhớ (keys Space, 1, 2, 3), then a summary |
-| `/practice` | Pick an exercise type; `/practice/meaning`, `/hanzi`, `/listen`, `/pinyin`, `/fill` run one |
+| `/practice` | Pick an exercise type; `/practice/meaning`, `/hanzi`, `/pick-pinyin`, `/listen`, `/pinyin`, `/fill` run one (keys 1–4 answer, 0 is "Không biết", Enter or → moves on) |
 | `/exam3` | Thi thử HSK 4: the ten tests under the 3.0 standard (32 listening, 32 reading, 6 writing; 100 points per section, pass from 180/300) as cards with their status. HSK 2.0 is no longer examined, so every old `/exam…` address lands here (the 2.0 papers stay in `src/data/exams` only as example sentences for the dictionary) |
 | `/exam3/<n>` | One test: pick Thi thật (timed, graded at the end, handed in when time runs out) or Ôn tập (no clock, "Chấm ngay"), then the whole test (75 min) or one section with its own clock and pass mark (60/100); below, every handed-in run (at most 20) with its score and a Xem lại link |
 | `/exam3/<n>/<full\|listening\|reading\|writing>` | The exam room, full screen: a bar with the clock in the middle, the parts (第一部分 …) and every question number on the left, one part at a time on the right. `?review=<at>` looks at a handed-in run again; `#q58` (from Sổ lỗi sai) opens the question in its latest run, else in practice with instant grading. Writing is self-marked against the sample, also after handing in |

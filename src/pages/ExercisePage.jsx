@@ -8,6 +8,7 @@ import { ALL_WORDS, LESSON_LABELS, WORD_BY_HANZI } from '../lessons.js';
 import { QUIZ_TYPES, buildQuiz } from '../quiz.js';
 import { Link } from '../router.jsx';
 import Icon from '../components/Icon.jsx';
+import { saveVocabRun } from '../vocabRuns.js';
 
 const TYPE_LABEL = Object.fromEntries(QUIZ_TYPES);
 
@@ -42,16 +43,38 @@ export default function ExercisePage({ type, review = false }) {
 
   const { questions, index, answers, showDone } = state;
   const xp = useRunXp(progress, 'vocab');
-  useEffect(() => {
-    if (showDone) xp.finish();
-  }, [showDone, xp]);
   const n = questions.length;
   const answerList = Object.values(answers);
   const answeredCount = answerList.length;
   const score = answerList.filter((r) => r.ok).length;
+  useEffect(() => {
+    if (!showDone) return;
+    xp.finish();
+    // the lesson page shows the last run of each type as the status of that study mode
+    if (!review) saveVocabRun(lesson, type, { score, answered: answeredCount, n });
+    // once per time the result is shown
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showDone]);
 
-  const backTo = review ? '/mistakes' : '/vocab/practice';
-  const backLabel = review ? '← Sổ lỗi sai' : '← Chọn dạng khác';
+  // Enter or → moves on once the question is answered (keys 1–4 / 0 answer it, see WordChoiceQuestion)
+  const current = !showDone && n ? answers[index] : null;
+  useEffect(() => {
+    if (!current) return undefined;
+    const onKey = (e) => {
+      if ((e.key !== 'Enter' && e.key !== 'ArrowRight') || e.metaKey || e.ctrlKey || e.altKey) return;
+      // a focused button or link keeps its own Enter (a clicked answer option does not count)
+      if (e.target.closest('input,select,textarea,a') || (e.target.closest('button') && !e.target.closest('.fb-opt'))) return;
+      e.preventDefault();
+      if (index + 1 < n) go(index + 1);
+      else setState((s) => ({ ...s, showDone: true }));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current, index, n]);
+
+  const backTo = review ? '/mistakes' : '/vocab/' + lesson;
+  const backLabel = review ? '← Sổ lỗi sai' : '← ' + LESSON_LABELS[lesson];
   const back = (
     <Link to={backTo} className="btn secondary">
       {backLabel}

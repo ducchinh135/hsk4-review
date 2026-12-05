@@ -3,11 +3,12 @@ import { partById } from './listening.js';
 import { partById as readingPartById } from './reading.js';
 import { QUIZ_TYPES } from './quiz.js';
 import { test3ByNo } from './exam3.js';
+import { LESSON_ORDER } from './lessons.js';
 
 // Top-level sections shown in the sidebar. Add an entry here (and its pages below) for a new one.
 export const SECTIONS = [
   { id: 'dashboard', path: '/dashboard', icon: 'home', label: 'Tổng quan', group: null },
-  { id: 'vocab', path: '/vocab/review', icon: 'vocab', label: 'Từ vựng', group: 'Học' },
+  { id: 'vocab', path: '/vocab', icon: 'vocab', label: 'Từ vựng', group: 'Học' },
   { id: 'grammar', path: '/grammar', icon: 'grammar', label: 'Ngữ pháp', group: 'Học' },
   { id: 'compare', path: '/compare', icon: 'compare', label: 'Từ dễ nhầm', group: 'Học' },
   { id: 'listening', path: '/listening/p1', icon: 'listening', label: 'Nghe hiểu', group: 'Kỹ năng' },
@@ -47,6 +48,7 @@ export const isResumable = (page) => page !== 'dashboard' && !SINGLE.includes(pa
 
 // Tabs inside the vocabulary section.
 export const PAGES = [
+  { page: 'vocab-lessons', path: '/vocab', icon: 'menu', label: 'Bài học' },
   { page: 'words', path: '/vocab/words', icon: 'vocab', label: 'Từ vựng' },
   { page: 'review', path: '/vocab/review', icon: 'flashcards', label: 'Ôn tập' },
   { page: 'practice', path: '/vocab/practice', icon: 'pencil', label: 'Thực hành' },
@@ -73,6 +75,8 @@ export const PAGE_TITLES = {
   tree: 'Cây chữ Hán',
   badges: 'Huy hiệu',
   settings: 'Cài đặt',
+  'vocab-lessons': 'Bài học từ vựng',
+  'vocab-lesson': 'Bài học',
   words: 'Từ vựng',
   review: 'Ôn tập',
   practice: 'Thực hành',
@@ -106,8 +110,11 @@ export const sectionOf = (page) =>
 const EXERCISE_TYPES = QUIZ_TYPES.map(([t]) => t);
 const SIMPLE = ['words', 'review'];
 
-function matchVocab(parts) {
+// /vocab is the list of lessons, /vocab/L3 one lesson (its flashcards, study modes and words).
+function matchVocab(parts, inVocab) {
   const [a, b, ...rest] = parts;
+  if (inVocab && !a) return { page: 'vocab-lessons', params: {}, path: '/vocab' };
+  if (inVocab && LESSON_ORDER.includes(a) && !b) return { page: 'vocab-lesson', params: { lesson: a }, path: '/vocab/' + a };
   if (a === 'practice') {
     if (b && !rest.length && EXERCISE_TYPES.includes(b)) return { page: 'exercise', params: { type: b }, path: `/vocab/practice/${b}` };
     return { page: 'practice', params: {}, path: '/vocab/practice' };
@@ -197,5 +204,5 @@ export function matchRoute(pathname) {
   if (parts[0] === 'games') return matchGames(parts.slice(1));
   if (parts[0] === 'compare') return matchCompare(parts.slice(1));
   if (parts[0] === 'grammar') return matchGrammar(parts.slice(1));
-  return matchVocab(parts[0] === 'vocab' ? parts.slice(1) : parts);
+  return parts[0] === 'vocab' ? matchVocab(parts.slice(1), true) : matchVocab(parts, false);
 }

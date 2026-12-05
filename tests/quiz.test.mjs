@@ -97,8 +97,17 @@ test('makeQuestion(): pinyin question has no options', () => {
 test('applicableTypes() drops fill when the word is not in its sentence, and listen without speech', () => {
   const all = QUIZ_TYPES.map(([t]) => t);
   const odd = W('法律', 'fǎlǜ', 'luật pháp', '这句话里没有那个词。');
-  assert.deepEqual(applicableTypes(odd, all, { canSpeak: true }), ['meaning', 'hanzi', 'listen', 'pinyin']);
-  assert.deepEqual(applicableTypes(LESSON[0], all, { canSpeak: false }), ['meaning', 'hanzi', 'pinyin', 'fill']);
+  assert.deepEqual(applicableTypes(odd, all, { canSpeak: true }), ['meaning', 'hanzi', 'pick-pinyin', 'listen', 'pinyin']);
+  assert.deepEqual(applicableTypes(LESSON[0], all, { canSpeak: false }), ['meaning', 'hanzi', 'pick-pinyin', 'pinyin', 'fill']);
+});
+
+test('makeQuestion() pick-pinyin: shows the hanzi, offers 4 distinct pinyin with the right one among them', () => {
+  const q = makeQuestion(LESSON[0], 'pick-pinyin', LESSON, ALL, seeded(3));
+  assert.equal(q.answer, LESSON[0][1]);
+  assert.equal(q.options.length, 4);
+  assert.equal(new Set(q.options).size, 4);
+  assert.ok(q.options.includes(q.answer));
+  assert.ok(q.options.every((o) => ALL.some((w) => w[1] === o)));
 });
 
 test('buildQuiz(): count, distinct words, and only the chosen types', () => {

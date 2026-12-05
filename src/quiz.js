@@ -4,6 +4,7 @@ import { shuffle } from './random.js';
 export const QUIZ_TYPES = [
   ['meaning', 'Hán tự → nghĩa'],
   ['hanzi', 'Nghĩa → Hán tự'],
+  ['pick-pinyin', 'Hán tự → pinyin'],
   ['listen', 'Nghe → chọn từ'],
   ['pinyin', 'Gõ pinyin'],
   ['fill', 'Điền từ vào câu'],
@@ -54,7 +55,7 @@ export function countQuestions(words, type, { canSpeak, scope = 'all' } = {}) {
   return words.reduce((sum, w) => sum + variantsForWord(w, type, { canSpeak, scope }).length, 0);
 }
 
-const shown = (type) => (type === 'meaning' ? (w) => w[2] : (w) => w[0]);
+const shown = (type) => (type === 'meaning' ? (w) => w[2] : type === 'pick-pinyin' ? (w) => w[1] : (w) => w[0]);
 
 // The answer plus 3 distractors, same lesson first, matching phrase/word style first, never two options with the same text.
 function pickOptions(target, isPhrase, show, lessonWords, allWords, rng) {

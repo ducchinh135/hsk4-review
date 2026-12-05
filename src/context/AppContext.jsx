@@ -7,6 +7,17 @@ import { LESSON_ORDER, VOCAB } from '../lessons.js';
 import { store } from '../store.js';
 
 const FILTER_KEY = 'hsk4_filter';
+const LESSON_KEY = 'hsk4_lesson';
+
+// The lesson studied last, so a reload carries on with it.
+function loadLesson() {
+  try {
+    const l = store.getItem(LESSON_KEY);
+    return LESSON_ORDER.includes(l) ? l : LESSON_ORDER[0];
+  } catch {
+    return LESSON_ORDER[0];
+  }
+}
 const FILTERS = ['all', 'new', 'r', 'k'];
 
 function loadFilter() {
@@ -26,7 +37,7 @@ export function useApp() {
 
 // State shared by every page: progress hooks, account sync, the chosen lesson and filter.
 export function AppProvider({ children }) {
-  const [lesson, setLesson] = useState(LESSON_ORDER[0]);
+  const [lesson, setLesson] = useState(loadLesson);
   const [filter, setFilter] = useState(loadFilter);
   const syncRef = useRef(() => {});
   const marks = useMarks(() => syncRef.current());
@@ -82,6 +93,11 @@ export function AppProvider({ children }) {
   const selectLesson = (l) => {
     speech.cancel();
     setLesson(l);
+    try {
+      store.setItem(LESSON_KEY, l);
+    } catch {
+      /* ignore */
+    }
     refreshView();
   };
   const applyFilter = (f) => {

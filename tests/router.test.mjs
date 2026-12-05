@@ -62,8 +62,19 @@ test('matchRoute() redirects the old pre-sidebar URLs into /vocab', () => {
 });
 
 test('matchRoute() sends unknown paths to /vocab/review', () => {
-  for (const p of ['/nope', '/index.html', '/Words', '/words/foo', '/daily', '/api/me', '/vocab']) {
+  for (const p of ['/nope', '/index.html', '/Words', '/words/foo', '/daily', '/api/me', '/vocab/L0', '/vocab/L21', '/vocab/l3', '/vocab/L3/x', '/L3']) {
     assert.deepEqual(matchRoute(p), page('review'), p);
+  }
+});
+
+test('matchRoute() maps the lesson list and one lesson', () => {
+  assert.deepEqual(matchRoute('/vocab'), { page: 'vocab-lessons', params: {}, path: '/vocab' });
+  assert.deepEqual(matchRoute('/vocab/'), { page: 'vocab-lessons', params: {}, path: '/vocab' });
+  assert.deepEqual(matchRoute('/vocab/L1'), { page: 'vocab-lesson', params: { lesson: 'L1' }, path: '/vocab/L1' });
+  assert.deepEqual(matchRoute('//vocab/L20/'), { page: 'vocab-lesson', params: { lesson: 'L20' }, path: '/vocab/L20' });
+  for (const p of ['vocab-lessons', 'vocab-lesson']) {
+    assert.equal(sectionOf(p), 'vocab');
+    assert.ok(PAGE_TITLES[p], p);
   }
 });
 
@@ -86,7 +97,7 @@ test('matchRoute() sends an unknown or over-long practice path to /vocab/practic
 });
 
 test('PAGES and SECTIONS list the navigation entries in order', () => {
-  assert.deepEqual(PAGES.map((p) => p.path), ['/vocab/words', '/vocab/review', '/vocab/practice']);
+  assert.deepEqual(PAGES.map((p) => p.path), ['/vocab', '/vocab/words', '/vocab/review', '/vocab/practice']);
   assert.deepEqual(SECTIONS.map((s) => s.id), ['dashboard', 'vocab', 'grammar', 'compare', 'listening', 'reading', 'speaking', 'exam', 'mistakes', 'games', 'tree', 'badges', 'settings']);
   for (const s of SECTIONS) assert.equal(matchRoute(s.path).path, s.path);
 });

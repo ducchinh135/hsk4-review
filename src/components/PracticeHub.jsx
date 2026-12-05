@@ -6,6 +6,7 @@ import StudyBar from './StudyBar.jsx';
 const DESC = {
   meaning: 'Thấy chữ Hán (từ & cụm từ kết hợp), chọn nghĩa tiếng Việt đúng.',
   hanzi: 'Thấy nghĩa tiếng Việt, chọn từ hoặc cụm từ chữ Hán đúng.',
+  'pick-pinyin': 'Thấy chữ Hán (từ & cụm từ), chọn cách đọc pinyin đúng.',
   listen: 'Nghe phát âm từ hoặc cụm từ, chọn chữ Hán đúng.',
   pinyin: 'Thấy chữ Hán (từ & cụm từ), gõ pinyin (phải đúng dấu thanh).',
   fill: 'Chọn từ còn thiếu trong các câu ví dụ & bài tập ngữ cảnh.',

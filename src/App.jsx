@@ -36,6 +36,8 @@ import SettingsPage from './pages/SettingsPage.jsx';
 import TreePage from './pages/TreePage.jsx';
 import MistakesPage from './pages/MistakesPage.jsx';
 import WordsPage from './pages/WordsPage.jsx';
+import VocabLessonPage from './pages/VocabLessonPage.jsx';
+import VocabLessonsPage from './pages/VocabLessonsPage.jsx';
 import { useHash, useRoute } from './router.jsx';
 import { PAGE_TITLES, isResumable, sectionOf, showsBottomNav, showsShell } from './routes.js';
 const SearchPage = lazy(() => import('./pages/SearchPage.jsx'));
@@ -82,6 +84,8 @@ function Page({ route, viewVersion, onLogin }) {
   if (route.page === 'grammar') return <GrammarPage key={hash} />;
   if (route.page === 'grammar-practice') return <GrammarPracticePage key={'lesson:' + viewVersion} scope="lesson" />;
   if (route.page === 'grammar-review') return <GrammarPracticePage key={'review:' + viewVersion} scope="review" />;
+  if (route.page === 'vocab-lessons') return <VocabLessonsPage key={viewVersion} />;
+  if (route.page === 'vocab-lesson') return <VocabLessonPage key={route.params.lesson + ':' + viewVersion} lesson={route.params.lesson} />;
   if (route.page === 'words') return <WordsPage key={viewVersion} />;
   if (route.page === 'practice') return <PracticeHub key={viewVersion} />;
   if (route.page === 'exercise') return <ExercisePage key={route.params.type + ':' + viewVersion} type={route.params.type} />;
