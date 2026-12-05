@@ -1,28 +1,47 @@
-/* Design tokens: "Son đỏ & giấy kem". Every colour, radius and font in the app comes from here. */
+/* Design tokens: "Giấy kẻ ô & mực" (paper + ink, hard offset shadows). Every colour, radius and font in the app comes from here. */
 :root{
-  --bg:#FBF6EE;          /* page: cream paper */
-  --card:#FFFFFF;
-  --line:#EFE4D4;        /* borders */
-  --subtle:#F3E6D6;      /* tracks, quiet fills */
-  --ink:#2B1D16;
-  --ink-2:rgba(43,29,22,.65);
-  --accent:#A8201A;      /* son đỏ */
-  --accent-2:#D2452F;
-  --accent-wash:#FBE9E6;
-  --gold:#E8A33D;
-  --gold-wash:#FDF1DC;
-  --ok:#2F7D4F;
-  --ok-wash:#E6F3EA;
-  --bad:#A8201A;
-  --bad-wash:#FBE9E6;
+  /* paper */
+  --paper-0:#FCF3EA;     /* cards, header, rail */
+  --paper-1:#F6E9DB;     /* quiet fills, number chips */
+  --bg:var(--paper-0);
+  --card:var(--paper-0);
+  --subtle:var(--paper-1);
+
+  /* ink */
+  --ink:#2B2B2B;
+  --ink-700:#4A453F;
+  --ink-2:#7A6B5D;       /* muted text */
+  --ink-300:#CDBBA6;     /* soft lines, offset shadow, active rail tile */
+  --line:var(--ink-300); /* thin separators */
+  --border:var(--ink);   /* the 2px outline on cards, buttons and inputs */
+
+  /* graph-paper grid behind the content */
+  --grid-soft:rgba(122,107,93,.14);
+  --grid-strong:rgba(122,107,93,.22);
+
+  /* colours */
+  --accent:#BB3A30;      /* terracotta */
+  --accent-2:#CB3A3A;
+  --accent-wash:#F7E2DA;
+  --gold:#F0B85D;        /* mustard highlight */
+  --gold-dark:#D89B3F;
+  --gold-wash:#FBEED6;
+  --ok:#6E7C43;          /* olive */
+  --ok-wash:#ECEFDC;
+  --bad:#BB3A30;
+  --bad-wash:#F7E2DA;
+  --sky:#82BFE2;
+  --peach:#DB8A6A;
 
   /* aliases kept for the rules not rewritten yet */
   --accent-a:var(--accent); --accent-b:var(--accent-2); --accent-bg:var(--accent-wash);
 
-  --radius:14px; --radius-sm:10px;
-  --shadow:0 1px 2px rgba(43,29,22,.05),0 2px 8px rgba(43,29,22,.04);
-  --shadow-lg:0 8px 28px rgba(43,29,22,.14);
-  --font-ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
-  --font-han:"Noto Serif SC","Songti SC","STSong",serif;
-  --dur:200ms;
+  --radius:6px; --radius-sm:5px;
+  --shadow-x:4px; --shadow-y:4px;
+  --shadow:var(--shadow-x) var(--shadow-y) 0 0 var(--ink-300);
+  --shadow-ink:var(--shadow-x) var(--shadow-y) 0 0 var(--ink);
+  --shadow-lg:6px 6px 0 0 var(--ink);
+  --font-ui:"Itim","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font-han:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC",sans-serif;
+  --dur:150ms;
 }

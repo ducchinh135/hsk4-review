@@ -1,8 +1,8 @@
 /* Games: hub, Gõ từ, and the meteor game (its space scene is kept as drawn). */
 /* ---------- GAMES ---------- */
 .game-settings{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:10px; }
-.game-select{ display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:700; color:var(--ink-2); background:var(--card); border-radius:var(--radius); padding:10px 12px; border:1px solid var(--line); }
-.game-select select{ min-width:0; width:100%; font:inherit; font-size:16px; font-weight:700; padding:8px; border:1px solid var(--line); border-radius:10px; background:var(--card); }
+.game-select{ display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:700; color:var(--ink-2); background:var(--card); border-radius:var(--radius); padding:10px 12px; border:2px solid var(--border); }
+.game-select select{ min-width:0; width:100%; font:inherit; font-size:16px; font-weight:700; padding:8px; border:2px solid var(--border); border-radius:var(--radius); background:var(--card); }
 .game-count{ font-size:14px; font-weight:700; color:var(--ink-2); margin-bottom:14px; }
 .game-tip{ margin-top:18px; font-size:14px; color:var(--ink-2); text-align:center; }
 button.exercise-card{ font:inherit; text-align:left; cursor:pointer; }
@@ -16,7 +16,7 @@ button.exercise-card:hover{ border-color:var(--accent); }
 .type-game{ max-width:560px; margin:0 auto; }
 .type-prompt{ font-family:var(--font-han); font-size:clamp(30px,6vw,46px); font-weight:700; text-align:center; margin:18px 0 10px; color:var(--accent); }
 .hint-mask{ text-align:center; font-size:26px; font-weight:700; letter-spacing:4px; margin-bottom:8px; color:var(--ink-2); }
-.type-input{ width:100%; padding:14px; font-size:22px; font-family:inherit; text-align:center; border:1px solid var(--line); border-radius:var(--radius-sm); }
+.type-input{ width:100%; padding:14px; font-size:22px; font-family:inherit; text-align:center; border:2px solid var(--border); border-radius:var(--radius-sm); }
 .type-input:focus{ outline:none; border-color:var(--accent); }
 .type-input.ok{ border-color:var(--ok); background:var(--ok-wash); }
 .type-input.bad{ border-color:var(--bad); }
@@ -28,7 +28,7 @@ button.exercise-card:hover{ border-color:var(--accent); }
 .meteor-screen{ position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; background:#0b1030; color:#fff; }
 .meteor-top{ position:relative; display:flex; align-items:center; gap:18px; padding:12px 20px 16px; background:rgba(8,10,40,.85); font-size:17px; }
 .meteor-top-btns{ margin-left:auto; display:flex; gap:8px; }
-.meteor-top-btns button, .meteor-top-btns a{ border:none; background:rgba(255,255,255,.14); color:#fff; padding:7px 14px; border-radius:999px; font:inherit; font-size:14px; font-weight:800; cursor:pointer; text-decoration:none; }
+.meteor-top-btns button, .meteor-top-btns a{ border:none; background:rgba(255,255,255,.14); color:#fff; padding:7px 14px; border-radius:var(--radius); font:inherit; font-size:14px; font-weight:700; cursor:pointer; text-decoration:none; }
 .meteor-top-btns button:hover, .meteor-top-btns a:hover{ background:rgba(255,255,255,.26); }
 .meteor-progress{ position:absolute; left:20px; right:20px; bottom:6px; height:5px; border-radius:3px; background:rgba(255,255,255,.18); overflow:hidden; }
 .meteor-progress div{ height:100%; background:#51cf66; transition:width .3s; }
@@ -40,8 +40,8 @@ button.exercise-card:hover{ border-color:var(--accent); }
 .meteor-body{ text-align:center; }
 .meteor-rock{ display:block; width:74px; height:105px; margin:0 auto -12px; position:relative; z-index:1; }
 .meteor-label{ position:relative; z-index:2; }
-.meteor-label{ background:#fff; color:#222; border-radius:12px; padding:6px 8px; font-size:14px; box-shadow:0 4px 14px rgba(0,0,0,.4); }
-.meteor-meaning{ font-weight:800; }
+.meteor-label{ background:#fff; color:#222; border-radius:var(--radius); padding:6px 8px; font-size:14px; box-shadow:0 4px 14px rgba(0,0,0,.4); }
+.meteor-meaning{ font-weight:700; }
 .meteor-tiles{ display:flex; justify-content:center; flex-wrap:nowrap; gap:3px; margin-top:4px; min-height:26px; }
 .tile{ flex:1 1 0; min-width:0; max-width:20px; height:24px; border-bottom:3px solid #b9b9cf; display:inline-flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; color:var(--accent); }
 .tile.on{ border-bottom-color:var(--accent); }
@@ -71,17 +71,17 @@ button.exercise-card:hover{ border-color:var(--accent); }
 .meteor-ship.fire img{ animation:ship-recoil .2s ease-out; }
 @keyframes ship-float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
 @keyframes ship-recoil{ 0%{ transform:translateY(0) scale(1); } 30%{ transform:translateY(7px) scale(1.06); } 100%{ transform:translateY(0) scale(1); } }
-.meteor-pause{ position:absolute; inset:0; display:flex; flex-direction:column; gap:18px; align-items:center; justify-content:center; background:rgba(10,10,40,.65); font-size:24px; font-weight:800; }
+.meteor-pause{ position:absolute; inset:0; display:flex; flex-direction:column; gap:18px; align-items:center; justify-content:center; background:rgba(10,10,40,.65); font-size:24px; font-weight:700; }
 .meteor-bottom{ display:flex; gap:10px; align-items:center; justify-content:center; padding:12px 20px 16px; background:rgba(8,10,40,.85); }
 .meteor-keys{ font-size:15px; color:#cfd3ff; }
-.meteor-hint{ border:none; border-radius:999px; padding:12px 18px; background:#51cf66; color:#fff; font:inherit; font-weight:800; cursor:pointer; white-space:nowrap; }
+.meteor-hint{ border:none; border-radius:var(--radius); padding:12px 18px; background:#51cf66; color:#fff; font:inherit; font-weight:700; cursor:pointer; white-space:nowrap; }
 @media (prefers-reduced-motion:reduce){ .meteor-body.boom, .tile.typed, .tile.next, .meteor-tiles.err, .meteor-sparks i, .meteor-field.hurt, .meteor-ship img, .meteor-ship.fire img{ animation:none; } .meteor-ship{ transition:none; } .meteor-body.boom{ opacity:.4; } .laser-glow, .laser-core{ animation:none; opacity:.9; } }
 
 .meteor-speed{ display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:700; align-items:center; }
 .meteor-speed label, .game-select label{ display:flex; flex-direction:column; gap:6px; }
 .meteor-speed label{ align-items:center; }
 .fall-custom{ flex-direction:row !important; align-items:center; gap:8px !important; }
-.fall-custom input{ width:90px; font:inherit; font-size:16px; font-weight:700; padding:8px; border:1px solid var(--line); border-radius:10px; }
+.fall-custom input{ width:90px; font:inherit; font-size:16px; font-weight:700; padding:8px; border:2px solid var(--border); border-radius:var(--radius); }
 .fall-custom input[aria-invalid='true']{ border-color:var(--bad); }
-.meteor-speed select{ font:inherit; font-size:16px; padding:8px; border-radius:10px; border:none; }
+.meteor-speed select{ font:inherit; font-size:16px; padding:8px; border-radius:var(--radius); border:none; }
 

@@ -116,9 +116,10 @@ function Shell() {
   const shell = showsShell(route.page);
   return (
     <div className={'app' + (bottom ? ' has-bottomnav' : '')}>
+      {shell && <TopBar account={account} onLogin={login} />}
+      <div className="app-body">
       {shell && <Sidebar page={route.page} />}
-      <div className="app-main">
-        {shell && <TopBar account={account} onLogin={login} />}
+      <div className="app-main grid-paper">
         <div className="content">
           {['games', 'exam', 'dashboard', 'tree', 'badges', 'settings', 'mistakes', 'search', 'speaking'].includes(section) ? null : section === 'grammar' ? (
             <GrammarNav page={route.page} />
@@ -137,6 +138,7 @@ function Shell() {
             </Suspense>
           </main>
         </div>
+      </div>
       </div>
       {bottom && <BottomNav page={route.page} account={account} onLogin={login} />}
 

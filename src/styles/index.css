@@ -8,6 +8,7 @@
 @import './dashboard.css';
 @import './games.css';
 @import './exam.css';
+@import './theme.css';
 
 /* shown while a signed-in learner's progress loads from the server */
 .boot { display: grid; place-items: center; min-height: 100vh; color: var(--muted, #666); font-size: 15px; }

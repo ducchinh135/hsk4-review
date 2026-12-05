@@ -24,14 +24,14 @@
 .lp-choices .fb-opt{ width:100%; text-align:left; font-size:clamp(18px,3.8vw,24px); padding:14px 18px; }
 .lp-letter{ display:inline-block; min-width:28px; font-weight:700; opacity:.7; }
 .lp-line{ display:flex; gap:10px; align-items:flex-start; margin-top:8px; }
-.lp-speaker{ flex:0 0 auto; min-width:42px; text-align:center; font-size:12px; font-weight:700; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:3px 6px; color:var(--ink-2); }
+.lp-speaker{ flex:0 0 auto; min-width:42px; text-align:center; font-size:12px; font-weight:700; background:var(--card); border:2px solid var(--border); border-radius:var(--radius); padding:3px 6px; color:var(--ink-2); }
 .lp-options{ margin-top:10px; padding-top:8px; border-top:1px dashed var(--line); display:flex; flex-direction:column; gap:4px; font-size:15px; }
 .lp-option.right{ color:var(--ok); font-weight:700; }
 
 /* Reading: 选词填空 sets */
 .rd-set{ text-align:left; }
 .rd-words{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0 14px; }
-.rd-word{ border:1px solid var(--line); background:var(--bg); cursor:pointer; padding:8px 14px; border-radius:var(--radius-sm); font-size:20px; font-weight:700; font-family:inherit; color:inherit; }
+.rd-word{ border:2px solid var(--border); background:var(--bg); cursor:pointer; padding:8px 14px; border-radius:var(--radius-sm); font-size:20px; font-weight:700; font-family:inherit; color:inherit; }
 .rd-word b{ opacity:.6; margin-right:2px; }
 .rd-word.used{ opacity:.35; }
 .rd-word:disabled{ cursor:default; }
@@ -58,7 +58,7 @@
 .rd-slot{ display:block; width:100%; text-align:left; border:1px solid var(--accent); background:var(--accent-wash); border-radius:var(--radius-sm); padding:10px 14px; font:inherit; font-size:clamp(17px,3.6vw,20px); font-weight:700; color:inherit; cursor:pointer; overflow-wrap:anywhere; }
 .rd-slot.empty{ border:2px dashed var(--line); background:transparent; color:var(--ink-2); cursor:default; font-size:15px; }
 .rd-pool{ display:flex; flex-direction:column; gap:8px; margin:6px 0 4px; }
-.rd-sent{ display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--bg); border-radius:var(--radius-sm); padding:10px 14px; font:inherit; font-size:clamp(17px,3.6vw,20px); font-weight:700; color:inherit; cursor:pointer; overflow-wrap:anywhere; }
+.rd-sent{ display:block; width:100%; text-align:left; border:2px solid var(--border); background:var(--bg); border-radius:var(--radius-sm); padding:10px 14px; font:inherit; font-size:clamp(17px,3.6vw,20px); font-weight:700; color:inherit; cursor:pointer; overflow-wrap:anywhere; }
 .rd-letter{ display:inline-block; min-width:24px; opacity:.6; }
 .rd-para{ font-size:clamp(18px,3.8vw,22px); line-height:1.9; margin:12px 0; overflow-wrap:anywhere; }
 .rd-clue{ background:var(--gold-wash); color:inherit; border-radius:4px; padding:0 2px; font-weight:700; }
@@ -96,6 +96,6 @@
 .sp-rec-actions{display:flex; flex-wrap:wrap; gap:8px;}
 .sp-note{font-size:14px; color:var(--ink-2);}
 .sp-playback audio{width:100%; max-width:420px;}
-.sp-write textarea{width:100%; box-sizing:border-box; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card); font:inherit; font-family:var(--font-han); font-size:17px; line-height:1.7; resize:vertical;}
+.sp-write textarea{width:100%; box-sizing:border-box; padding:12px; border:2px solid var(--border); border-radius:var(--radius); background:var(--card); font:inherit; font-family:var(--font-han); font-size:17px; line-height:1.7; resize:vertical;}
 .sp-count{display:flex; flex-wrap:wrap; gap:12px; align-items:center; font-size:14px; color:var(--ink-2);}
 .sp-count .ok{color:var(--ok, #2f7d4f); font-weight:700;}

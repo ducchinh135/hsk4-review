@@ -1,0 +1,97 @@
+/* Paper-and-ink theme layer: loaded last. Gives the shared pieces the hard 2px outline + offset shadow look,
+   makes them "press" into their shadow on hover, and paints active states in ink. */
+
+/* ---- pressable surfaces ---- */
+.lesson-tab,.fb-opt,.q-num,.mark-btn,a.exercise-card,button.exercise-card,.dash-shortcut,.dash-tree,.letter-tab,.phrase-chip,
+.rd-word,.rd-sent,.order-tile,.e3-mode,.goal-choice,.grade-btn,.word-row,.search-word,.cover,.nav-tab,.chip,.speak-btn.mini{
+  box-shadow:var(--shadow); transition:transform var(--dur),box-shadow var(--dur),background var(--dur),color var(--dur);}
+.lesson-tab:hover,.fb-opt:hover:not(:disabled),.q-num:hover,.mark-btn:hover,a.exercise-card:hover,button.exercise-card:hover,.dash-shortcut:hover,
+.dash-tree:hover,.letter-tab:hover,.phrase-chip:hover,.rd-word:hover:not(:disabled),.rd-sent:hover,.order-tile:hover,.e3-mode:hover,.goal-choice:hover,
+.grade-btn:hover,.nav-tab:hover:not(.off),.chip:hover,.speak-btn.mini:hover{
+  transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:none; border-color:var(--border);}
+.cover:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:inset 8px 0 0 rgba(0,0,0,.18);}
+.lesson-tab.active,.nav-tab.active,.chip.active,.goal-choice.on,.q-num.current{
+  transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:none;}
+.q-num.current{outline:none; background:var(--ink); color:var(--paper-0);}
+
+/* ---- section tabs: separate outlined buttons, like "Từ vựng · Ngữ pháp · Chữ Hán" ---- */
+.nav-tabs{background:transparent; border:0; padding:0 4px 4px 0; gap:10px; border-radius:0;}
+.nav-tab{border:2px solid var(--border); border-radius:var(--radius); background:var(--card); color:var(--ink); padding:6px 14px; font-weight:700; font-size:14px;}
+.nav-tab.active{background:var(--ink); color:var(--paper-0);}
+.filter-chips{background:transparent; border:0; padding:0 4px 4px 0; gap:8px;}
+.chip{border:2px solid var(--border); border-radius:var(--radius); background:var(--card); color:var(--ink); font-weight:700;}
+.chip.active{background:var(--ink); color:var(--paper-0);}
+.chip.active .dot{box-shadow:0 0 0 2px var(--paper-0);}
+.lesson-tab{border-radius:var(--radius);}
+.lesson-tab.active{background:var(--ink); color:var(--paper-0); border-color:var(--border);}
+.modal-tabs{background:var(--paper-1); border:2px solid var(--border); border-radius:var(--radius);}
+.modal-tabs button{border-radius:var(--radius-sm);}
+.modal-tabs button.active{background:var(--ink); color:var(--paper-0); box-shadow:none;}
+
+/* ---- headings: section label style ---- */
+.quiz-label,.side-group-label,.search-group h2{letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2);}
+.lesson-title{font-weight:700;}
+
+/* ---- choices: correct / wrong / selected keep their colours over the outline ---- */
+.fb-opt.correct,.q-num.correct,.mark-btn[data-s="k"].active{border-color:var(--ok);}
+.fb-opt.wrong,.q-num.wrong,.mark-btn[data-s="r"].active{border-color:var(--bad);}
+.fb-opt.sel{border-color:var(--border); background:var(--gold-wash);}
+.fb-opt.correct,.fb-opt.wrong,.fb-opt.sel{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:none;}
+.rd-blank.sel{border-color:var(--ink); background:var(--gold-wash);}
+.order-line .order-tile,.rd-slot{border:2px solid var(--border); background:var(--gold-wash);}
+
+/* ---- inputs ---- */
+input[type=text],input[type=search],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{border-color:var(--border);}
+.modal input,.pinyin-form input,.sp-write textarea,.settings-row input[type=date],.settings-row select,.type-input,.exam-write{
+  border:2px solid var(--border); border-radius:var(--radius); background:var(--paper-0);}
+.modal input:focus,.pinyin-form input:focus,.sp-write textarea:focus,.type-input:focus,.exam-write:focus{outline:none; box-shadow:var(--shadow-ink);}
+
+/* ---- dialogs ---- */
+.modal-box,.celebrate{border:2px solid var(--border); border-radius:10px; box-shadow:var(--shadow-lg); background:var(--paper-0);}
+
+/* ---- progress bars: outlined track like "Tiến độ học" ---- */
+.bar{height:12px; border:2px solid var(--border); background:var(--paper-0); border-radius:var(--radius);}
+.bar i{border-radius:0;}
+.bar i{background:var(--ink);}
+
+/* ---- dashboard hero: a red book-cover block ---- */
+.dash-hero{background:var(--accent-2); border:2px solid var(--border); box-shadow:var(--shadow-ink); color:var(--paper-0);}
+.dash-hero-title{color:var(--gold);}
+.dash-hero-btn,.dash-hero-btn:hover:not(:disabled){background:var(--paper-0); border-color:var(--border); color:var(--ink);}
+.dash-stat-num.accent{color:var(--accent);}
+.quest-check{border-color:var(--border); border-radius:var(--radius-sm);}
+.week-day{border:2px solid transparent;}
+.week-day.today{outline:none; border-color:var(--border);}
+.week-day.done{background:var(--gold); color:var(--ink);}
+.badge.on{border-color:var(--border); background:var(--gold-wash);}
+.topbar-streak.on{color:var(--ink); background:var(--gold); border:2px solid var(--border); border-radius:var(--radius);}
+.xp-ring-fg{stroke:var(--accent);}
+.xp-ring.full .xp-ring-fg{stroke:var(--ok);}
+
+/* ---- flashcards and grading ---- */
+.study-card{border:2px solid var(--border); box-shadow:var(--shadow-ink);}
+.study-example,.rd-passage{background:var(--paper-1); border:2px dashed var(--line);}
+.grade-btn{border:2px solid var(--border); border-radius:var(--radius);}
+.grade-btn:active{transform:translate(var(--shadow-x),var(--shadow-y));}
+.g-again{background:var(--accent-wash); color:var(--accent);}
+.g-hard{background:var(--gold-wash); color:#8A5A12;}
+.g-good{background:var(--ok-wash); color:var(--ok);}
+
+/* ---- exam covers: red book with an ink outline, mustard title ---- */
+.cover{background:var(--accent-2); border:2px solid var(--border); border-radius:var(--radius); box-shadow:inset 8px 0 0 rgba(0,0,0,.18),var(--shadow-ink);}
+.cover.hanban{background:var(--accent);}
+.cover-title{color:var(--gold);}
+.cover-foot b{background:var(--paper-0); color:var(--ink);}
+.er-top{top:52px;}
+.practice-room > .exercise-top,.er-top{border:2px solid var(--border);}
+@media (max-width:1023px){ .er-top{top:52px;} }
+@media (max-width:767px){ .er-top{top:54px;} }
+
+/* ---- word list rows ---- */
+.word-hanzi{color:var(--ink);}
+.word-row{border:2px solid var(--border);}
+.word-row.is-known{border-left:6px solid var(--ok);}
+.word-row.is-review{border-left:6px solid var(--bad);}
+
+/* hanzi read better a touch heavier in the sans fallback */
+.word-hanzi,.study-hanzi,.quiz-prompt.hanzi,.dash-word-han{font-weight:600;}
