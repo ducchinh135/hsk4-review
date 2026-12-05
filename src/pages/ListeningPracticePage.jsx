@@ -6,6 +6,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { useRunXp } from '../hooks/useProgress.js';
 import { audioUrl, buildMix, buildRun, correctLabel, keyAction, listenKey, loadShowPinyin, mixSize, partById, partFormat, promptOf, questionsOf, reviewQuestions, saveShowPinyin } from '../listening.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 const REVIEW_MAX = 30;
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -22,7 +23,11 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
   const typeInfo = part.types.find((t) => t.id === type);
   const choice = partFormat(part) === 'choice';
   // how a question is named in lists: the ★ statement, or the spoken question
-  const promptLine = (qq) => (choice ? '❓ ' : '★ ') + promptOf(part, qq);
+  const promptLine = (qq) => (
+    <>
+      {choice ? <Icon name="question" /> : '★'} {promptOf(part, qq)}
+    </>
+  );
 
   const build = () =>
     scope === 'review'
@@ -94,16 +99,16 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
 
   const summary =
     scope === 'review'
-      ? `Part ${part.id.slice(1)} · 🔁 Ôn câu sai · ${n} câu`
+      ? <>Part {part.id.slice(1)} · <Icon name="retry" /> Ôn câu sai · {n} câu</>
       : scope === 'mix'
-      ? `Part ${part.id.slice(1)} · 🎯 Luyện tổng hợp · ${n} câu`
-      : `Part ${part.id.slice(1)} · ${typeInfo.icon} ${typeInfo.name} · ${n} câu`;
+      ? <>Part {part.id.slice(1)} · <Icon name="target" /> Luyện tổng hợp · {n} câu</>
+      : <>Part {part.id.slice(1)} · <Icon name={typeInfo.icon} /> {typeInfo.name} · {n} câu</>;
 
   let body;
   if (!n) {
     body = (
       <div className="fillblank-box quiz-done">
-        <div className="filter-note">{scope === 'review' ? 'Chưa có câu nào cần ôn. 🎉' : 'Dạng này đang được soạn.'}</div>
+        <div className="filter-note">{scope === 'review' ? <>Chưa có câu nào cần ôn. <Icon name="celebrate" /></> : 'Dạng này đang được soạn.'}</div>
         <div className="controls">
           <Link to={hub} className="btn secondary">
             ← Part {part.id.slice(1)}
@@ -130,7 +135,7 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
             ))}
           </div>
         ) : answeredCount > 0 ? (
-          <div className="srs-note">🎉 Không sai câu nào!</div>
+          <div className="srs-note"><Icon name="celebrate" /> Không sai câu nào!</div>
         ) : (
           <div className="filter-note">Bạn chưa trả lời câu nào.</div>
         )}
@@ -141,7 +146,7 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
               <div key={qq.id} className="grammar-review-row">
                 <span>{promptLine(qq)}</span>
                 <button type="button" className={'mark-btn' + (getMark(listenKey(qq.id)) === 'k' ? ' active' : '')} data-s="k" onClick={() => toggleMark(listenKey(qq.id), 'k')}>
-                  ✅ Đã nắm
+                  <Icon name="correct" /> Đã nắm
                 </button>
               </div>
             ))}
@@ -150,11 +155,11 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
         <div className="controls">
           {wrong.length > 0 && (
             <button className="btn" onClick={() => restart(buildRun(wrong.map(([qq]) => qq)))}>
-              🔁 Làm lại câu sai
+              <Icon name="retry" /> Làm lại câu sai
             </button>
           )}
           <button className="btn" onClick={() => restart(build())}>
-            🔀 Làm lượt mới
+            <Icon name="shuffle" /> Làm lượt mới
           </button>
           <Link to={hub} className="btn secondary">
             ← Part {part.id.slice(1)}
@@ -177,7 +182,7 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
         {answered && (
           <div className={'quiz-reveal ' + (answered.ok ? 'ok' : 'bad')}>
             <div>
-              {answered.ok ? '✅ Đúng' : '❌ Sai'} — đáp án: {choice ? LETTERS[q.answer] : correctLabel(part, q)}
+              {answered.ok ? <><Icon name="correct" /> Đúng</> : <><Icon name="wrong" /> Sai</>} — đáp án: {choice ? LETTERS[q.answer] : correctLabel(part, q)}
             </div>
             <div className="lp-trans">
               <div className="quiz-label">
@@ -199,7 +204,7 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
                     </div>
                   ))}
                   <div className="lp-line">
-                    <span className="lp-speaker">❓</span>
+                    <span className="lp-speaker"><Icon name="question" label="Câu hỏi" /></span>
                     <div>
                       <div className="hz">{q.question.text}</div>
                       {showPinyin && <div className="py">{q.question.pinyin}</div>}
@@ -209,7 +214,7 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
                   <div className="lp-options">
                     {q.options.map((o, i) => (
                       <div key={i} className={'lp-option' + (i === q.answer ? ' right' : '')}>
-                        <b>{LETTERS[i]}.</b> {o.text} {i === q.answer && '✔'}
+                        <b>{LETTERS[i]}.</b> {o.text} {i === q.answer && <Icon name="check" />}
                         {showPinyin && <span className="py"> {o.pinyin}</span>}
                         <span className="quiz-reveal-sub"> — {o.vi}</span>
                       </div>
@@ -226,26 +231,26 @@ export default function ListeningPracticePage({ part: partId, scope, type }) {
                   <div className="quiz-reveal-sub">Dịch câu ★: {q.statementVi}</div>
                 </>
               )}
-              <div className="quiz-reveal-sub">💡 {q.explain}</div>
+              <div className="quiz-reveal-sub"><Icon name="hint" /> {q.explain}</div>
             </div>
           </div>
         )}
         <div className="controls">
           <button className="btn secondary" onClick={() => go((index - 1 + n) % n)}>
-            ◀ Câu trước
+            ← Câu trước
           </button>
           {index + 1 < n ? (
             <button key={'next' + index} className="btn" autoFocus={!!answered} onClick={next}>
-              Câu tiếp ▶
+              Câu tiếp →
             </button>
           ) : (
             <button key={'done' + index} className="btn" autoFocus={!!answered} onClick={next}>
-              Xem kết quả ▶
+              Xem kết quả →
             </button>
           )}
           {answeredCount > 0 && index + 1 < n && (
             <button className="btn secondary" onClick={finish}>
-              🏁 Kết quả ({score}/{answeredCount})
+              <Icon name="finish" /> Kết quả ({score}/{answeredCount})
             </button>
           )}
         </div>

@@ -6,6 +6,7 @@ import { MISTAKE_KINDS, mistakesOf } from '../mistakes.js';
 import { PARTS as READING_PARTS } from '../reading.js';
 import { Link } from '../router.jsx';
 import { store } from '../store.js';
+import Icon from '../components/Icon.jsx';
 
 const TAB_KEY = 'hsk4_mistakes_tab';
 const loadTab = () => {
@@ -66,7 +67,7 @@ export default function MistakesPage() {
         <p className="muted mistakes-help">Mỗi câu làm sai ở mọi phần đều được ghi vào đây. Làm lại để ôn, rồi bấm “Đã hiểu” khi đã nắm để bỏ khỏi sổ.</p>
         {all[biggest.id].length > 0 && (
           <Link to={biggest.id === 'listening' || biggest.id === 'reading' ? partRuns(all[biggest.id], biggest.id === 'listening' ? LISTENING_PARTS : READING_PARTS, biggest.id)[0].to : biggest.retry} className="btn">
-            ▶ Ôn ngay: {biggest.label} ({all[biggest.id].length})
+            <Icon name="play" /> Ôn ngay: {biggest.label} ({all[biggest.id].length})
           </Link>
         )}
       </section>
@@ -74,7 +75,7 @@ export default function MistakesPage() {
       <div className="filter-chips mistakes-tabs" role="tablist" aria-label="Loại">
         {MISTAKE_KINDS.map((k) => (
           <button key={k.id} type="button" role="tab" aria-selected={k.id === tab} className={'chip' + (k.id === tab ? ' active' : '')} onClick={() => pick(k.id)}>
-            {k.icon} {k.label}
+            <Icon name={k.icon} /> {k.label}
             <span className="n">{all[k.id].length}</span>
           </button>
         ))}
@@ -84,14 +85,14 @@ export default function MistakesPage() {
         <div className="list-actions mistakes-runs">
           {runs.map((r) => (
             <Link key={r.to} to={r.to} className="btn small">
-              ▶ {r.label}
+              <Icon name="play" /> {r.label}
             </Link>
           ))}
         </div>
       )}
 
       {!items.length ? (
-        <div className="empty-note">Không có mục {kind.label.toLowerCase()} nào cần ôn. 🎉</div>
+        <div className="empty-note">Không có mục {kind.label.toLowerCase()} nào cần ôn. <Icon name="celebrate" /></div>
       ) : (
         <div className="item-list">
           {items.map((x) => (
@@ -102,7 +103,7 @@ export default function MistakesPage() {
                 {x.sub && <span className="item-sub">{x.sub}</span>}
               </Link>
               <button type="button" className="btn secondary small" onClick={() => marks.setMark(x.key, '')} title="Bỏ khỏi sổ lỗi sai">
-                ✓ Đã hiểu
+                <Icon name="check" /> Đã hiểu
               </button>
             </div>
           ))}

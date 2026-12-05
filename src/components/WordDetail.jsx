@@ -1,9 +1,10 @@
 import { isV3 } from '../lessons.js';
 import { Link } from '../router.jsx';
+import Icon from './Icon.jsx';
 
 const MARKS = [
-  ['k', '✅ Đã thuộc'],
-  ['r', '🔁 Cần ôn'],
+  ['k', 'Đã thuộc', 'correct'],
+  ['r', 'Cần ôn', 'retry'],
 ];
 
 // Everything about one word: pinyin, meaning, marks, phrases and example sentences.
@@ -19,7 +20,7 @@ export default function WordDetail({ word, mark, onMark, speech, pageLink = fals
         {isV3(hanzi) && <span className="badge-v3">3.0</span>}
         {speech.supported && (
           <button type="button" className={'speak-btn mini' + speaking(id)} aria-label={'Nghe ' + hanzi} onClick={() => speech.speak(hanzi, id)}>
-            🔊
+            <Icon name="audio" />
           </button>
         )}
       </div>
@@ -27,9 +28,9 @@ export default function WordDetail({ word, mark, onMark, speech, pageLink = fals
       <div className="wd-meaning">{meaning}</div>
       {pageLink && <Link to={'/word/' + encodeURIComponent(hanzi)} className="link-btn">Mở trang từ →</Link>}
       <div className="wd-marks">
-        {MARKS.map(([s, label]) => (
+        {MARKS.map(([s, label, icon]) => (
           <button key={s} type="button" className={'mark-btn' + (mark === s ? ' active' : '')} data-s={s} onClick={() => onMark(s)}>
-            {label}
+            <Icon name={icon} /> {label}
           </button>
         ))}
       </div>
@@ -52,7 +53,7 @@ export default function WordDetail({ word, mark, onMark, speech, pageLink = fals
             {sZh}{' '}
             {speech.supported && (
               <button type="button" className={'link-btn' + speaking(id + 's' + i)} aria-label="Nghe câu" onClick={() => speech.speak(sZh, id + 's' + i)}>
-                🔊
+                <Icon name="audio" />
               </button>
             )}
           </div>

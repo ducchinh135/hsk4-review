@@ -1,4 +1,5 @@
 import { LETTERS6, filledText, isFull, usedWords } from '../reading.js';
+import Icon from './Icon.jsx';
 
 const BLANK = '___';
 
@@ -76,7 +77,7 @@ export default function FillSet({ set, fill, graded, showPinyin, onTogglePinyin,
 
       {graded && (
         <div className={'quiz-reveal ' + (graded.score === 5 ? 'ok' : 'bad')}>
-          {graded.score === 5 ? '✅' : '❌'} {graded.score}/5
+          <Icon name={graded.score === 5 ? 'correct' : 'wrong'} /> {graded.score}/5
           <button type="button" className="link-btn small" onClick={onTogglePinyin}>
             {showPinyin ? 'Ẩn pinyin' : 'Hiện pinyin'}
           </button>
@@ -99,7 +100,7 @@ export default function FillSet({ set, fill, graded, showPinyin, onTogglePinyin,
                 <div className="hz">{filledText(item.text, set.words[item.answer].text)}</div>
                 {showPinyin && <div className="py">{item.pinyin}</div>}
                 <div className="quiz-reveal-sub">{item.vi}</div>
-                <div className="quiz-reveal-sub">💡 {item.explain}</div>
+                <div className="quiz-reveal-sub"><Icon name="hint" /> {item.explain}</div>
               </div>
             )}
           </div>

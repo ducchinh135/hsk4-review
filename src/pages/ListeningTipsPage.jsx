@@ -1,6 +1,7 @@
 import { useApp } from '../context/AppContext.jsx';
 import { partById, tipAudioUrl, typeCount } from '../listening.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 // How to do a part of the listening section: the format, the traps and a tip for each question type.
 export default function ListeningTipsPage({ part: partId }) {
@@ -13,7 +14,7 @@ export default function ListeningTipsPage({ part: partId }) {
     const id = `lt-${i}-${k}`;
     return (
       <button type="button" className={'speak-btn mini' + (speech.speakingId === id ? ' speaking' : '')} aria-label="Nghe câu" onClick={() => speech.play(tipAudioUrl(part.id, i, k), id, text)}>
-        🔊
+        <Icon name="audio" />
       </button>
     );
   };
@@ -47,12 +48,12 @@ export default function ListeningTipsPage({ part: partId }) {
         {part.types.map((t) => (
           <section key={t.id} className="lp-tip-section">
             <h3>
-              {t.icon} {t.name}
+              <Icon name={t.icon} /> {t.name}
             </h3>
             <p className="gp-meaning">{t.tip}</p>
             {counts[t.id] > 0 && (
               <Link to={`/listening/${part.id}/practice/${t.id}`} className="btn">
-                Luyện dạng này ▶
+                Luyện dạng này →
               </Link>
             )}
           </section>

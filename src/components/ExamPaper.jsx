@@ -1,5 +1,6 @@
 import { LETTERS, audioUrl, clipsOf, filledText, hanCount, listeningOf, orderedSentences, toggleLetter, usedWords, writingOf } from '../exam.js';
 import AudioPlayer from './AudioPlayer.jsx';
+import Icon from './Icon.jsx';
 
 // `only` (a Set of question numbers) limits a paper to one exam-room screen; without it every question shows.
 const shows = (only) => (no) => !only || only.has(no);
@@ -8,7 +9,7 @@ const Part = ({ nos, show, children }) => (nos.some(show) ? <h3 className="quiz-
 
 const arrow = (s) => [...s].join(' → ');
 const BLANK = '___';
-const WHO = { M: '男', F: '女', N: '', Q: '❓' };
+const WHO = { M: '男', F: '女', N: '', Q: <Icon name="question" /> };
 
 // What shows under a question once it is revealed.
 function Reveal({ ok, children }) {
@@ -55,7 +56,7 @@ export function ListeningPaper({ test, answers, onAnswer, revealed, okOf, audio,
         </div>
         {clips.map((c) => (
           <div key={c.file} className="exam-clip">
-            <span className="exam-clip-label">🎧 {c.label}</span>
+            <span className="exam-clip-label"><Icon name="listening" /> {c.label}</span>
             <AudioPlayer src={audioUrl(c.file)} />
           </div>
         ))}
@@ -83,7 +84,7 @@ export function ListeningPaper({ test, answers, onAnswer, revealed, okOf, audio,
         {shown && (
           <div className="rd-item-explain">
             <Reveal ok={okOf(q.no)}>
-              {given === undefined ? '⚪ Chưa trả lời' : okOf(q.no) ? '✅ Đúng' : '❌ Sai'} — đáp án: {q.kind === 'tf' ? (q.answer ? '√' : '×') : LETTERS[q.answer]}
+              {given === undefined ? <><Icon name="unanswered" /> Chưa trả lời</> : okOf(q.no) ? <><Icon name="correct" /> Đúng</> : <><Icon name="wrong" /> Sai</>} — đáp án: {q.kind === 'tf' ? (q.answer ? '√' : '×') : LETTERS[q.answer]}
             </Reveal>
             <div className="exam-script">
               {q.script.map((l, i) => (
@@ -92,10 +93,10 @@ export function ListeningPaper({ test, answers, onAnswer, revealed, okOf, audio,
                   {l.text}
                 </div>
               ))}
-              {q.part === 3 && <div className="rd-text-line">❓ {q.question}</div>}
+              {q.part === 3 && <div className="rd-text-line"><Icon name="question" /> {q.question}</div>}
             </div>
             {q.vi && <div className="quiz-reveal-sub" style={{ whiteSpace: 'pre-line' }}>{q.vi}</div>}
-            {q.explain && <div className="quiz-reveal-sub">💡 {q.explain}</div>}
+            {q.explain && <div className="quiz-reveal-sub"><Icon name="hint" /> {q.explain}</div>}
           </div>
         )}
       </div>
@@ -163,10 +164,10 @@ export function ReadingPaper({ test, answers, onAnswer, revealed, okOf, only }) 
                 <WithBlank text={it.text} blank={select} />
                 {shown && (
                   <div className="rd-item-explain">
-                    <Reveal ok={okOf(it.no)}>{okOf(it.no) ? '✅ Đúng' : `❌ Sai — đáp án: ${LETTERS[it.answer]} ${s.words[it.answer]}`}</Reveal>
+                    <Reveal ok={okOf(it.no)}>{okOf(it.no) ? <><Icon name="correct" /> Đúng</> : <><Icon name="wrong" /> Sai — đáp án: {LETTERS[it.answer]} {s.words[it.answer]}</>}</Reveal>
                     <div className="hz">{filledText(it.text, s.words[it.answer])}</div>
                     {it.vi && <div className="quiz-reveal-sub">{it.vi}</div>}
-                    {it.explain && <div className="quiz-reveal-sub">💡 {it.explain}</div>}
+                    {it.explain && <div className="quiz-reveal-sub"><Icon name="hint" /> {it.explain}</div>}
                   </div>
                 )}
               </div>
@@ -209,10 +210,10 @@ export function ReadingPaper({ test, answers, onAnswer, revealed, okOf, only }) 
         )}
         {shown && (
           <div className="rd-item-explain">
-            <Reveal ok={okOf(q.no)}>{okOf(q.no) ? `✅ Đúng: ${arrow(q.answer)}` : `❌ Sai${order.length === 3 ? ` — bạn xếp ${arrow(order)}` : ''} · Đúng: ${arrow(q.answer)}`}</Reveal>
+            <Reveal ok={okOf(q.no)}>{okOf(q.no) ? <><Icon name="correct" /> Đúng: {arrow(q.answer)}</> : <><Icon name="wrong" /> Sai{order.length === 3 ? ` — bạn xếp ${arrow(order)}` : ''} · Đúng: {arrow(q.answer)}</>}</Reveal>
             <p className="rd-para">{orderedSentences(q).join('')}</p>
             {q.vi && <div className="quiz-reveal-sub">{q.vi}</div>}
-            {q.explain && <div className="quiz-reveal-sub">💡 {q.explain}</div>}
+            {q.explain && <div className="quiz-reveal-sub"><Icon name="hint" /> {q.explain}</div>}
           </div>
         )}
       </div>
@@ -247,9 +248,9 @@ export function ReadingPaper({ test, answers, onAnswer, revealed, okOf, only }) 
             {shown && (
               <>
                 <Reveal ok={okOf(q.no)}>
-                  {given === undefined ? '⚪ Chưa trả lời' : okOf(q.no) ? '✅ Đúng' : '❌ Sai'} — đáp án: {LETTERS[q.answer]}
+                  {given === undefined ? <><Icon name="unanswered" /> Chưa trả lời</> : okOf(q.no) ? <><Icon name="correct" /> Đúng</> : <><Icon name="wrong" /> Sai</>} — đáp án: {LETTERS[q.answer]}
                 </Reveal>
-                {q.explain && <div className="quiz-reveal-sub">💡 {q.explain}</div>}
+                {q.explain && <div className="quiz-reveal-sub"><Icon name="hint" /> {q.explain}</div>}
               </>
             )}
           </div>
@@ -327,10 +328,10 @@ export function WritingPaper({ test, answers, onAnswer, revealed, okOf, onCheck,
             {shown && (
               <div className="rd-item-explain">
                 <Reveal ok={okOf(q.no)}>
-                  {!text.trim() ? '⚪ Chưa trả lời' : okOf(q.no) ? '✅ Đúng' : '❌ Sai'} — đáp án: {q.answers.join(' / ')}
+                  {!text.trim() ? <><Icon name="unanswered" /> Chưa trả lời</> : okOf(q.no) ? <><Icon name="correct" /> Đúng</> : <><Icon name="wrong" /> Sai</>} — đáp án: {q.answers.join(' / ')}
                 </Reveal>
                 {q.vi && <div className="quiz-reveal-sub">{q.vi}</div>}
-                {q.explain && <div className="quiz-reveal-sub">💡 {q.explain}</div>}
+                {q.explain && <div className="quiz-reveal-sub"><Icon name="hint" /> {q.explain}</div>}
               </div>
             )}
           </div>
@@ -365,13 +366,13 @@ export function WritingPaper({ test, answers, onAnswer, revealed, okOf, onCheck,
                 <div className="quiz-reveal-sub">Câu mẫu của sách:</div>
                 <div className="hz">{q.answer}</div>
                 {q.vi && <div className="quiz-reveal-sub">{q.vi}</div>}
-                {q.explain && <div className="quiz-reveal-sub">💡 {q.explain}</div>}
+                {q.explain && <div className="quiz-reveal-sub"><Icon name="hint" /> {q.explain}</div>}
                 <div className="controls exam-modes">
                   <button type="button" className={'btn' + (mark === 'ok' ? '' : ' secondary')} onClick={() => onSelf(q.no, 'ok')}>
-                    ✅ Mình viết đúng
+                    <Icon name="correct" /> Mình viết đúng
                   </button>
                   <button type="button" className={'btn' + (mark === 'bad' ? '' : ' secondary')} onClick={() => onSelf(q.no, 'bad')}>
-                    ❌ Chưa đúng
+                    <Icon name="wrong" /> Chưa đúng
                   </button>
                 </div>
               </div>

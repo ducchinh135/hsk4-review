@@ -1,6 +1,8 @@
+import Icon from './Icon.jsx';
+
 const MARKS = [
-  ['k', '✅ Đã nắm'],
-  ['r', '🔁 Cần ôn'],
+  ['k', 'Đã nắm', 'correct'],
+  ['r', 'Cần ôn', 'retry'],
 ];
 
 // The sentence with every occurrence of `word` in bold.
@@ -14,7 +16,7 @@ export default function ComparePair({ pair, mark, onMark, speech }) {
   const speakBtn = (text, id, label) =>
     speech.supported && (
       <button type="button" className={'link-btn' + (speech.speakingId === id ? ' speaking' : '')} aria-label={label} onClick={() => speech.speak(text, id)}>
-        🔊
+        <Icon name="audio" />
       </button>
     );
   return (
@@ -65,11 +67,11 @@ export default function ComparePair({ pair, mark, onMark, speech }) {
               )}
             </div>
           ))}
-          <div className="cp-tip">💡 {pair.tip}</div>
+          <div className="cp-tip"><Icon name="hint" /> {pair.tip}</div>
           <div className="wd-marks">
-            {MARKS.map(([s, label]) => (
+            {MARKS.map(([s, label, icon]) => (
               <button key={s} type="button" className={'mark-btn' + (mark === s ? ' active' : '')} data-s={s} onClick={() => onMark(s)}>
-                {label}
+                <Icon name={icon} /> {label}
               </button>
             ))}
           </div>

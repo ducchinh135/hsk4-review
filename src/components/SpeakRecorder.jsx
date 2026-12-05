@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { SPEAK_SECONDS, clock } from '../output.js';
+import Icon from './Icon.jsx';
 
 // A 2-minute timer with an optional voice recording. The recording stays in the page only (never uploaded)
 // and is dropped when the learner records again or leaves.
@@ -94,21 +95,21 @@ export default function SpeakRecorder() {
       </div>
       {state === 'running' ? (
         <button type="button" className="btn" onClick={finish}>
-          ⏹ Xong
+          <Icon name="stop" /> Xong
         </button>
       ) : (
         <div className="sp-rec-actions">
           {canRecord && (
             <button type="button" className="btn" disabled={state === 'asking'} onClick={() => start(true)}>
-              {state === 'asking' ? 'Đang chờ cho phép micro…' : state === 'done' ? '🎙️ Thu lại' : '🎙️ Bấm giờ và thu âm'}
+              {state === 'asking' ? 'Đang chờ cho phép micro…' : state === 'done' ? <><Icon name="mic" /> Thu lại</> : <><Icon name="mic" /> Bấm giờ và thu âm</>}
             </button>
           )}
           <button type="button" className="btn secondary" disabled={state === 'asking'} onClick={() => start(false)}>
-            ⏱ Chỉ bấm giờ
+            <Icon name="time" /> Chỉ bấm giờ
           </button>
         </div>
       )}
-      {state === 'running' && rec.current && <div className="sp-note">● Đang thu âm… nói xong thì bấm Xong.</div>}
+      {state === 'running' && rec.current && <div className="sp-note"><Icon name="mic" /> Đang thu âm… nói xong thì bấm Xong.</div>}
       {!canRecord && <div className="sp-note">Trình duyệt này không hỗ trợ thu âm, nên chỉ có đồng hồ.</div>}
       {note && <div className="sp-note">{note}</div>}
       {url && (

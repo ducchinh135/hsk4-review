@@ -4,6 +4,7 @@ import { COUNTS, FILTERS, GAMES, ORDERS, loadSettings, poolFor, saveSettings } f
 import { LESSON_LABELS, LESSON_ORDER } from '../lessons.js';
 import FallSpeed from '../components/FallSpeed.jsx';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 function ModePicker({ game, onClose }) {
   useEffect(() => {
@@ -16,7 +17,7 @@ function ModePicker({ game, onClose }) {
       <div className="modal-box">
         <div className="mode-head">
           <h2 id="modeTitle">Chọn chế độ {game.name}</h2>
-          <button type="button" className="mode-close" aria-label="Đóng" onClick={onClose}>✕</button>
+          <button type="button" className="mode-close" aria-label="Đóng" onClick={onClose}><Icon name="close" /></button>
         </div>
         <div className="mode-grid">
           {game.modes.map((m) => (
@@ -62,14 +63,14 @@ export default function GamesHubPage() {
         {select('filter', 'Bộ lọc', FILTERS)}
         {select('order', 'Thứ tự', ORDERS)}
         {select('count', 'Số lượng', COUNTS.map((c) => [c, c === 'all' ? 'Tất cả' : c + ' từ']))}
-        <FallSpeed className="game-select" label="☄️ Tốc độ rơi" value={settings.fallSec} onChange={(v) => set('fallSec', v)} />
+        <FallSpeed className="game-select" label={<><Icon name="meteor" /> Tốc độ rơi</>} value={settings.fallSec} onChange={(v) => set('fallSec', v)} />
       </div>
       <div className="game-count">{n} từ phù hợp</div>
       <div className="practice-hub">
         {GAMES.map((g) => {
           const body = (
             <>
-              <div className="exercise-name">{g.icon} {g.name}</div>
+              <div className="exercise-name"><Icon name={g.icon} /> {g.name}</div>
               <div className="exercise-desc">{g.desc}</div>
               <div className="exercise-count">{n ? `${play} từ` : 'Không có từ phù hợp'}</div>
             </>

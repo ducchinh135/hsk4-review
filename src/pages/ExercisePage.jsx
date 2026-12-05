@@ -7,6 +7,7 @@ import { useRunXp } from '../hooks/useProgress.js';
 import { ALL_WORDS, LESSON_LABELS, WORD_BY_HANZI } from '../lessons.js';
 import { QUIZ_TYPES, buildQuiz } from '../quiz.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 const TYPE_LABEL = Object.fromEntries(QUIZ_TYPES);
 
@@ -83,18 +84,18 @@ export default function ExercisePage({ type, review = false }) {
             ))}
           </div>
         ) : answeredCount > 0 ? (
-          <div className="srs-note">🎉 Không sai câu nào!</div>
+          <div className="srs-note"><Icon name="celebrate" /> Không sai câu nào!</div>
         ) : (
           <div className="filter-note">Bạn chưa trả lời câu nào.</div>
         )}
         <div className="controls">
           {wrong.length > 0 && (
             <button className="btn" onClick={() => restart(wrong)}>
-              🔁 Làm lại câu sai
+              <Icon name="retry" /> Làm lại câu sai
             </button>
           )}
           <button className="btn" onClick={() => restart(words)}>
-            🔀 Xáo trộn làm lại
+            <Icon name="shuffle" /> Xáo trộn làm lại
           </button>
           {back}
         </div>
@@ -121,9 +122,9 @@ export default function ExercisePage({ type, review = false }) {
     };
     const sectionBadge = q.isExtended
       ? q.type === 'fill'
-        ? '📗 Câu mở rộng'
-        : '📗 Từ mở rộng'
-      : '📘 Từ vựng chính';
+        ? <><Icon name="extra" /> Câu mở rộng</>
+        : <><Icon name="extra" /> Từ mở rộng</>
+      : <><Icon name="grammar" /> Từ vựng chính</>;
     body = (
       <div className="fillblank-box">
         <div className="progress">
@@ -137,7 +138,7 @@ export default function ExercisePage({ type, review = false }) {
         {answered && (
           <div className={'quiz-reveal ' + (answered.ok ? 'ok' : 'bad')}>
             <div>
-              {answered.ok ? '✅ ' : '❌ '}
+              {answered.ok ? <Icon name="correct" /> : <Icon name="wrong" />}{' '}
               {target[0]} · {target[1]} · {target[2]}
             </div>
             {q.isPhrase && (
@@ -154,20 +155,20 @@ export default function ExercisePage({ type, review = false }) {
         )}
         <div className="controls">
           <button className="btn secondary" onClick={() => go((index - 1 + n) % n)}>
-            ◀ Câu trước
+            ← Câu trước
           </button>
           {index + 1 < n ? (
             <button key={'next' + index} className="btn" autoFocus={!!answered} onClick={() => go(index + 1)}>
-              Câu tiếp ▶
+              Câu tiếp →
             </button>
           ) : (
             <button key={'done' + index} className="btn" autoFocus={!!answered} onClick={() => setState((s) => ({ ...s, showDone: true }))}>
-              Xem kết quả ▶
+              Xem kết quả →
             </button>
           )}
           {answeredCount > 0 && index + 1 < n && (
             <button className="btn secondary" onClick={() => setState((s) => ({ ...s, showDone: true }))}>
-              🏁 Kết quả ({score}/{answeredCount})
+              <Icon name="finish" /> Kết quả ({score}/{answeredCount})
             </button>
           )}
         </div>
@@ -236,12 +237,12 @@ export default function ExercisePage({ type, review = false }) {
         <>
           {renderGridGroup(
             coreIndices,
-            `📘 Phần 1: Từ vựng chính (Câu 1 – ${coreIndices.length})`,
+            <><Icon name="grammar" /> Phần 1: Từ vựng chính (Câu 1 – {coreIndices.length})</>,
             'Ôn từ gốc trong bài'
           )}
           {renderGridGroup(
             extIndices,
-            `📗 Phần 2: ${type === 'fill' ? 'Câu bài tập mở rộng' : 'Từ & cụm từ mở rộng'} (Câu ${coreIndices.length + 1} – ${n})`,
+            <><Icon name="extra" /> Phần 2: {type === 'fill' ? 'Câu bài tập mở rộng' : 'Từ & cụm từ mở rộng'} (Câu {coreIndices.length + 1} – {n})</>,
             type === 'fill' ? 'Luyện thêm ngữ cảnh câu mới' : 'Luyện cụm từ ghép theo sách HSK 4'
           )}
         </>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Icon from './Icon.jsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -12,10 +13,10 @@ export default function ChoiceQuestion({ q, answered, onAnswer }) {
       {!answered && (
         <div className="lp-peek">
           {peek ? (
-            <span className="lp-peek-text">❓ {q.question.text}</span>
+            <span className="lp-peek-text"><Icon name="question" /> {q.question.text}</span>
           ) : (
             <button type="button" className="link-btn small" onClick={() => setPeek(true)}>
-              👁 Xem câu hỏi
+              <Icon name="eye" /> Xem câu hỏi
             </button>
           )}
         </div>

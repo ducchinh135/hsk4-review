@@ -1,4 +1,5 @@
 import { GOALS } from '../progress.js';
+import Icon from './Icon.jsx';
 
 // A ring showing value / max, with the value in the middle.
 export function XpRing({ value, max, size = 64, label }) {
@@ -10,14 +11,15 @@ export function XpRing({ value, max, size = 64, label }) {
       <circle cx="32" cy="32" r={r} className="xp-ring-bg" />
       <circle cx="32" cy="32" r={r} className="xp-ring-fg" strokeDasharray={c} strokeDashoffset={c * (1 - k)} transform="rotate(-90 32 32)" />
       <text x="32" y="36" textAnchor="middle" className="xp-ring-text">
-        {k >= 1 ? '💧' : value}
+        {k >= 1 ? '' : value}
       </text>
+      {k >= 1 && <Icon name="water" size={24} x={20} y={20} className="xp-ring-icon" />}
     </svg>
   );
 }
 
 const WEEK = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-// This week (Monday to Sunday): 🔥 on study days, 🧊 on days a freeze covered, today outlined.
+// This week (Monday to Sunday): a flame on study days, a snowflake on days a freeze covered, today outlined.
 export function WeekStrip({ dayXp, today, frozen, studied = 10 }) {
   const monday = today - ((today + 3) % 7); // day 0 (1970-01-01) was a Thursday
   return (
@@ -28,7 +30,7 @@ export function WeekStrip({ dayXp, today, frozen, studied = 10 }) {
         const ice = frozen.includes(d);
         return (
           <div key={name} className={'week-day' + (d === today ? ' today' : '') + (done ? ' done' : '') + (d > today ? ' future' : '')}>
-            <span className="week-icon" aria-hidden="true">{done ? '🔥' : ice ? '🧊' : '·'}</span>
+            <span className="week-icon" aria-hidden="true">{done ? <Icon name="streak" /> : ice ? <Icon name="freeze" /> : '·'}</span>
             <span className="week-name">{name}</span>
           </div>
         );
@@ -42,7 +44,7 @@ export function QuestList({ quests }) {
     <ul className="quest-list">
       {quests.map((q) => (
         <li key={q.id} className={'quest' + (q.complete ? ' complete' : '')}>
-          <span className="quest-check" aria-hidden="true">{q.complete ? '✓' : ''}</span>
+          <span className="quest-check" aria-hidden="true">{q.complete ? <Icon name="check" /> : ''}</span>
           <span className="quest-text">
             <span className="quest-label">{q.label}</span>
             <span className="bar quest-bar">

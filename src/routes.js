@@ -7,19 +7,19 @@ import { test3ByNo } from './exam3.js';
 
 // Top-level sections shown in the sidebar. Add an entry here (and its pages below) for a new one.
 export const SECTIONS = [
-  { id: 'dashboard', path: '/dashboard', label: '🏠 Tổng quan', group: null },
-  { id: 'vocab', path: '/vocab/review', label: '📚 Từ vựng', group: 'Học' },
-  { id: 'grammar', path: '/grammar', label: '📖 Ngữ pháp', group: 'Học' },
-  { id: 'compare', path: '/compare', label: '⚖️ Từ dễ nhầm', group: 'Học' },
-  { id: 'listening', path: '/listening/p1', label: '🎧 Nghe hiểu', group: 'Kỹ năng' },
-  { id: 'reading', path: '/reading/p1', label: '📄 Đọc hiểu', group: 'Kỹ năng' },
-  { id: 'speaking', path: '/speaking', label: '🗣️ Nói & Viết', group: 'Kỹ năng' },
-  { id: 'exam', path: '/exam', label: '📝 Luyện đề', group: 'Thi' },
-  { id: 'mistakes', path: '/mistakes', label: '📕 Sổ lỗi sai', group: 'Thi' },
-  { id: 'games', path: '/games', label: '🎮 Game phản xạ', group: 'Khác' },
-  { id: 'tree', path: '/tree', label: '🌳 Cây chữ Hán', group: 'Tôi' },
-  { id: 'badges', path: '/badges', label: '🏅 Huy hiệu', group: 'Tôi' },
-  { id: 'settings', path: '/settings', label: '⚙️ Cài đặt', group: 'Tôi' },
+  { id: 'dashboard', path: '/dashboard', icon: 'home', label: 'Tổng quan', group: null },
+  { id: 'vocab', path: '/vocab/review', icon: 'vocab', label: 'Từ vựng', group: 'Học' },
+  { id: 'grammar', path: '/grammar', icon: 'grammar', label: 'Ngữ pháp', group: 'Học' },
+  { id: 'compare', path: '/compare', icon: 'compare', label: 'Từ dễ nhầm', group: 'Học' },
+  { id: 'listening', path: '/listening/p1', icon: 'listening', label: 'Nghe hiểu', group: 'Kỹ năng' },
+  { id: 'reading', path: '/reading/p1', icon: 'reading', label: 'Đọc hiểu', group: 'Kỹ năng' },
+  { id: 'speaking', path: '/speaking', icon: 'speaking', label: 'Nói & Viết', group: 'Kỹ năng' },
+  { id: 'exam', path: '/exam', icon: 'exam', label: 'Luyện đề', group: 'Thi' },
+  { id: 'mistakes', path: '/mistakes', icon: 'mistakes', label: 'Sổ lỗi sai', group: 'Thi' },
+  { id: 'games', path: '/games', icon: 'games', label: 'Game phản xạ', group: 'Khác' },
+  { id: 'tree', path: '/tree', icon: 'tree', label: 'Cây chữ Hán', group: 'Tôi' },
+  { id: 'badges', path: '/badges', icon: 'badges', label: 'Huy hiệu', group: 'Tôi' },
+  { id: 'settings', path: '/settings', icon: 'settings', label: 'Cài đặt', group: 'Tôi' },
 ];
 
 // Sidebar group headings, in order (the dashboard has none and sits on top).
@@ -29,11 +29,11 @@ const SINGLE = ['tree', 'badges', 'settings'];
 
 // The phone bottom bar. `learn` and `me` open a sheet instead of a page ("Sổ lỗi" comes with Part 3).
 export const BOTTOM_TABS = [
-  { id: 'dashboard', path: '/dashboard', icon: '🏠', label: 'Tổng quan' },
-  { id: 'learn', icon: '📚', label: 'Học' },
-  { id: 'exam', path: '/exam', icon: '📝', label: 'Phòng thi' },
-  { id: 'mistakes', path: '/mistakes', icon: '📕', label: 'Sổ lỗi' },
-  { id: 'me', icon: '👤', label: 'Tôi' },
+  { id: 'dashboard', path: '/dashboard', icon: 'home', label: 'Tổng quan' },
+  { id: 'learn', icon: 'vocab', label: 'Học' },
+  { id: 'exam', path: '/exam', icon: 'exam', label: 'Phòng thi' },
+  { id: 'mistakes', path: '/mistakes', icon: 'mistakes', label: 'Sổ lỗi' },
+  { id: 'me', icon: 'user', label: 'Tôi' },
 ];
 // Sections listed in the "Học" sheet.
 export const LEARN_SECTIONS = ['vocab', 'grammar', 'compare', 'listening', 'reading', 'speaking', 'games'];
@@ -48,21 +48,21 @@ export const isResumable = (page) => page !== 'dashboard' && !SINGLE.includes(pa
 
 // Tabs inside the vocabulary section.
 export const PAGES = [
-  { page: 'words', path: '/vocab/words', label: '📚 Từ vựng' },
-  { page: 'review', path: '/vocab/review', label: '📇 Ôn tập' },
-  { page: 'practice', path: '/vocab/practice', label: '📝 Thực hành' },
+  { page: 'words', path: '/vocab/words', icon: 'vocab', label: 'Từ vựng' },
+  { page: 'review', path: '/vocab/review', icon: 'flashcards', label: 'Ôn tập' },
+  { page: 'practice', path: '/vocab/practice', icon: 'pencil', label: 'Thực hành' },
 ];
 
 // Tabs inside the grammar section.
 export const GRAMMAR_PAGES = [
-  { page: 'grammar', path: '/grammar', label: '📖 Lý thuyết' },
-  { page: 'grammar-practice', path: '/grammar/practice', label: '📝 Luyện tập' },
+  { page: 'grammar', path: '/grammar', icon: 'grammar', label: 'Lý thuyết' },
+  { page: 'grammar-practice', path: '/grammar/practice', icon: 'pencil', label: 'Luyện tập' },
 ];
 
 // Tabs inside the confusable-words section.
 export const COMPARE_PAGES = [
-  { page: 'compare', path: '/compare', label: '⚖️ So sánh' },
-  { page: 'compare-practice', path: '/compare/practice', label: '📝 Luyện tập' },
+  { page: 'compare', path: '/compare', icon: 'compare', label: 'So sánh' },
+  { page: 'compare-practice', path: '/compare/practice', icon: 'pencil', label: 'Luyện tập' },
 ];
 
 export const PAGE_TITLES = {

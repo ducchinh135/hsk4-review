@@ -19,6 +19,7 @@ import {
 } from '../grammar.js';
 import { LESSON_LABELS } from '../lessons.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 const REVIEW_MAX = 30;
 const theoryLink = (id) => '/grammar#' + id;
@@ -60,10 +61,10 @@ export default function GrammarPracticePage({ scope }) {
   if (!n) {
     body = (
       <div className="fillblank-box quiz-done">
-        <div className="filter-note">{review ? 'Chưa có điểm ngữ pháp nào cần ôn. 🎉' : 'Nội dung bài này đang được soạn.'}</div>
+        <div className="filter-note">{review ? <>Chưa có điểm ngữ pháp nào cần ôn. <Icon name="celebrate" /></> : 'Nội dung bài này đang được soạn.'}</div>
         <div className="controls">
           <Link to="/grammar" className="btn secondary">
-            📖 Về Lý thuyết
+            <Icon name="grammar" /> Về Lý thuyết
           </Link>
         </div>
       </div>
@@ -82,12 +83,12 @@ export default function GrammarPracticePage({ scope }) {
             <div className="quiz-label">Điểm ngữ pháp có câu sai</div>
             {wrongIds.map((id) => (
               <div key={id} className="quiz-reveal bad">
-                <Link to={theoryLink(id)}>📖 {POINT_BY_ID[id].title}</Link>
+                <Link to={theoryLink(id)}><Icon name="grammar" /> {POINT_BY_ID[id].title}</Link>
               </div>
             ))}
           </div>
         ) : answeredCount > 0 ? (
-          <div className="srs-note">🎉 Không sai câu nào!</div>
+          <div className="srs-note"><Icon name="celebrate" /> Không sai câu nào!</div>
         ) : (
           <div className="filter-note">Bạn chưa trả lời câu nào.</div>
         )}
@@ -100,7 +101,7 @@ export default function GrammarPracticePage({ scope }) {
                 <div key={id} className="grammar-review-row">
                   <span>{POINT_BY_ID[id].title}</span>
                   <button type="button" className={'mark-btn' + (getMark(key) === 'k' ? ' active' : '')} data-s="k" onClick={() => toggleMark(key, 'k')}>
-                    ✅ Đã nắm
+                    <Icon name="correct" /> Đã nắm
                   </button>
                 </div>
               );
@@ -110,14 +111,14 @@ export default function GrammarPracticePage({ scope }) {
         <div className="controls">
           {wrongQs.length > 0 && (
             <button className="btn" onClick={() => restart(retryQuiz(wrongQs))}>
-              🔁 Làm lại câu sai
+              <Icon name="retry" /> Làm lại câu sai
             </button>
           )}
           <button className="btn" onClick={() => restart(buildGrammarQuiz(source.points, { max }))}>
-            🔀 Làm lượt mới
+            <Icon name="shuffle" /> Làm lượt mới
           </button>
           <Link to="/grammar" className="btn secondary">
-            📖 Về Lý thuyết
+            <Icon name="grammar" /> Về Lý thuyết
           </Link>
         </div>
       </div>
@@ -148,31 +149,31 @@ export default function GrammarPracticePage({ scope }) {
         {answered && (
           <div className={'quiz-reveal ' + (answered.ok ? 'ok' : 'bad')}>
             <div>
-              {answered.ok ? '✅ Đúng' : '❌ Sai'}
+              {answered.ok ? <><Icon name="correct" /> Đúng</> : <><Icon name="wrong" /> Sai</>}
               {q.type === 'order' && ' · ' + q.answer}
             </div>
             {q.type === 'choice' && <div className="quiz-reveal-sub">{q.explain}</div>}
             <div className="quiz-reveal-sub">
-              <Link to={theoryLink(q.pointId)}>📖 Xem lý thuyết: {point.title}</Link>
+              <Link to={theoryLink(q.pointId)}><Icon name="grammar" /> Xem lý thuyết: {point.title}</Link>
             </div>
           </div>
         )}
         <div className="controls">
           <button className="btn secondary" onClick={() => go((index - 1 + n) % n)}>
-            ◀ Câu trước
+            ← Câu trước
           </button>
           {index + 1 < n ? (
             <button key={'next' + index} className="btn" autoFocus={!!answered} onClick={() => go(index + 1)}>
-              Câu tiếp ▶
+              Câu tiếp →
             </button>
           ) : (
             <button key={'done' + index} className="btn" autoFocus={!!answered} onClick={finish}>
-              Xem kết quả ▶
+              Xem kết quả →
             </button>
           )}
           {answeredCount > 0 && index + 1 < n && (
             <button className="btn secondary" onClick={finish}>
-              🏁 Kết quả ({score}/{answeredCount})
+              <Icon name="finish" /> Kết quả ({score}/{answeredCount})
             </button>
           )}
         </div>

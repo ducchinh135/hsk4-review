@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { isMuted, sfx } from '../sfx.js';
+import Icon from './Icon.jsx';
 
 // Counts from 0 up to `to` over about 0.8 s (at once when motion is reduced).
 function useCountUp(to) {
@@ -44,16 +45,16 @@ export default function Celebration({ data, badges, onClose }) {
       <div className="celebrate" role="dialog" aria-modal="true" aria-label="Kết quả lượt học">
         {data.levelUp ? (
           <div className="celebrate-level">
-            🌳 Cây đã lên cấp <b>{data.levelUp.name}</b>!
+            <Icon name="tree" /> Cây đã lên cấp <b>{data.levelUp.name}</b>!
           </div>
         ) : null}
         <div className="celebrate-xp">
           +{xp} <span>XP</span>
         </div>
-        {data.bonus && <div className="celebrate-note">🎁 Xong cả 3 nhiệm vụ hôm nay: +10 XP</div>}
+        {data.bonus && <div className="celebrate-note"><Icon name="gift" /> Xong cả 3 nhiệm vụ hôm nay: +10 XP</div>}
         <div className="celebrate-row">
           <div className="celebrate-label">
-            Mục tiêu hôm nay {data.goalHit && <b className="celebrate-hit">💧 Đã tưới cây!</b>}
+            Mục tiêu hôm nay {data.goalHit && <b className="celebrate-hit"><Icon name="water" /> Đã tưới cây!</b>}
           </div>
           <div className="bar celebrate-bar">
             <i style={{ width: pct + '%' }} />
@@ -63,12 +64,12 @@ export default function Celebration({ data, badges, onClose }) {
           </div>
         </div>
         <div className={'celebrate-streak' + (data.lit ? ' lit' : '')}>
-          <span className="flame" aria-hidden="true">🔥</span> Chuỗi {data.streak} ngày
+          <span className="flame" aria-hidden="true"><Icon name="streak" /></span> Chuỗi {data.streak} ngày
           {data.lit && <span className="celebrate-note"> · hôm nay đã tính!</span>}
         </div>
         {data.newLeaves.length > 0 && (
           <div className="celebrate-row">
-            <div className="celebrate-label">🍃 {data.newLeaves.length} lá mới trên cây</div>
+            <div className="celebrate-label"><Icon name="leaf" /> {data.newLeaves.length} lá mới trên cây</div>
             <div className="celebrate-leaves">
               {data.newLeaves.slice(0, 12).map((h) => (
                 <span key={h} className="leaf-chip han">
@@ -85,7 +86,7 @@ export default function Celebration({ data, badges, onClose }) {
             <div className="celebrate-badges">
               {badgeInfo.map((b) => (
                 <span key={b.id} className="badge-chip">
-                  {b.icon} {b.label}
+                  <Icon name={b.icon} /> {b.label}
                 </span>
               ))}
             </div>

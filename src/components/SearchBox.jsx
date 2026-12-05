@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { navigate } from '../router.jsx';
+import Icon from './Icon.jsx';
 
 const isTyping = (el) => el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
@@ -73,7 +74,7 @@ export default function SearchBox() {
 
   return (
     <div className="searchbox" ref={box} role="search">
-      <span className="searchbox-icon" aria-hidden="true">🔍</span>
+      <span className="searchbox-icon" aria-hidden="true"><Icon name="search" /></span>
       <input
         ref={input}
         type="search"

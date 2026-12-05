@@ -4,6 +4,7 @@ import { GoalChoices } from '../components/ProgressBits.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { studyDay } from '../day.js';
 import { isMuted, setMuted } from '../sfx.js';
+import Icon from '../components/Icon.jsx';
 
 // Days from today until the exam date ('YYYY-MM-DD'), or null.
 export function daysUntil(date, now = new Date()) {
@@ -23,7 +24,7 @@ export default function SettingsPage({ onLogin }) {
     <div className="settings-page">
       <section className="card settings-box">
         <h2>Mục tiêu mỗi ngày</h2>
-        <p className="muted">Đạt mục tiêu thì cây được tưới 💧. Một ngày có từ 10 XP là ngày có học, giữ được chuỗi.</p>
+        <p className="muted">Đạt mục tiêu thì cây được tưới <Icon name="water" />. Một ngày có từ 10 XP là ngày có học, giữ được chuỗi.</p>
         <GoalChoices goal={settings.goal} onPick={progress.setGoal} />
       </section>
       <section className="card settings-box">

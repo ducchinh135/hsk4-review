@@ -7,6 +7,7 @@ import { METEOR, fallMs, keyMatchesTile, loadSettings, pickWords, saveSettings, 
 import { shuffle } from '../random.js';
 import { Link } from '../router.jsx';
 import { isMuted, setMuted, sfx, unlock } from '../sfx.js';
+import Icon from '../components/Icon.jsx';
 
 const HIT_MS = 700;
 const LASER_MS = 220;
@@ -275,7 +276,7 @@ function MeteorGame() {
           title={s.over === 'lost' ? 'Hết mạng!' : 'Hoàn thành!'}
           stats={[
             ['Bắn hạ', `${s.hits} / ${s.total}`],
-            ['Còn lại', `${s.lives} ❤️`],
+            ['Còn lại', <>{s.lives} <Icon name="heart" fill /></>],
           ]}
           missed={s.missed}
           speech={speech}
@@ -293,11 +294,11 @@ function MeteorGame() {
   return (
     <div className="meteor-screen">
       <div className="meteor-top">
-        <strong>☄️ Bắn thiên thạch</strong>
-        <span className="meteor-lives" aria-label={`${s.lives} mạng`}>{'❤️'.repeat(s.lives) + '🤍'.repeat(METEOR.lives - s.lives)}</span>
+        <strong><Icon name="meteor" /> Bắn thiên thạch</strong>
+        <span className="meteor-lives" aria-label={`${s.lives} mạng`}>{Array.from({ length: METEOR.lives }, (_, i) => <Icon key={i} name="heart" fill={i < s.lives} />)}</span>
         <span>{s.hits} / {s.total}</span>
         <span className="meteor-top-btns">
-          <button type="button" onClick={toggleMute} aria-pressed={mute} title={mute ? 'Bật âm thanh' : 'Tắt âm thanh'}>{mute ? '🔇' : '🔔'}</button>
+          <button type="button" onClick={toggleMute} aria-pressed={mute} aria-label={mute ? 'Bật âm thanh' : 'Tắt âm thanh'} title={mute ? 'Bật âm thanh' : 'Tắt âm thanh'}><Icon name={mute ? 'mute' : 'audio'} /></button>
           <button type="button" onClick={togglePause}>{s.paused ? 'Chơi tiếp' : 'Tạm dừng'}</button>
           <button type="button" onClick={() => restart(pickWords(loadSettings(), getMark))}>Chơi lại</button>
           <Link to="/games">Thoát</Link>
@@ -319,7 +320,7 @@ function MeteorGame() {
                     <div className="meteor-meaning">
                       {m.word[2]}{' '}
                       {speech.supported && (
-                        <button type="button" className="meteor-ear" aria-label="Nghe từ" onClick={(e) => { e.stopPropagation(); listen(m); }}>🔊</button>
+                        <button type="button" className="meteor-ear" aria-label="Nghe từ" onClick={(e) => { e.stopPropagation(); listen(m); }}><Icon name="audio" /></button>
                       )}
                     </div>
                   ) : (
@@ -358,13 +359,13 @@ function MeteorGame() {
         {s.paused && (
           <div className="meteor-pause">
             <div>Tạm dừng · Enter để chơi tiếp</div>
-            <FallSpeed className="meteor-speed" label="☄️ Tốc độ rơi (áp dụng cho thiên thạch sau)" value={s.firstMs / 1000} onChange={changeSpeed} />
+            <FallSpeed className="meteor-speed" label={<><Icon name="meteor" /> Tốc độ rơi (áp dụng cho thiên thạch sau)</>} value={s.firstMs / 1000} onChange={changeSpeed} />
           </div>
         )}
       </div>
       <div className="meteor-bottom">
         <span className="meteor-keys">Gõ chữ cái pinyin để bắn từng ô (ü gõ v) · Tab: gợi ý · Ctrl: nghe từ · Esc: tạm dừng</span>
-        <button type="button" className="meteor-hint" onClick={() => hint()}>💡 Gợi ý</button>
+        <button type="button" className="meteor-hint" onClick={() => hint()}><Icon name="hint" /> Gợi ý</button>
       </div>
     </div>
   );

@@ -9,12 +9,12 @@ import { QUESTION_BY_ID, promptOf, partById as listeningPart } from './listening
 import { PARTS as READING_PARTS, numbered, questionLabel, unitsOf } from './reading.js';
 
 export const MISTAKE_KINDS = [
-  { id: 'vocab', label: 'Từ vựng', icon: '📚', retry: '/mistakes/vocab' },
-  { id: 'grammar', label: 'Ngữ pháp', icon: '📖', retry: '/grammar/review' },
-  { id: 'compare', label: 'Từ dễ nhầm', icon: '⚖️', retry: '/compare/review' },
-  { id: 'listening', label: 'Nghe', icon: '🎧', retry: null },
-  { id: 'reading', label: 'Đọc', icon: '📄', retry: null },
-  { id: 'exam', label: 'Đề thi', icon: '📝', retry: null },
+  { id: 'vocab', label: 'Từ vựng', icon: 'vocab', retry: '/mistakes/vocab' },
+  { id: 'grammar', label: 'Ngữ pháp', icon: 'grammar', retry: '/grammar/review' },
+  { id: 'compare', label: 'Từ dễ nhầm', icon: 'compare', retry: '/compare/review' },
+  { id: 'listening', label: 'Nghe', icon: 'listening', retry: null },
+  { id: 'reading', label: 'Đọc', icon: 'reading', retry: null },
+  { id: 'exam', label: 'Đề thi', icon: 'exam', retry: null },
 ];
 
 const cut = (s, n = 40) => (s.length > n ? s.slice(0, n) + '…' : s);

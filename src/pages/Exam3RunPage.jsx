@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { useRunXp } from '../hooks/useProgress.js';
 import { ESSAY_MIN, LETTERS, PASS3, SECTIONS3, SECTION3_NAME, blocks3, clearDraft3, examKey3, gradeTest3, hanCount3, isAnswered3, loadDraft3, loadResult3, minutes3, mmss3, saveDraft3, saveResult3, sectionOf3, test3ByNo } from '../exam3.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 // Listening audio: the passage (when the question has one) and then the question, played from the source's server.
 function Clips({ q }) {
@@ -44,7 +45,7 @@ function Options({ q, value, onPick, showKey, opts = q.options, text = true }) {
 const Num = ({ q, ok, show }) => (
   <span className={'e3-no' + (show ? (ok ? ' ok' : ' bad') : '')}>
     {q.no}
-    {show ? (ok ? ' ✓' : ' ✗') : ''}
+    {show ? (ok ? <> <Icon name="check" /></> : <> <Icon name="wrong" /></>) : ''}
   </span>
 );
 
@@ -139,7 +140,7 @@ function Writing({ q, text, setText, mark, setMark, open, setOpen }) {
           <p className="han">{q.sample}</p>
           <div className="e3-letters">
             <span>Bài của bạn:</span>
-            {[['ok', 'Đạt ✓'], ['no', 'Chưa đạt']].map(([k, l]) => (
+            {[['ok', <>Đạt <Icon name="check" /></>], ['no', 'Chưa đạt']].map(([k, l]) => (
               <button key={k} type="button" className={'chip' + (mark === k ? ' active' : '')} onClick={() => setMark(q.no, k)}>
                 {l}
               </button>
@@ -307,11 +308,11 @@ export default function Exam3RunPage({ test: no }) {
           <p className="e3-note">70 câu: Nghe 32 · Đọc 32 · Viết 6. Mỗi phần 100 điểm, đạt từ {PASS3}/300.</p>
           <div className="e3-modes">
             <button type="button" className="e3-mode" onClick={() => start('study')}>
-              <b>📖 Ôn tập</b>
+              <b><Icon name="grammar" /> Ôn tập</b>
               <span>Không giới hạn giờ, có thể bật “Chấm ngay” để thấy đáp án và giải thích khi chọn.</span>
             </button>
             <button type="button" className="e3-mode" onClick={() => start('real')}>
-              <b>⏱ Thi thật · {minutes3(test)} phút</b>
+              <b><Icon name="time" /> Thi thật · {minutes3(test)} phút</b>
               <span>Một đồng hồ cho cả bài, không chấm đến khi nộp. Hết giờ bài tự nộp.</span>
             </button>
           </div>
@@ -338,7 +339,7 @@ export default function Exam3RunPage({ test: no }) {
           ← Các đề 3.0
         </Link>
         <h2>HSK 4 · 3.0 — Đề {test.test}</h2>
-        {left !== null && !review && <span className={'e3-timer' + (left < 300 ? ' low' : '')}>⏱ {mmss3(left)}</span>}
+        {left !== null && !review && <span className={'e3-timer' + (left < 300 ? ' low' : '')}><Icon name="time" /> {mmss3(left)}</span>}
       </div>
 
       {review && (

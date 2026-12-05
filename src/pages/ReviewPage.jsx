@@ -6,6 +6,7 @@ import { LESSON_LABELS } from '../lessons.js';
 import { Link } from '../router.jsx';
 import { GRADE_MARK, SOURCES, gradeCard, isDone, pickSessionWords, startSession } from '../session.js';
 import { store } from '../store.js';
+import Icon from '../components/Icon.jsx';
 
 const SOURCE_KEY = 'hsk4_session_source';
 const GRADES = [
@@ -96,7 +97,7 @@ export default function ReviewPage() {
     <div className="session">
       <div className="session-top">
         <button type="button" className="icon-btn" aria-label="Bắt đầu lại phiên" title="Bắt đầu lại phiên" onClick={() => restart()}>
-          ↺
+          <Icon name="retry" />
         </button>
         <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={session.queue.length} aria-valuenow={session.pos}>
           <i style={{ width: pct + '%' }} />
@@ -111,7 +112,7 @@ export default function ReviewPage() {
         <div className="session-main">
         {done ? (
           <div className="card session-done">
-            <div className="session-done-icon">🎉</div>
+            <div className="session-done-icon"><Icon name="celebrate" /></div>
             <h2>Xong phiên ôn {LESSON_LABELS[lesson]}!</h2>
             <p className="muted">{session.total} thẻ</p>
             <div className="tally">
@@ -132,7 +133,7 @@ export default function ReviewPage() {
           <div className={'card study-card' + (flipped ? ' flipped' : '')} onClick={() => !flipped && setFlipped(true)}>
             {speech.supported && (
               <button type="button" className={'speak-btn mini study-speak' + (speech.speakingId === 'sc-w' ? ' speaking' : '')} aria-label="Nghe từ" onClick={sp(card[0], 'sc-w')}>
-                🔊
+                <Icon name="audio" />
               </button>
             )}
             <div className="study-hanzi">{card[0]}</div>
@@ -146,7 +147,7 @@ export default function ReviewPage() {
                       {card[3]}{' '}
                       {speech.supported && (
                         <button type="button" className="link-btn" aria-label="Nghe câu" onClick={sp(card[3], 'sc-s')}>
-                          🔊
+                          <Icon name="audio" />
                         </button>
                       )}
                     </div>
@@ -182,9 +183,9 @@ export default function ReviewPage() {
         <aside className="session-side">
           <div className="card side-box">
             <div className="side-box-title">Phiên này</div>
-            <div className="tally-row g-good"><span>✅ Nhớ</span><b>{session.tally.good}</b></div>
-            <div className="tally-row g-hard"><span>🟠 Khó</span><b>{session.tally.hard}</b></div>
-            <div className="tally-row g-again"><span>🔁 Quên</span><b>{session.tally.again}</b></div>
+            <div className="tally-row g-good"><span><Icon name="correct" /> Nhớ</span><b>{session.tally.good}</b></div>
+            <div className="tally-row g-hard"><span><Icon name="hard" /> Khó</span><b>{session.tally.hard}</b></div>
+            <div className="tally-row g-again"><span><Icon name="retry" /> Quên</span><b>{session.tally.again}</b></div>
           </div>
           <div className="card side-box">
             <div className="side-box-title">Ôn gì?</div>

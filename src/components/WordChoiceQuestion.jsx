@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import Icon from './Icon.jsx';
 
 // Vocabulary multiple choice: meaning, hanzi, listen and fill questions. Remount (via `key`) per question.
 export default function WordChoiceQuestion({ q, answered, onAnswer, speech }) {
@@ -39,7 +40,7 @@ function Prompt({ q, speech }) {
     return (
       <div className="quiz-prompt">
         <button className={'btn' + (speech.speakingId === 'quiz-listen' ? ' speaking' : '')} onClick={() => speech.speak(target[0], 'quiz-listen')}>
-          🔊 Nghe lại
+          <Icon name="audio" /> Nghe lại
         </button>
       </div>
     );
@@ -48,7 +49,7 @@ function Prompt({ q, speech }) {
   const at = sentence.indexOf(w[0]);
   return (
     <>
-      <div className="fb-hint">💡 Gợi ý nghĩa của từ: {w[2]}</div>
+      <div className="fb-hint"><Icon name="hint" /> Gợi ý nghĩa của từ: {w[2]}</div>
       <div className="fb-sentence">
         {sentence.slice(0, at)}
         <span className="fb-blank">＿＿＿</span>

@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { LESSON_LABELS, LESSON_ORDER } from '../lessons.js';
 import SpeakRecorder from '../components/SpeakRecorder.jsx';
 import { WRITE_MIN, countHan, loadDraft, outputOf, saveDraft } from '../output.js';
+import Icon from '../components/Icon.jsx';
 
 // A model answer, shown line by line with an optional pinyin line and the Vietnamese translation.
 function Sample({ lines, pinyin, speech, idPrefix }) {
@@ -14,7 +15,7 @@ function Sample({ lines, pinyin, speech, idPrefix }) {
           {l.zh}{' '}
           {speech.supported && (
             <button type="button" className={'link-btn' + (speech.speakingId === id ? ' speaking' : '')} aria-label="Nghe câu" onClick={() => speech.speak(l.zh, id)}>
-              🔊
+              <Icon name="audio" />
             </button>
           )}
         </div>
@@ -38,7 +39,7 @@ function WriteBox({ lesson }) {
       <textarea value={text} onChange={(e) => change(e.target.value)} rows={8} placeholder="Viết bài của bạn ở đây (chữ Hán)…" aria-label="Bài viết" lang="zh-Hans" />
       <div className="sp-count">
         <span className={n >= WRITE_MIN ? 'ok' : ''}>
-          {n}/{WRITE_MIN} chữ Hán {n >= WRITE_MIN ? '✓' : ''}
+          {n}/{WRITE_MIN} chữ Hán {n >= WRITE_MIN && <Icon name="check" />}
         </span>
         <span className="sp-saved">Tự lưu trên máy này</span>
         {text && (
@@ -102,7 +103,7 @@ export default function SpeakingPage() {
       {!o && <div className="empty-note">Bài này chưa có đề Nói & Viết. Chọn bài khác ở trên.</div>}
       {o && (
         <>
-          <Task title="🗣️ 说一说 · Nói (2 phút)" work={<SpeakRecorder key={lesson} />} hint={o.speak.hint} sample={o.speak.sample} pinyin={pinyin} speech={speech} id={'sp-' + lesson + '-s'}>
+          <Task title={<><Icon name="speaking" /> 说一说 · Nói (2 phút)</>} work={<SpeakRecorder key={lesson} />} hint={o.speak.hint} sample={o.speak.sample} pinyin={pinyin} speech={speech} id={'sp-' + lesson + '-s'}>
             <div className="sp-intro">
               {o.speak.intro.zh.map((z, i) => (
                 <p key={i} className="zh">{z}</p>
@@ -118,7 +119,7 @@ export default function SpeakingPage() {
               ))}
             </ol>
           </Task>
-          <Task title="✍️ 写一写 · Viết (từ 80 chữ)" work={<WriteBox key={lesson} lesson={lesson} />} hint={o.write.hint} sample={o.write.sample} pinyin={pinyin} speech={speech} id={'sp-' + lesson + '-w'}>
+          <Task title={<><Icon name="writing" /> 写一写 · Viết (từ 80 chữ)</>} work={<WriteBox key={lesson} lesson={lesson} />} hint={o.write.hint} sample={o.write.sample} pinyin={pinyin} speech={speech} id={'sp-' + lesson + '-w'}>
             <div className="zh">{o.write.prompt.zh}</div>
             <div className="vi">{o.write.prompt.vi}</div>
             <div className="sp-title">Đề bài: 《{o.write.title}》</div>

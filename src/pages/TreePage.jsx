@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { WORD_BY_HANZI } from '../lessons.js';
 import { TREE_LEVELS } from '../progress.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 // The 汉字 tree, large: every known word a leaf (tap one to see the word), red fruits for real exams
 // passed, the level and how far the next one is.
@@ -22,7 +23,7 @@ export default function TreePage() {
       </section>
       <aside className="tree-side">
         <div className="card side-box">
-          <div className="tree-level">🌳 {tree.name}</div>
+          <div className="tree-level"><Icon name="tree" /> {tree.name}</div>
           <div className="muted">
             {tree.leaves} lá · {tree.fruits} quả đỏ
           </div>
@@ -41,10 +42,10 @@ export default function TreePage() {
         </div>
         <div className="card side-box">
           {tree.watered ? (
-            <div>💧 Hôm nay cây đã được tưới.</div>
+            <div><Icon name="water" /> Hôm nay cây đã được tưới.</div>
           ) : (
             <div>
-              Kiếm thêm {Math.max(0, goal - todayXp)} XP hôm nay để tưới cây 💧
+              Kiếm thêm {Math.max(0, goal - todayXp)} XP hôm nay để tưới cây <Icon name="water" />
             </div>
           )}
           {tree.wilted && <div className="muted small-text">Lá đang ngả vàng vì mấy hôm nay chưa học. Học một lượt là cây xanh lại.</div>}
@@ -55,7 +56,7 @@ export default function TreePage() {
               <div className="wd-hanzi">{w[0]}</div>
               {speech.supported && (
                 <button type="button" className="speak-btn mini" aria-label={'Nghe ' + w[0]} onClick={() => speech.speak(w[0], 'tree')}>
-                  🔊
+                  <Icon name="audio" />
                 </button>
               )}
             </div>
@@ -70,7 +71,7 @@ export default function TreePage() {
         )}
         {!tree.leaves && (
           <Link to="/vocab/review" className="btn">
-            ▶ Ôn thẻ để mọc lá đầu tiên
+            <Icon name="play" /> Ôn thẻ để mọc lá đầu tiên
           </Link>
         )}
       </aside>

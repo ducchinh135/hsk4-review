@@ -62,7 +62,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
     syncing.current = true;
     pending.current = false;
     run.current = (async () => {
-      say('☁ Đang đồng bộ…');
+      say('Đang đồng bộ…');
       try {
         const r = await api('POST', '/api/sync', { marks: deps.current.getMarks() });
         if (!userRef.current) return false; // logged out while this was in flight: drop the response
@@ -80,12 +80,12 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
         else if (e.status !== 404) throw new Error('exam-sync ' + e.status);
         if (!(await syncProgress())) return false;
         if (first) deps.current.onReplaced();
-        say('☁ Đã đồng bộ');
+        say('Đã đồng bộ');
         clearTimeout(retry.current);
         retry.current = null;
         return true;
       } catch {
-        say('⚠️ Chưa đồng bộ được, sẽ thử lại', true);
+        say('Chưa đồng bộ được, sẽ thử lại', true);
         clearTimeout(retry.current);
         retry.current = setTimeout(() => doSync.current(false), 15000);
         return false;
@@ -125,7 +125,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
   // Debounced push after a local edit.
   const scheduleSync = useCallback(() => {
     if (!userRef.current) return;
-    say('☁ Chờ đồng bộ…');
+    say('Chờ đồng bộ…');
     clearTimeout(timer.current);
     timer.current = setTimeout(() => doSync.current(false), 800);
   }, []);
@@ -199,7 +199,7 @@ export function useAccount({ getMarks, mergeServer, clearMarks, onReplaced }) {
       let ok = await doSync.current(false);
       while (syncing.current) ok = await run.current;
       if (!ok && userRef.current) {
-        say('⚠️ Chưa đồng bộ được tiến độ nên chưa đăng xuất. Hãy thử lại khi có mạng.', true);
+        say('Chưa đồng bộ được tiến độ nên chưa đăng xuất. Hãy thử lại khi có mạng.', true);
         return;
       }
     }

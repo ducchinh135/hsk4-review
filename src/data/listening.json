@@ -80,21 +80,21 @@
       "types": [
         {
           "id": "detail",
-          "icon": "🔢",
+          "icon": "number",
           "name": "Chi tiết",
           "desc": "Câu ★ nói về thời gian, số lượng, người, nơi chốn — nghe đúng chi tiết là làm được.",
           "tip": "Gạch từ khóa số, thời gian, người, nơi chốn trong câu ★ rồi chỉ canh đúng chúng. Đoạn nghe thường nhắc 2–3 con số; câu sai hay lấy con số này gán cho việc khác (giờ hiện tại thay vì giờ dậy, giá một món thay vì giá tất cả). Với số lượng, nghe cả đơn vị (个, 天, 岁, 折)."
         },
         {
           "id": "attitude",
-          "icon": "💬",
+          "icon": "dialogue",
           "name": "Thái độ, ý kiến",
           "desc": "Người nói thích hay không, đồng ý hay phản đối, khuyên điều gì.",
           "tip": "Tìm từ chỉ thái độ: 喜欢 / 不喜欢, 觉得, 希望, 打算, 同意, 建议, 最好, 别. Câu sai thường đảo thái độ (thích ↔ không thích) hoặc gán ý kiến của người này cho người khác. Nghe giọng điệu: câu hỏi tu từ như “怎么可能？” thường mang nghĩa phủ định."
         },
         {
           "id": "infer",
-          "icon": "🧠",
+          "icon": "infer",
           "name": "Suy luận, ý chính",
           "desc": "Câu ★ không lặp lại lời nghe, phải hiểu ý cả đoạn hoặc suy ra.",
           "tip": "Câu ★ thường diễn đạt lại ý chung hoặc kết quả suy ra, không lặp lời nghe. Tự hỏi: nếu đoạn nghe là thật thì câu ★ có chắc chắn đúng không? Cảnh giác từ tuyệt đối trong câu ★ (总是, 都, 一定, 从来): chỉ đúng khi đoạn nghe nói rõ như vậy."
@@ -668,28 +668,28 @@
       "types": [
         {
           "id": "detail",
-          "icon": "🔎",
+          "icon": "detail",
           "name": "Chi tiết",
           "desc": "Câu hỏi về thời gian, số lượng, người, nơi chốn hoặc việc đang làm — nghe đúng chi tiết là chọn được.",
           "tip": "Có ba kiểu bẫy hay gặp: (1) nghe nhiều số ở cả hai lượt, nhưng chỉ lượt của người mà câu hỏi nhắc đến (男的 hay 女的) mới tính; (2) số phải tính (giảm giá, còn mấy phút, hơn kém); (3) từ trong đáp án được nhắc đến rồi bị phủ định hoặc sửa lại ở lượt sau. Câu hỏi thường dùng 几点, 多少, 哪儿, 谁, 做什么, nên đoán trước qua 4 đáp án."
         },
         {
           "id": "reason",
-          "icon": "❓",
+          "icon": "question",
           "name": "Nguyên nhân, vấn đề",
           "desc": "Hỏi vì sao, chuyện gì đã xảy ra, có vấn đề gì — đáp án nằm ở lý do hoặc điểm bất ổn trong lời thoại.",
           "tip": "Tìm lý do sau 因为, 所以, 结果, 怎么了. Lượt 1 thường hỏi 为什么 hoặc 怎么了, lượt 2 trả lời. Cẩn thận khi có hai lý do trong hội thoại: lý do thật thường nằm sau 可是 hoặc 其实."
         },
         {
           "id": "attitude",
-          "icon": "💬",
+          "icon": "dialogue",
           "name": "Thái độ, đề nghị",
           "desc": "Người nói nghĩ gì, đồng ý hay không, khuyên làm gì.",
           "tip": "Nghe từ chỉ ý kiến và lời khuyên: 觉得, 认为, 建议, 最好, 应该, 别, 不如, 同意. Phân biệt người nam hay người nữ nói gì, và nghe giọng điệu: đồng ý (对, 是啊), do dự (可是), phản đối (不行, 我不这么认为)."
         },
         {
           "id": "infer",
-          "icon": "🧠",
+          "icon": "infer",
           "name": "Suy luận",
           "desc": "Không nói thẳng: phải đoán quan hệ, nghề nghiệp, nơi nói chuyện hoặc ý ngầm.",
           "tip": "Đáp án không nằm sẵn trong lời thoại. Dựa vào cách xưng hô (您, 老师, 经理), từ đặc trưng của nơi chốn (菜单, 挂号, 登机), đồ vật, hành động và thái độ để suy ra quan hệ, nghề nghiệp, nơi nói chuyện. Loại các đáp án mâu thuẫn trước rồi chọn đáp án hợp lý nhất."
@@ -2717,21 +2717,21 @@
       "types": [
         {
           "id": "dialogue",
-          "icon": "💬",
+          "icon": "dialogue",
           "name": "Hội thoại dài",
           "desc": "Nam và nữ trò chuyện 4 lượt; hỏi chi tiết, lý do, lời khuyên hoặc quan hệ, nơi chốn.",
           "tip": "Có nhiều thông tin hơn phần 2, nên nghe theo từng người: ai nói gì, ai quyết định gì. Các lượt cuối thường chứa quyết định hoặc kết luận. Chú ý số liệu phải tính (giảm giá, số đêm), việc bị phủ định hoặc sửa lại ở lượt sau, và các manh mối để suy ra quan hệ hay nơi chốn."
         },
         {
           "id": "detail",
-          "icon": "🔎",
+          "icon": "detail",
           "name": "Đoạn văn: chi tiết",
           "desc": "Một người kể hoặc thông báo; hỏi về thời gian, số lượng, nguyên nhân hoặc việc đã làm.",
           "tip": "Đọc 4 đáp án trước để biết cần canh loại thông tin nào (giờ, số, lý do, việc làm). Đoạn văn hay nhắc cả thông tin cũ và mới: câu hỏi hỏi cái hiện tại hay cái đã xảy ra, và cái còn lại là đáp án nhiễu. Cẩn thận từ phủ định như 没有……而是……"
         },
         {
           "id": "gist",
-          "icon": "🧠",
+          "icon": "infer",
           "name": "Đoạn văn: ý chính",
           "desc": "Hỏi đoạn văn muốn nói gì, người nói nghĩ gì hoặc đang giới thiệu điều gì.",
           "tip": "Tìm câu nêu kết luận: câu cuối, hoặc sau 所以, 其实, 但是, 我觉得, 这句话的意思是. Ví dụ và câu chuyện nhỏ chỉ để minh họa, không phải ý chính. Quan điểm đi sau “很多人觉得……” thường là quan điểm bị phản bác. Loại đáp án chỉ đúng một chi tiết nhỏ hoặc ngược nghĩa."

@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { TOTALS, deleteAttempt, loadAttempts, scaled, subscribeAttempts, testByNo, testName } from '../exam.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 const fmt = (at) => (at ? new Date(at).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : 'Không rõ ngày');
 const SECTIONS = [
-  ['listening', '🎧 Nghe'],
-  ['reading', '📄 Đọc'],
-  ['writing', '✍️ Viết'],
+  ['listening', 'Nghe'],
+  ['reading', 'Đọc'],
+  ['writing', 'Viết'],
 ];
 
+// Each key is also its icon name.
 // Listening + reading points of an attempt (out of 85), or the stored best total of an old record.
 const totalOf = (a) => (a.bestTotal !== undefined ? a.bestTotal : a.scores ? a.scores.listening.score + a.scores.reading.score : 0);
 
@@ -61,9 +63,9 @@ export default function ExamHistoryPage() {
         <span className="exercise-summary">Lịch sử làm bài · {attempts.length} lần</span>
       </div>
       <div className="exam-tabs">
-        {[['all', 'Tất cả'], ['real', '⏱ Thi thật'], ['study', '📖 Ôn tập']].map(([k, label]) => (
+        {[['all', 'Tất cả'], ['real', 'Thi thật', 'time'], ['study', 'Ôn tập', 'grammar']].map(([k, label, icon]) => (
           <button key={k} type="button" className={'btn' + (filter === k ? '' : ' secondary')} onClick={() => setFilter(k)}>
-            {label}
+            {icon && <><Icon name={icon} /> </>}{label}
           </button>
         ))}
       </div>
@@ -77,7 +79,7 @@ export default function ExamHistoryPage() {
           return (
             <div key={a.id} className="exercise-card">
               <div className="exercise-name">
-                📝 {testName(t)} · {a.mode === 'real' ? '⏱ Thi thật' : '📖 Ôn tập'}
+                <Icon name="exam" /> {testName(t)} · {a.mode === 'real' ? <><Icon name="time" /> Thi thật</> : <><Icon name="grammar" /> Ôn tập</>}
               </div>
               <div className="exercise-count">
                 {fmt(a.at)}
@@ -86,16 +88,22 @@ export default function ExamHistoryPage() {
               <div className="exercise-count">
                 {best
                   ? `Điểm Nghe + Đọc cao nhất trước đây: ${a.bestTotal}/85 (không còn chi tiết)`
-                  : SECTIONS.filter(([s]) => a.scores[s]).map(([s, label]) => `${label} ${a.scores[s].score}/${TOTALS[s]}${s === 'writing' ? '' : ` (${scaled(a.scores[s].score, TOTALS[s])})`}`).join(' · ')}
+                  : SECTIONS.filter(([s]) => a.scores[s]).map(([s, label], i) => (
+                      <span key={s}>
+                        {i ? ' · ' : ''}
+                        <Icon name={s} /> {label} {a.scores[s].score}/{TOTALS[s]}
+                        {s === 'writing' ? '' : ` (${scaled(a.scores[s].score, TOTALS[s])})`}
+                      </span>
+                    ))}
               </div>
               <div className="controls exam-modes">
                 {!a.legacy && (
                   <Link to={`/exam/review/${a.id}`} className="btn">
-                    🔍 Xem lại
+                    <Icon name="search" /> Xem lại
                   </Link>
                 )}
                 <button type="button" className="btn secondary" onClick={() => remove(a)}>
-                  🗑 Xoá
+                  <Icon name="trash" /> Xoá
                 </button>
               </div>
             </div>

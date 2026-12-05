@@ -6,6 +6,7 @@ import { getIndex, wordInfo } from '../dictionary.js';
 import { LESSON_LABELS } from '../lessons.js';
 import { Link, navigate } from '../router.jsx';
 import { testName, testByNo } from '../exam.js';
+import Icon from '../components/Icon.jsx';
 
 // /word/<hanzi> : one word with its meaning, examples, confusable groups, grammar and exam sentences.
 export default function WordPage({ hanzi }) {
@@ -28,7 +29,7 @@ export default function WordPage({ hanzi }) {
                 navigate('/vocab/words');
               }}
             >
-              📚 {LESSON_LABELS[lesson]} — xem trong danh sách
+              <Icon name="vocab" /> {LESSON_LABELS[lesson]} — xem trong danh sách
             </button>
           )}
         </div>

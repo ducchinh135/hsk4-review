@@ -137,21 +137,21 @@ export function treeOf({ leaves, fruits, dayXp, today, goal }) {
 
 // Badges, earned from the numbers alone.
 export const BADGES = [
-  { id: 'streak3', icon: '🔥', label: 'Chuỗi 3 ngày', how: 'Học 3 ngày liên tiếp', test: (s) => s.longest >= 3 },
-  { id: 'streak7', icon: '🔥', label: 'Chuỗi 7 ngày', how: 'Học 7 ngày liên tiếp', test: (s) => s.longest >= 7 },
-  { id: 'streak30', icon: '🔥', label: 'Chuỗi 30 ngày', how: 'Học 30 ngày liên tiếp', test: (s) => s.longest >= 30 },
-  { id: 'streak100', icon: '🔥', label: 'Chuỗi 100 ngày', how: 'Học 100 ngày liên tiếp', test: (s) => s.longest >= 100 },
-  { id: 'known50', icon: '🍃', label: '50 từ', how: 'Thuộc 50 từ', test: (s) => s.known >= 50 },
-  { id: 'known150', icon: '🌿', label: '150 từ', how: 'Thuộc 150 từ', test: (s) => s.known >= 150 },
-  { id: 'known300', icon: '🌸', label: '300 từ', how: 'Thuộc 300 từ', test: (s) => s.known >= 300 },
-  { id: 'knownAll', icon: '🏮', label: 'Thuộc hết', how: 'Thuộc tất cả từ HSK4', test: (s) => s.totalWords > 0 && s.known >= s.totalWords },
-  { id: 'real1', icon: '📝', label: 'Đề đầu tiên', how: 'Nộp một đề Thi thật', test: (s) => s.realSubmitted >= 1 },
-  { id: 'real180', icon: '🎯', label: 'Đỗ HSK4', how: 'Đạt từ 180/300 ở một đề Thi thật', test: (s) => s.best300 >= 180 },
-  { id: 'real250', icon: '🏆', label: '250 điểm', how: 'Đạt từ 250/300 ở một đề Thi thật', test: (s) => s.best300 >= 250 },
-  { id: 'perfect1', icon: '✨', label: 'Không sai', how: 'Hoàn thành một lượt không sai câu nào', test: (s) => s.perfectRuns >= 1 },
-  { id: 'perfect10', icon: '💎', label: '10 lượt không sai', how: 'Hoàn thành 10 lượt không sai câu nào', test: (s) => s.perfectRuns >= 10 },
-  { id: 'goal7', icon: '💧', label: 'Chăm tưới', how: 'Đạt mục tiêu ngày 7 lần', test: (s) => s.goalDays >= 7 },
-  { id: 'tree5', icon: '🌳', label: 'Cổ thụ', how: 'Cây chữ Hán đạt cấp Cổ thụ', test: (s) => s.treeLevel >= 5 },
+  { id: 'streak3', icon: 'streak', label: 'Chuỗi 3 ngày', how: 'Học 3 ngày liên tiếp', test: (s) => s.longest >= 3 },
+  { id: 'streak7', icon: 'streak', label: 'Chuỗi 7 ngày', how: 'Học 7 ngày liên tiếp', test: (s) => s.longest >= 7 },
+  { id: 'streak30', icon: 'streak', label: 'Chuỗi 30 ngày', how: 'Học 30 ngày liên tiếp', test: (s) => s.longest >= 30 },
+  { id: 'streak100', icon: 'streak', label: 'Chuỗi 100 ngày', how: 'Học 100 ngày liên tiếp', test: (s) => s.longest >= 100 },
+  { id: 'known50', icon: 'leaf', label: '50 từ', how: 'Thuộc 50 từ', test: (s) => s.known >= 50 },
+  { id: 'known150', icon: 'sprout', label: '150 từ', how: 'Thuộc 150 từ', test: (s) => s.known >= 150 },
+  { id: 'known300', icon: 'flower', label: '300 từ', how: 'Thuộc 300 từ', test: (s) => s.known >= 300 },
+  { id: 'knownAll', icon: 'crown', label: 'Thuộc hết', how: 'Thuộc tất cả từ HSK4', test: (s) => s.totalWords > 0 && s.known >= s.totalWords },
+  { id: 'real1', icon: 'exam', label: 'Đề đầu tiên', how: 'Nộp một đề Thi thật', test: (s) => s.realSubmitted >= 1 },
+  { id: 'real180', icon: 'target', label: 'Đỗ HSK4', how: 'Đạt từ 180/300 ở một đề Thi thật', test: (s) => s.best300 >= 180 },
+  { id: 'real250', icon: 'trophy', label: '250 điểm', how: 'Đạt từ 250/300 ở một đề Thi thật', test: (s) => s.best300 >= 250 },
+  { id: 'perfect1', icon: 'sparkles', label: 'Không sai', how: 'Hoàn thành một lượt không sai câu nào', test: (s) => s.perfectRuns >= 1 },
+  { id: 'perfect10', icon: 'gem', label: '10 lượt không sai', how: 'Hoàn thành 10 lượt không sai câu nào', test: (s) => s.perfectRuns >= 10 },
+  { id: 'goal7', icon: 'water', label: 'Chăm tưới', how: 'Đạt mục tiêu ngày 7 lần', test: (s) => s.goalDays >= 7 },
+  { id: 'tree5', icon: 'tree', label: 'Cổ thụ', how: 'Cây chữ Hán đạt cấp Cổ thụ', test: (s) => s.treeLevel >= 5 },
 ];
 export const badgesOf = (stats) => BADGES.filter((b) => b.test(stats)).map((b) => b.id);
 

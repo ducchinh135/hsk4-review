@@ -28,3 +28,17 @@ button{font-family:inherit;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
 }
+
+/* Lucide icons (components/Icon.jsx): text-sized, sit on the text baseline, take the text colour. */
+.icon{display:inline-block; flex-shrink:0; vertical-align:-0.18em;}
+.icon-heart[fill="currentColor"]{color:var(--accent);}
+/* Icons that carry meaning keep one colour everywhere (inside a filled button they take the button's text colour). */
+.icon-correct,.icon-check{color:var(--ok);}
+.icon-wrong{color:var(--bad);}
+.icon-streak,.icon-hint,.icon-celebrate,.icon-trophy,.icon-crown{color:var(--gold);}
+.icon-water,.icon-freeze{color:#3B82C4;}
+.icon-tree,.icon-leaf,.icon-sprout{color:var(--ok);}
+.icon-warning{color:#C27A12;}
+.btn:not(.secondary) .icon,.pill.active .icon{color:inherit;}
+.side-icon,.bn-icon,.learn-icon,.dash-shortcut-icon,.badge-icon,.week-icon{display:inline-flex; align-items:center; justify-content:center;}
+.side-toggle{display:inline-flex; align-items:center; justify-content:center;}

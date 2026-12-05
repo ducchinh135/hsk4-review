@@ -7,6 +7,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { useRunXp } from '../hooks/useProgress.js';
 import { EXAM_MINUTES, SECTIONS, SECTION_NAME, TOTALS, WRITING_MINUTES, answeredCount, audioUrl, clipsOf, examKey, gapOf, getAttempt, gradeTest, isAnswered, isRight, listeningOf, mmss, newAttemptId, saveAttempt, loadExamDisplay, saveResult, scaled, score300, scoresOf, screensOf, sectionQuestions, testByNo, testName } from '../exam.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 const jump = (no) => document.getElementById('q' + no)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 const COUNT = { listening: 45, reading: 40, writing: 15 };
@@ -71,14 +72,14 @@ function ExamAudio({ test, onNow, onEnd }) {
     <div className="exam-audio">
       <audio ref={ref} onEnded={startWait} onError={() => { setFailed(true); startWait(); }} />
       <div className="progress">
-        Câu {cur} / 45 · {stage === 'play' ? '🔊 Đang phát…' : `✍️ Thời gian làm bài: ${wait} giây`}
+        Câu {cur} / 45 · {stage === 'play' ? <><Icon name="audio" /> Đang phát…</> : <><Icon name="writing" /> Thời gian làm bài: {wait} giây</>}
       </div>
       {blocked && stage === 'play' && (
         <button type="button" className="btn" onClick={() => ref.current.play().then(() => setBlocked(false), () => {})}>
-          ▶ Bấm để phát
+          <Icon name="play" /> Bấm để phát
         </button>
       )}
-      {failed && <div className="filter-note">⚠️ Không tải được audio câu này.</div>}
+      {failed && <div className="filter-note"><Icon name="warning" /> Không tải được audio câu này.</div>}
     </div>
   );
 }
@@ -260,7 +261,7 @@ function ExamRun({ test: testNo, mode, attempt }) {
         ← {reviewing ? 'Lịch sử' : 'Các đề'}
       </Link>
       <span className="exercise-summary">
-        {testName(test)} · {reviewing ? `🔍 Xem lại ${attempt.mode === 'real' ? 'thi thật' : 'ôn tập'} · ${new Date(attempt.at).toLocaleString('vi-VN')}` : real ? '⏱ Thi thật' : '📖 Ôn tập'}
+        {testName(test)} · {reviewing ? <><Icon name="search" /> Xem lại {attempt.mode === 'real' ? 'thi thật' : 'ôn tập'} · {new Date(attempt.at).toLocaleString('vi-VN')}</> : real ? <><Icon name="time" /> Thi thật</> : <><Icon name="grammar" /> Ôn tập</>}
       </span>
     </div>
   );
@@ -279,7 +280,7 @@ function ExamRun({ test: testNo, mode, attempt }) {
           </div>
           <div className="controls">
             <button type="button" className="btn" onClick={() => setPhase('listening')}>
-              ▶ Bắt đầu phần Nghe
+              <Icon name="play" /> Bắt đầu phần Nghe
             </button>
           </div>
         </div>
@@ -307,10 +308,10 @@ function ExamRun({ test: testNo, mode, attempt }) {
               <text x="60" y="78" textAnchor="middle" className="rr-of">/ 300</text>
             </svg>
             <div className="result-parts">
-              <div className={'result-verdict' + (s3.pass ? ' pass' : '')}>{s3.pass ? '🎉 Đạt (từ 180 điểm)' : `Chưa đạt · còn ${180 - s3.total} điểm nữa tới mốc 180`}</div>
-              {[['🎧 Nghe', s3.listening], ['📄 Đọc', s3.reading], ['✍️ Viết', s3.writing]].map(([label, v]) => (
+              <div className={'result-verdict' + (s3.pass ? ' pass' : '')}>{s3.pass ? <><Icon name="celebrate" /> Đạt (từ 180 điểm)</> : `Chưa đạt · còn ${180 - s3.total} điểm nữa tới mốc 180`}</div>
+              {[['listening', 'Nghe', s3.listening], ['reading', 'Đọc', s3.reading], ['writing', 'Viết', s3.writing]].map(([icon, label, v]) => (
                 <div key={label} className="result-part">
-                  <span>{label}</span>
+                  <span><Icon name={icon} /> {label}</span>
                   <span className="bar result-bar">
                     <i style={{ width: (v ?? 0) + '%' }} />
                     <em style={{ left: '60%' }} title="Trung bình cần 60/100 mỗi phần để đạt 180" />
@@ -325,10 +326,10 @@ function ExamRun({ test: testNo, mode, attempt }) {
           Kết quả: {l.score + r.score} / 85 câu (Nghe + Đọc)
         </h2>
         <div className="srs-note">
-          🎧 Nghe: {l.score}/{TOTALS.listening} ({scaled(l.score, TOTALS.listening)}/100) · 📄 Đọc: {r.score}/{TOTALS.reading} ({scaled(r.score, TOTALS.reading)}/100)
+          <Icon name="listening" /> Nghe: {l.score}/{TOTALS.listening} ({scaled(l.score, TOTALS.listening)}/100) · <Icon name="reading" /> Đọc: {r.score}/{TOTALS.reading} ({scaled(r.score, TOTALS.reading)}/100)
         </div>
         <div className="srs-note">
-          ✍️ Viết: câu 86–95 đúng {w.score}/{TOTALS.writing} · câu 96–100 tự đối chiếu với câu mẫu bên dưới ({selfOk}/{free.length} câu bạn tự chấm đúng)
+          <Icon name="writing" /> Viết: câu 86–95 đúng {w.score}/{TOTALS.writing} · câu 96–100 tự đối chiếu với câu mẫu bên dưới ({selfOk}/{free.length} câu bạn tự chấm đúng)
         </div>
         {[l, r, w].map((g, i) =>
           wrongOf(g).length ? (
@@ -348,24 +349,24 @@ function ExamRun({ test: testNo, mode, attempt }) {
         <div className="controls">
           {reviewing ? (
             <Link to={`/exam/${test.test}/real`} className="btn">
-              🔁 Thi lại đề này
+              <Icon name="retry" /> Thi lại đề này
             </Link>
           ) : (
             <button type="button" className="btn" onClick={reset}>
-              🔁 Thi lại đề này
+              <Icon name="retry" /> Thi lại đề này
             </button>
           )}
           <button type="button" className="btn secondary" onClick={() => jump(1)}>
-            🔍 Xem lại bài
+            <Icon name="search" /> Xem lại bài
           </button>
           <Link to="/mistakes" className="btn secondary">
-            📕 Vào sổ lỗi sai
+            <Icon name="mistakes" /> Vào sổ lỗi sai
           </Link>
           <Link to={`/exam/${test.test}/study`} className="btn secondary">
-            📖 Ôn tập đề này
+            <Icon name="grammar" /> Ôn tập đề này
           </Link>
           <Link to="/exam/history" className="btn secondary">
-            🕘 Lịch sử
+            <Icon name="history" /> Lịch sử
           </Link>
           <Link to="/exam" className="btn secondary">
             ← Các đề
@@ -377,11 +378,11 @@ function ExamRun({ test: testNo, mode, attempt }) {
       <div className="panel">
         {top}
         {bar}
-        <h2 className="quiz-label">🎧 Phần Nghe</h2>
+        <h2 className="quiz-label"><Icon name="listening" /> Phần Nghe</h2>
         <ListeningPaper {...paperProps} audio current={0} />
-        <h2 className="quiz-label">📄 Phần Đọc</h2>
+        <h2 className="quiz-label"><Icon name="reading" /> Phần Đọc</h2>
         <ReadingPaper {...paperProps} />
-        <h2 className="quiz-label">✍️ Phần Viết</h2>
+        <h2 className="quiz-label"><Icon name="writing" /> Phần Viết</h2>
         <WritingPaper {...writingProps} />
       </div>
     );
@@ -431,7 +432,7 @@ function ExamRun({ test: testNo, mode, attempt }) {
           title="Thoát phòng thi"
           onClick={(e) => real && !window.confirm('Thoát khỏi bài thi? Bài đang làm sẽ không được lưu.') && e.preventDefault()}
         >
-          ✕
+          <Icon name="close" />
         </Link>
         <div className="er-title">
           <b>{testName(test)}</b>
@@ -441,7 +442,7 @@ function ExamRun({ test: testNo, mode, attempt }) {
           </span>
         </div>
         <span className="er-spacer" />
-        {real && phase !== 'listening' && <span className={'er-timer' + ((phase === 'reading' ? left : leftW) < 300 ? ' low' : '')}>⏱ {mmss(phase === 'reading' ? left : leftW)}</span>}
+        {real && phase !== 'listening' && <span className={'er-timer' + ((phase === 'reading' ? left : leftW) < 300 ? ' low' : '')}><Icon name="time" /> {mmss(phase === 'reading' ? left : leftW)}</span>}
         {real && phase === 'listening' && <span className="er-stat">Đã trả lời {done('listening')}/45</span>}
         {!real && (
           <span className="er-stat">
@@ -467,11 +468,11 @@ function ExamRun({ test: testNo, mode, attempt }) {
               ← <span className="er-lbl">Câu trước</span>
             </button>
             <button type="button" className={'btn secondary' + (flagged ? ' flagged' : '')} onClick={toggleFlag} aria-pressed={flagged}>
-              🚩 <span className="er-lbl">{flagged ? 'Bỏ đánh dấu' : 'Đánh dấu'}</span>
+              <Icon name="flag" /> <span className="er-lbl">{flagged ? 'Bỏ đánh dấu' : 'Đánh dấu'}</span>
             </button>
             {!wide && (
               <button type="button" className="btn secondary er-board-btn" onClick={() => setBoardOpen(true)}>
-                ☰ {scr.nos[0]}/100
+                <Icon name="menu" /> {scr.nos[0]}/100
               </button>
             )}
             <span className="er-spacer" />

@@ -8,7 +8,7 @@ import { store } from './store.js';
 export const GAMES = [
   {
     id: 'type',
-    icon: '⌨️',
+    icon: 'keyboard',
     name: 'Gõ từ',
     desc: 'Nhìn nghĩa gõ từ tiếng Trung, hoặc nhìn chữ Hán gõ pinyin',
     modes: [
@@ -18,7 +18,7 @@ export const GAMES = [
   },
   {
     id: 'meteor',
-    icon: '☄️',
+    icon: 'meteor',
     name: 'Bắn thiên thạch',
     desc: 'Thiên thạch mang nghĩa tiếng Việt rơi xuống, gõ từ để bắn hạ',
     path: '/games/meteor',
@@ -28,8 +28,8 @@ export const GAMES = [
 export const FILTERS = [
   ['all', 'Tất cả'],
   ['new', 'Chưa đánh dấu'],
-  ['r', '🔁 Cần ôn'],
-  ['k', '✅ Đã thuộc'],
+  ['r', 'Cần ôn'],
+  ['k', 'Đã thuộc'],
 ];
 export const ORDERS = [
   ['random', 'Ngẫu nhiên'],

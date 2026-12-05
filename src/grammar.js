@@ -18,8 +18,8 @@ export const lessonOf = (id) => 'L' + String(id).split('.')[0];
 export const GRAMMAR_FILTERS = [
   ['all', 'Tất cả'],
   ['new', 'Chưa đánh dấu'],
-  ['r', '🔁 Cần ôn'],
-  ['k', '✅ Đã nắm'],
+  ['r', 'Cần ôn'],
+  ['k', 'Đã nắm'],
 ];
 export const FILTER_NAMES = Object.fromEntries(GRAMMAR_FILTERS);
 const FILTER_KEY = 'hsk4_grammar_filter';

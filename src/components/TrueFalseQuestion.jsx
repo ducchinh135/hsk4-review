@@ -1,3 +1,5 @@
+import Icon from './Icon.jsx';
+
 // A ★ statement to judge true or false. After answering, the right button is green and a wrong pick red.
 export default function TrueFalseQuestion({ q, answered, onAnswer }) {
   const btn = (value, label) => {
@@ -16,8 +18,8 @@ export default function TrueFalseQuestion({ q, answered, onAnswer }) {
     <>
       <div className="lp-star">★ {q.statement}</div>
       <div className="lp-tf">
-        {btn(true, '✔ 对 · Đúng')}
-        {btn(false, '✘ 错 · Sai')}
+        {btn(true, <><Icon name="check" /> 对 · Đúng</>)}
+        {btn(false, <><Icon name="close" /> 错 · Sai</>)}
       </div>
     </>
   );

@@ -5,6 +5,7 @@ import { useMedia } from '../hooks/useMedia.js';
 import { EXAM_FILTERS, examCovers, filterTests } from '../mistakes.js';
 import { Link, navigate } from '../router.jsx';
 import { store } from '../store.js';
+import Icon from '../components/Icon.jsx';
 
 const FILTER_KEY = 'hsk4_exam_filter';
 const loadFilter = () => {
@@ -29,9 +30,9 @@ function ModeBox({ test, onClose }) {
       <div className="mode-row">
         <span className="mode-label">Chế độ</span>
         <div className="filter-chips" role="radiogroup" aria-label="Chế độ">
-          {[['real', '⏱ Thi thật'], ['study', '📖 Ôn tập']].map(([k, l]) => (
+          {[['real', 'Thi thật', 'time'], ['study', 'Ôn tập', 'grammar']].map(([k, l, icon]) => (
             <button key={k} type="button" role="radio" aria-checked={mode === k} className={'chip' + (mode === k ? ' active' : '')} onClick={() => setMode(k)}>
-              {l}
+              <Icon name={icon} /> {l}
             </button>
           ))}
         </div>
@@ -100,14 +101,14 @@ export default function ExamHubPage() {
         </div>
         <div className="filter-chips">
           <Link to="/exam3" className="btn small">
-            🆕 Đề HSK 3.0 (10 đề)
+            <Icon name="sparkles" /> Đề HSK 3.0 (10 đề)
           </Link>
           <Link to="/exam/history" className="btn secondary small">
-            🕘 Lịch sử làm bài
+            <Icon name="history" /> Lịch sử làm bài
           </Link>
         </div>
       </div>
-      {!order.length && <div className="empty-note">Bạn đã làm hết các đề ở mục này. 🎉</div>}
+      {!order.length && <div className="empty-note">Bạn đã làm hết các đề ở mục này. <Icon name="celebrate" /></div>}
       <div className="cover-grid">
         {order.map((t) => {
           const c = covers[t.test];

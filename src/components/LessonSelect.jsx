@@ -17,7 +17,7 @@ export default function LessonSelect({ lesson, getMark, onSelect, progress }) {
           const { done, total } = count(l);
           return (
             <option key={l} value={l}>
-              {VOCAB[l].title.split(" (")[0]} · {total ? `${done}/${total} ✓` : '—'}
+              {VOCAB[l].title.split(" (")[0]} · {total ? `${done}/${total}` : '—'}
             </option>
           );
         })}

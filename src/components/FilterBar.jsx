@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import Icon from './Icon.jsx';
 
 const CHIPS = [
   ['all', 'Tất cả'],
   ['new', 'Chưa đánh dấu'],
-  ['r', '🔁 Cần ôn lại'],
-  ['k', '✅ Đã thuộc'],
+  ['r', 'Cần ôn lại', 'retry'],
+  ['k', 'Đã thuộc', 'correct'],
 ];
 
 export const FILTER_LABELS = Object.fromEntries(CHIPS);
@@ -29,8 +30,9 @@ export default function FilterBar({ counts, filter, fellBack, onFilter, onReset 
   return (
     <div className="filter-bar">
       <div className="filter-chips" role="group" aria-label="Lọc từ theo trạng thái">
-        {CHIPS.map(([f, label]) => (
+        {CHIPS.map(([f, label, icon]) => (
           <button key={f} className={'chip' + (f === filter ? ' active' : '')} onClick={() => onFilter(f)}>
+            {icon && <><Icon name={icon} />{' '}</>}
             {label}
             <span className="n">{n[f]}</span>
           </button>

@@ -1,4 +1,5 @@
 import { LETTERS3, highlightClues, orderedSentences } from '../reading.js';
+import Icon from './Icon.jsx';
 
 const arrow = (s) => [...s].join(' → ');
 
@@ -13,7 +14,7 @@ export default function OrderSentences({ q, picked, graded, showPinyin, onToggle
     return (
       <div className="rd-set">
         <div className={'quiz-reveal ' + (graded.ok ? 'ok' : 'bad')}>
-          {graded.ok ? `✓ Đúng: ${arrow(q.answer)}` : `✗ Bạn xếp: ${arrow(graded.given)} · Đúng: ${arrow(q.answer)}`}
+          {graded.ok ? <><Icon name="correct" /> Đúng: {arrow(q.answer)}</> : <><Icon name="wrong" /> Bạn xếp: {arrow(graded.given)} · Đúng: {arrow(q.answer)}</>}
           <button type="button" className="link-btn small" onClick={onTogglePinyin}>
             {showPinyin ? 'Ẩn pinyin' : 'Hiện pinyin'}
           </button>
@@ -38,9 +39,9 @@ export default function OrderSentences({ q, picked, graded, showPinyin, onToggle
               <div className="quiz-reveal-sub">{x.vi}</div>
             </div>
           ))}
-          <div className="quiz-reveal-sub">💡 Câu đầu: {q.explain.first}</div>
-          <div className="quiz-reveal-sub">💡 Tiếp theo: {q.explain.next}</div>
-          <div className="quiz-reveal-sub">💡 Cuối: {q.explain.last}</div>
+          <div className="quiz-reveal-sub"><Icon name="hint" /> Câu đầu: {q.explain.first}</div>
+          <div className="quiz-reveal-sub"><Icon name="hint" /> Tiếp theo: {q.explain.next}</div>
+          <div className="quiz-reveal-sub"><Icon name="hint" /> Cuối: {q.explain.last}</div>
         </div>
       </div>
     );

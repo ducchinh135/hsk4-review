@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { RATES, loadRate, saveRate } from '../listening.js';
+import Icon from './Icon.jsx';
 
 const mmss = (s) => {
   const t = Math.floor(Number.isFinite(s) ? s : 0);
@@ -59,11 +60,11 @@ export default function AudioPlayer({ src, autoPlay }) {
         onError={() => setFailed(true)}
       />
       {failed ? (
-        <div className="filter-note">⚠️ Không tải được audio</div>
+        <div className="filter-note"><Icon name="warning" /> Không tải được audio</div>
       ) : (
         <>
           <button type="button" className="btn" onClick={toggle} aria-label={playing ? 'Tạm dừng' : 'Phát'}>
-            {playing ? '⏸' : '▶'}
+            {playing ? <Icon name="pause" /> : <Icon name="play" />}
           </button>
           <div className="lp-track" aria-hidden="true">
             <i style={{ width: duration ? Math.min(100, (time / duration) * 100) + '%' : '0%' }} />
@@ -72,10 +73,10 @@ export default function AudioPlayer({ src, autoPlay }) {
             {mmss(time)} / {mmss(duration)}
           </span>
           <button type="button" className="btn secondary" onClick={replay}>
-            🔁 Nghe lại
+            <Icon name="retry" /> Nghe lại
           </button>
           <button type="button" className="btn secondary" onClick={nextRate} aria-label="Tốc độ phát">
-            ⚙ {rate}×
+            <Icon name="speed" /> {rate}×
           </button>
         </>
       )}

@@ -3,7 +3,7 @@ import { Link } from '../router.jsx';
 import { BOTTOM_TABS, LEARN_SECTIONS, SECTIONS, bottomTabOf } from '../routes.js';
 import AccountBlock from './AccountBlock.jsx';
 import Sheet from './Sheet.jsx';
-import { splitLabel } from './Sidebar.jsx';
+import Icon from './Icon.jsx';
 
 // Phone navigation: four tabs; "Học" and "Tôi" open a sheet.
 export default function BottomNav({ page, account, onLogin }) {
@@ -16,7 +16,7 @@ export default function BottomNav({ page, account, onLogin }) {
         {BOTTOM_TABS.map((t) => {
           const inner = (
             <>
-              <span className="bn-icon" aria-hidden="true">{t.icon}</span>
+              <span className="bn-icon" aria-hidden="true"><Icon name={t.icon} /></span>
               <span className="bn-label">{t.label}</span>
             </>
           );
@@ -32,11 +32,10 @@ export default function BottomNav({ page, account, onLogin }) {
         <div className="learn-grid">
           {LEARN_SECTIONS.map((id) => {
             const s = SECTIONS.find((x) => x.id === id);
-            const { icon, text } = splitLabel(s.label);
             return (
               <Link key={id} to={s.path} className="learn-item" onClick={close}>
-                <span className="learn-icon" aria-hidden="true">{icon}</span>
-                <span>{text}</span>
+                <span className="learn-icon" aria-hidden="true"><Icon name={s.icon} /></span>
+                <span>{s.label}</span>
               </Link>
             );
           })}
@@ -46,11 +45,10 @@ export default function BottomNav({ page, account, onLogin }) {
         <div className="learn-grid me-links">
           {['tree', 'badges', 'settings'].map((id) => {
             const s = SECTIONS.find((x) => x.id === id);
-            const { icon, text } = splitLabel(s.label);
             return (
               <Link key={id} to={s.path} className="learn-item" onClick={close}>
-                <span className="learn-icon" aria-hidden="true">{icon}</span>
-                <span>{text}</span>
+                <span className="learn-icon" aria-hidden="true"><Icon name={s.icon} /></span>
+                <span>{s.label}</span>
               </Link>
             );
           })}

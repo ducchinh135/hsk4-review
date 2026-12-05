@@ -1,4 +1,5 @@
 import { LESSON_LABELS, LESSON_ORDER, VOCAB } from '../lessons.js';
+import Icon from './Icon.jsx';
 
 // Known words of each lesson, the default progress shown under a tab.
 const wordProgress = (getMark) => (l) => {
@@ -18,7 +19,7 @@ export default function LessonTabs({ lesson, getMark, onSelect, progress }) {
           <button key={l} className={'lesson-tab' + (l === lesson ? ' active' : '')} data-l={l}
             onClick={() => onSelect(l)}>
             <span>{LESSON_LABELS[l]}</span>
-            <span className="tab-sub">{total ? `${done}/${total} ✓` : '—'}</span>
+            <span className="tab-sub">{total ? <>{done}/{total} <Icon name="check" /></> : '—'}</span>
           </button>
         );
       })}

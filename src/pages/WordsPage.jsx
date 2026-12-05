@@ -7,6 +7,7 @@ import { useMedia } from '../hooks/useMedia.js';
 import { LESSON_LABELS, isV3 } from '../lessons.js';
 import { Link } from '../router.jsx';
 import { matchesWord } from '../search.js';
+import Icon from '../components/Icon.jsx';
 
 const CHIPS = [
   ['all', 'Tất cả'],
@@ -39,7 +40,7 @@ export default function WordsPage() {
     <div className="words-page">
       <div className="list-toolbar">
         <label className="search-box">
-          <span aria-hidden="true">🔍</span>
+          <Icon name="search" />
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`Tìm trong ${LESSON_LABELS[lesson]}: chữ Hán, pinyin hoặc nghĩa…`} aria-label="Tìm từ" />
         </label>
         <LessonSelect lesson={lesson} getMark={getMark} onSelect={selectLesson} />
@@ -55,7 +56,7 @@ export default function WordsPage() {
           ))}
         </div>
         <Link to="/vocab/review" className="btn small">
-          ▶ Ôn thẻ bài này
+          <Icon name="play" /> Ôn thẻ bài này
         </Link>
       </div>
 

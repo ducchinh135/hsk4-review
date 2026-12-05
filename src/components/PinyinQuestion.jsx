@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { checkPinyin } from '../quiz.js';
+import Icon from './Icon.jsx';
 
 // Type the pinyin for a hanzi. Remount (via `key`) per question.
 export default function PinyinQuestion({ q, answered, onAnswer, noTones }) {
@@ -16,7 +17,7 @@ export default function PinyinQuestion({ q, answered, onAnswer, noTones }) {
   return (
     <form className="pinyin-form" onSubmit={submit}>
       <div className="quiz-prompt hanzi">{target[0]}</div>
-      <div className="fb-hint">💡 Nghĩa: {target[2]}</div>
+      <div className="fb-hint"><Icon name="hint" /> Nghĩa: {target[2]}</div>
       <input
         className={state.trim()}
         value={text}

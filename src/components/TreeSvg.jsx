@@ -1,3 +1,5 @@
+import Icon from './Icon.jsx';
+
 // The 汉字 tree drawn in SVG for its level: a seed, a sprout, then a trunk and a crown that grows with
 // the level. Each known word is a leaf at a fixed place (from a hash of the word); `labelled` of them
 // show their character in fixed slots of the crown (a word hashes to a slot; the first word on a slot
@@ -92,9 +94,7 @@ export default function TreeSvg({ tree, leaves, labelled = 24, onLeaf, selected,
         </g>
       )}
       {watered && (
-        <text x="350" y="60" fontSize="34" aria-hidden="true">
-          💧
-        </text>
+        <Icon name="water" size={34} x={346} y={30} fill style={{ color: '#3B82C4' }} />
       )}
     </svg>
   );

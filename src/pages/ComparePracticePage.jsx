@@ -18,6 +18,7 @@ import {
   saveCompareLetter,
 } from '../compare.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 const REVIEW_MAX = 30;
 const compareLink = (id) => '/compare#' + id;
@@ -77,10 +78,10 @@ function PracticeRun({ scope, letter }) {
   if (!n) {
     body = (
       <div className="fillblank-box quiz-done">
-        <div className="filter-note">{review ? 'Chưa có nhóm từ nào cần ôn. 🎉' : 'Chưa có nhóm từ nào ở chữ này.'}</div>
+        <div className="filter-note">{review ? <>Chưa có nhóm từ nào cần ôn. <Icon name="celebrate" /></> : 'Chưa có nhóm từ nào ở chữ này.'}</div>
         <div className="controls">
           <Link to="/compare" className="btn secondary">
-            ⚖️ Về So sánh
+            <Icon name="compare" /> Về So sánh
           </Link>
         </div>
       </div>
@@ -99,12 +100,12 @@ function PracticeRun({ scope, letter }) {
             <div className="quiz-label">Nhóm từ có câu sai</div>
             {wrongIds.map((id) => (
               <div key={id} className="quiz-reveal bad">
-                <Link to={compareLink(id)}>⚖️ {pairTitle(PAIR_BY_ID[id])}</Link>
+                <Link to={compareLink(id)}><Icon name="compare" /> {pairTitle(PAIR_BY_ID[id])}</Link>
               </div>
             ))}
           </div>
         ) : answeredCount > 0 ? (
-          <div className="srs-note">🎉 Không sai câu nào!</div>
+          <div className="srs-note"><Icon name="celebrate" /> Không sai câu nào!</div>
         ) : (
           <div className="filter-note">Bạn chưa trả lời câu nào.</div>
         )}
@@ -117,7 +118,7 @@ function PracticeRun({ scope, letter }) {
                 <div key={id} className="grammar-review-row">
                   <span>{pairTitle(PAIR_BY_ID[id])}</span>
                   <button type="button" className={'mark-btn' + (getMark(key) === 'k' ? ' active' : '')} data-s="k" onClick={() => toggleMark(key, 'k')}>
-                    ✅ Đã nắm
+                    <Icon name="correct" /> Đã nắm
                   </button>
                 </div>
               );
@@ -127,14 +128,14 @@ function PracticeRun({ scope, letter }) {
         <div className="controls">
           {wrongQs.length > 0 && (
             <button className="btn" onClick={() => restart(retryCompareQuiz(wrongQs))}>
-              🔁 Làm lại câu sai
+              <Icon name="retry" /> Làm lại câu sai
             </button>
           )}
           <button className="btn" onClick={() => restart(buildCompareQuiz(source.points, { max }))}>
-            🔀 Làm lượt mới
+            <Icon name="shuffle" /> Làm lượt mới
           </button>
           <Link to="/compare" className="btn secondary">
-            ⚖️ Về So sánh
+            <Icon name="compare" /> Về So sánh
           </Link>
         </div>
       </div>
@@ -158,29 +159,29 @@ function PracticeRun({ scope, letter }) {
         <ChoiceBlank key={run + ':' + index} q={q} answered={answered} onAnswer={answer} />
         {answered && (
           <div className={'quiz-reveal ' + (answered.ok ? 'ok' : 'bad')}>
-            <div>{answered.ok ? '✅ Đúng' : '❌ Sai'}</div>
+            <div>{answered.ok ? <><Icon name="correct" /> Đúng</> : <><Icon name="wrong" /> Sai</>}</div>
             <div className="quiz-reveal-sub">{q.explain}</div>
             <div className="quiz-reveal-sub">
-              <Link to={compareLink(q.pairId)}>⚖️ Xem so sánh: {pairTitle(PAIR_BY_ID[q.pairId])}</Link>
+              <Link to={compareLink(q.pairId)}><Icon name="compare" /> Xem so sánh: {pairTitle(PAIR_BY_ID[q.pairId])}</Link>
             </div>
           </div>
         )}
         <div className="controls">
           <button className="btn secondary" onClick={() => go((index - 1 + n) % n)}>
-            ◀ Câu trước
+            ← Câu trước
           </button>
           {index + 1 < n ? (
             <button key={'next' + index} className="btn" autoFocus={!!answered} onClick={() => go(index + 1)}>
-              Câu tiếp ▶
+              Câu tiếp →
             </button>
           ) : (
             <button key={'done' + index} className="btn" autoFocus={!!answered} onClick={finish}>
-              Xem kết quả ▶
+              Xem kết quả →
             </button>
           )}
           {answeredCount > 0 && index + 1 < n && (
             <button className="btn secondary" onClick={finish}>
-              🏁 Kết quả ({score}/{answeredCount})
+              <Icon name="finish" /> Kết quả ({score}/{answeredCount})
             </button>
           )}
         </div>

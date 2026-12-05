@@ -1,6 +1,8 @@
+import Icon from './Icon.jsx';
+
 const MARKS = [
-  ['k', '✅ Đã nắm'],
-  ['r', '🔁 Cần ôn'],
+  ['k', 'Đã nắm', 'correct'],
+  ['r', 'Cần ôn', 'retry'],
 ];
 
 // Everything about one grammar point: pattern, meaning, examples (with speech), notes and the
@@ -13,9 +15,9 @@ export default function GrammarPoint({ point, mark, onMark, speech }) {
       <div className="gp-pattern">{point.pattern}</div>
       <div className="gp-meaning">{point.meaning}</div>
       <div className="wd-marks">
-        {MARKS.map(([s, label]) => (
+        {MARKS.map(([s, label, icon]) => (
           <button key={s} type="button" className={'mark-btn' + (mark === s ? ' active' : '')} data-s={s} onClick={() => onMark(s)}>
-            {label}
+            <Icon name={icon} /> {label}
           </button>
         ))}
       </div>
@@ -28,7 +30,7 @@ export default function GrammarPoint({ point, mark, onMark, speech }) {
               {zh}{' '}
               {speech.supported && (
                 <button type="button" className={'link-btn' + speaking(id)} aria-label="Nghe câu" onClick={() => speech.speak(zh, id)}>
-                  🔊
+                  <Icon name="audio" />
                 </button>
               )}
             </div>
@@ -39,7 +41,7 @@ export default function GrammarPoint({ point, mark, onMark, speech }) {
       })}
       {point.notes.length > 0 && (
         <div className="gp-notes">
-          <div className="wd-label">⚠️ Lưu ý</div>
+          <div className="wd-label"><Icon name="warning" /> Lưu ý</div>
           <ul>
             {point.notes.map((n, i) => (
               <li key={i}>{n}</li>

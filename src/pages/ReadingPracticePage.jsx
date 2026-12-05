@@ -34,6 +34,7 @@ import {
   unpickSentence,
 } from '../reading.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 const cut = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
 
@@ -195,16 +196,16 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
 
   const summary =
     scope === 'review'
-      ? `Part ${part.id.slice(1)} · 🔁 Ôn câu sai · ${n} ${noun}`
+      ? <>Part {part.id.slice(1)} · <Icon name="retry" /> Ôn câu sai · {n} {noun}</>
       : scope === 'mix'
-      ? `Part ${part.id.slice(1)} · 🎯 Luyện tổng hợp · ${n} ${noun}`
-      : `Part ${part.id.slice(1)} · ${typeInfo.icon} ${typeInfo.name} · ${n} ${noun}`;
+      ? <>Part {part.id.slice(1)} · <Icon name="target" /> Luyện tổng hợp · {n} {noun}</>
+      : <>Part {part.id.slice(1)} · <Icon name={typeInfo.icon} /> {typeInfo.name} · {n} {noun}</>;
 
   let body;
   if (!n) {
     body = (
       <div className="fillblank-box quiz-done">
-        <div className="filter-note">{scope === 'review' ? `Chưa có ${noun} nào cần ôn. 🎉` : 'Dạng này đang được soạn.'}</div>
+        <div className="filter-note">{scope === 'review' ? <>Chưa có {noun} nào cần ôn. <Icon name="celebrate" /></> : 'Dạng này đang được soạn.'}</div>
         <div className="controls">
           <Link to={hub} className="btn secondary">
             ← Part {part.id.slice(1)}
@@ -240,7 +241,7 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
             ))}
           </div>
         ) : doneCount > 0 ? (
-          <div className="srs-note">🎉 Không sai câu nào!</div>
+          <div className="srs-note"><Icon name="celebrate" /> Không sai câu nào!</div>
         ) : (
           <div className="filter-note">Bạn chưa làm {noun} nào.</div>
         )}
@@ -255,7 +256,7 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
                     {typeName(u)} · {label}
                   </span>
                   <button type="button" className={'mark-btn' + (getMark(key) === 'k' ? ' active' : '')} data-s="k" onClick={() => toggleMark(key, 'k')}>
-                    ✅ Đã nắm
+                    <Icon name="correct" /> Đã nắm
                   </button>
                 </div>
               ))}
@@ -264,11 +265,11 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
         <div className="controls">
           {wrong.length > 0 && (
             <button className="btn" onClick={() => restart(buildRun(wrong.map(([u]) => u)))}>
-              🔁 Làm lại {noun} sai
+              <Icon name="retry" /> Làm lại {noun} sai
             </button>
           )}
           <button className="btn" onClick={() => restart(build())}>
-            🔀 Làm lượt mới
+            <Icon name="shuffle" /> Làm lượt mới
           </button>
           <Link to={hub} className="btn secondary">
             ← Part {part.id.slice(1)}
@@ -316,20 +317,20 @@ export default function ReadingPracticePage({ part: partId, scope, type }) {
         )}
         <div className="controls">
           <button className="btn secondary" onClick={() => go((index - 1 + n) % n)}>
-            ◀ {Noun} trước
+            ← {Noun} trước
           </button>
           {index + 1 < n ? (
             <button key={'next' + index} className="btn" autoFocus={!!done} disabled={read && !done} onClick={next}>
-              {Noun} tiếp ▶
+              {Noun} tiếp →
             </button>
           ) : (
             <button key={'done' + index} className="btn" autoFocus={!!done} disabled={read && !done} onClick={next}>
-              Xem kết quả ▶
+              Xem kết quả →
             </button>
           )}
           {doneCount > 0 && index + 1 < n && (
             <button className="btn secondary" onClick={finish}>
-              🏁 Kết quả ({score}/{scoreMax})
+              <Icon name="finish" /> Kết quả ({score}/{scoreMax})
             </button>
           )}
         </div>

@@ -11,11 +11,11 @@ import { Link } from '../router.jsx';
 import { SECTIONS } from '../routes.js';
 import { loadSeen, saveSeen } from '../settings.js';
 import { daysUntil } from './SettingsPage.jsx';
-import { splitLabel } from '../components/Sidebar.jsx';
+import Icon from '../components/Icon.jsx';
 
 const MARKS = [
-  ['k', '✅ Đã thuộc'],
-  ['r', '🔁 Cần ôn'],
+  ['k', 'Đã thuộc', 'correct'],
+  ['r', 'Cần ôn', 'retry'],
 ];
 
 function useAttempts() {
@@ -56,14 +56,14 @@ export default function DashboardPage() {
   return (
     <div className="dash">
       <section className="dash-hero">
-        <div className="dash-hello">Chào {user ? user.username : 'bạn'} 👋</div>
+        <div className="dash-hello">Chào {user ? user.username : 'bạn'} <Icon name="wave" /></div>
         <h1 className="dash-hero-title">{last ? `Tiếp tục: ${last.title}` : 'Bắt đầu với Bài 1'}</h1>
         <Link to={last ? last.path : '/vocab/review'} className="btn dash-hero-btn">
-          {last ? '▶ Học tiếp' : '▶ Bắt đầu'}
+          <Icon name="play" /> {last ? 'Học tiếp' : 'Bắt đầu'}
         </Link>
       </section>
 
-      {welcome && <div className="card dash-welcome">🌳 Cây của bạn đã có {leafList.length} lá từ những từ bạn đã thuộc.</div>}
+      {welcome && <div className="card dash-welcome"><Icon name="tree" /> Cây của bạn đã có {leafList.length} lá từ những từ bạn đã thuộc.</div>}
 
       <section className="card dash-today" aria-label="Hôm nay">
         <div className="dash-today-top">
@@ -73,17 +73,17 @@ export default function DashboardPage() {
             <div className="dash-today-xp">
               <b>{todayXp}</b> / {goal} XP
             </div>
-            <div className="muted small-text">{todayXp >= goal ? '💧 Đã tưới cây hôm nay' : `Còn ${goal - todayXp} XP để tưới cây`}</div>
+            <div className="muted small-text">{todayXp >= goal ? <><Icon name="water" /> Đã tưới cây hôm nay</> : `Còn ${goal - todayXp} XP để tưới cây`}</div>
           </div>
           <div className={'dash-streak' + (streak.studiedToday ? ' on' : '')}>
-            <span className="dash-streak-num">🔥 {streak.streak}</span>
+            <span className="dash-streak-num"><Icon name="streak" /> {streak.streak}</span>
             <span className="muted small-text">ngày liên tiếp</span>
-            {streak.freezes > 0 && <span className="small-text">🧊 {streak.freezes} thẻ giữ chuỗi</span>}
+            {streak.freezes > 0 && <span className="small-text"><Icon name="freeze" /> {streak.freezes} thẻ giữ chuỗi</span>}
           </div>
         </div>
         <WeekStrip dayXp={dayXp} today={today} frozen={streak.frozen} />
         {!streak.studiedToday && streak.streak > 0 && <div className="dash-nudge">Học hôm nay để giữ chuỗi {streak.streak} ngày!</div>}
-        {left !== null && left >= 0 && <div className="muted small-text">📅 Còn {left} ngày đến ngày thi</div>}
+        {left !== null && left >= 0 && <div className="muted small-text"><Icon name="calendar" /> Còn {left} ngày đến ngày thi</div>}
       </section>
 
       <section className="card dash-quests" aria-label="Nhiệm vụ hôm nay">
@@ -108,12 +108,12 @@ export default function DashboardPage() {
         <div className="dash-word-actions">
           {speech.supported && (
             <button type="button" className="btn secondary small" aria-label={'Nghe ' + hanzi} onClick={() => speech.speak(hanzi, 'dash-' + hanzi)}>
-              🔊 Nghe
+              <Icon name="audio" /> Nghe
             </button>
           )}
-          {MARKS.map(([s, label]) => (
+          {MARKS.map(([s, label, icon]) => (
             <button key={s} type="button" className={'btn small ' + (mark === s ? '' : 'secondary')} aria-pressed={mark === s} onClick={() => marks.toggleMark(hanzi, s)}>
-              {label}
+              <Icon name={icon} /> {label}
             </button>
           ))}
         </div>
@@ -141,12 +141,11 @@ export default function DashboardPage() {
       <section className="dash-shortcuts" aria-label="Chuyên mục">
         {lines.map((l) => {
           const s = SECTIONS.find((x) => x.id === l.id);
-          const { icon, text } = splitLabel(s.label);
           return (
             <Link key={l.id} to={s.path} className="card dash-shortcut">
-              <span className="dash-shortcut-icon" aria-hidden="true">{icon}</span>
+              <span className="dash-shortcut-icon" aria-hidden="true"><Icon name={s.icon} /></span>
               <span>
-                <span className="dash-shortcut-name">{text}</span>
+                <span className="dash-shortcut-name">{s.label}</span>
                 <span className="dash-shortcut-line muted">{l.line}</span>
               </span>
             </Link>

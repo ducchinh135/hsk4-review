@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { highlightClues } from '../reading.js';
+import Icon from './Icon.jsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -68,7 +69,7 @@ export default function ReadPassage({ p, answers, onAnswer }) {
             {answered && (
               <div className={'quiz-reveal ' + (given === q.answer ? 'ok' : 'bad')}>
                 <div>
-                  {given === q.answer ? '✅ Đúng' : '❌ Sai'} — đáp án: {LETTERS[q.answer]}
+                  {given === q.answer ? <><Icon name="correct" /> Đúng</> : <><Icon name="wrong" /> Sai</>} — đáp án: {LETTERS[q.answer]}
                 </div>
                 <div className="lp-trans">
                   <div className="hz">{q.text}</div>
@@ -77,13 +78,13 @@ export default function ReadPassage({ p, answers, onAnswer }) {
                   <div className="lp-options">
                     {q.options.map((o, k) => (
                       <div key={k} className={'lp-option' + (k === q.answer ? ' right' : '')}>
-                        <b>{LETTERS[k]}.</b> {o.text} {k === q.answer && '✔'}
+                        <b>{LETTERS[k]}.</b> {o.text} {k === q.answer && <Icon name="check" />}
                         <span className="py"> {o.pinyin}</span>
                         <span className="quiz-reveal-sub"> — {o.vi}</span>
                       </div>
                     ))}
                   </div>
-                  <div className="quiz-reveal-sub">💡 {q.explain}</div>
+                  <div className="quiz-reveal-sub"><Icon name="hint" /> {q.explain}</div>
                 </div>
               </div>
             )}

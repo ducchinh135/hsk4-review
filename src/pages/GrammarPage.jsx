@@ -19,6 +19,7 @@ import {
 } from '../grammar.js';
 import { Link } from '../router.jsx';
 import { matchesText } from '../search.js';
+import Icon from '../components/Icon.jsx';
 
 // The point named by the URL hash (/grammar#1.3), if it exists.
 function hashPoint() {
@@ -29,6 +30,9 @@ function hashPoint() {
     return null;
   }
 }
+
+// Icons shown before the review and learned filter names.
+const FILTER_ICON = { r: 'retry', k: 'correct' };
 
 // The grammar points of the chosen lesson as a list with search and a status filter; the picked point
 // shows beside it (a bottom sheet on phones). A /grammar#<id> link (from a practice run) switches to that
@@ -91,7 +95,7 @@ export default function GrammarPage() {
     <div className="list-page">
       <div className="list-toolbar">
         <label className="search-box">
-          <span aria-hidden="true">🔍</span>
+          <Icon name="search" />
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm điểm ngữ pháp trong bài…" aria-label="Tìm điểm ngữ pháp" />
         </label>
         <LessonSelect lesson={lesson} getMark={getMark} onSelect={pickLesson} progress={grammarProgress(getMark)} />
@@ -101,6 +105,7 @@ export default function GrammarPage() {
           <div className="filter-chips" role="group" aria-label="Lọc điểm ngữ pháp theo trạng thái">
             {GRAMMAR_FILTERS.map(([f, label]) => (
               <button key={f} type="button" className={'chip' + (f === filter ? ' active' : '')} onClick={() => pickFilter(f)}>
+                {FILTER_ICON[f] && <><Icon name={FILTER_ICON[f]} />{' '}</>}
                 {label}
                 <span className="n">{n[f]}</span>
               </button>
@@ -109,11 +114,11 @@ export default function GrammarPage() {
           <div className="list-actions">
             {reviewCount > 0 && (
               <Link to="/grammar/review" className="btn secondary small">
-                🔁 Ôn điểm cần ôn ({reviewCount})
+                <Icon name="retry" /> Ôn điểm cần ôn ({reviewCount})
               </Link>
             )}
             <Link to="/grammar/practice" className="btn small">
-              📝 Luyện tập bài này
+              <Icon name="pencil" /> Luyện tập bài này
             </Link>
           </div>
         </div>

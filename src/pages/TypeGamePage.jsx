@@ -5,6 +5,7 @@ import { useRunXp } from '../hooks/useProgress.js';
 import { checkTyped, finishItem, hintMask, loadSettings, newRound, pickWords } from '../games.js';
 import { shuffle } from '../random.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
 const TITLES = { meaning: 'Gõ từ', pinyin: 'Gõ pinyin' };
 const PLACEHOLDERS = {
@@ -203,7 +204,7 @@ export default function TypeGamePage({ mode }) {
         {answered && (
           <div className={'quiz-reveal ' + (phase === 'right' ? 'ok' : 'bad')}>
             <div>
-              {phase === 'right' ? '✅ ' : '❌ '}
+              {phase === 'right' ? <Icon name="correct" /> : <Icon name="wrong" />}{' '}
               {word[0]} · {word[1]} · {word[2]}
             </div>
             {result === 'synonym' && <div className="quiz-reveal-sub">Đáp án của thẻ: {word[0]}</div>}
@@ -220,16 +221,16 @@ export default function TypeGamePage({ mode }) {
             <>
               <button type="button" className="btn" onClick={submit}>Kiểm tra</button>
               {mode === 'meaning' && (
-                <button type="button" className="btn secondary" onClick={showHint}>💡 Gợi ý</button>
+                <button type="button" className="btn secondary" onClick={showHint}><Icon name="hint" /> Gợi ý</button>
               )}
               {mode === 'meaning' && speech.supported && (
-                <button type="button" className="btn secondary" onClick={say}>🔊 Nghe từ</button>
+                <button type="button" className="btn secondary" onClick={say}><Icon name="audio" /> Nghe từ</button>
               )}
               <button type="button" className="btn secondary" onClick={giveUp}>Không nhớ</button>
             </>
           )}
           {answered && speech.supported && (
-            <button type="button" className="btn secondary" onClick={say}>🔊 Nghe từ</button>
+            <button type="button" className="btn secondary" onClick={say}><Icon name="audio" /> Nghe từ</button>
           )}
         </div>
         <div className="game-keys">Enter: kiểm tra · {mode === 'meaning' ? 'Tab: gợi ý · Ctrl: nghe từ · ' : ''}Esc: không nhớ</div>

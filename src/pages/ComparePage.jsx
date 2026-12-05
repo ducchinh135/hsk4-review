@@ -21,6 +21,10 @@ import {
   searchPairs,
 } from '../compare.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
+
+// Icons shown before the review and learned filter names.
+const FILTER_ICON = { r: 'retry', k: 'correct' };
 
 // The confusable-word groups of the chosen letter, filtered by mark, or the search results over every
 // group, as a list; the picked group shows beside it (a bottom sheet on phones). A /compare#<id> link
@@ -101,7 +105,7 @@ export default function ComparePage() {
     <div className="list-page">
       <div className="list-toolbar">
         <label className="search-box">
-          <span aria-hidden="true">🔍</span>
+          <Icon name="search" />
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm trên cả 125 nhóm: 刚才, gangcai…" aria-label="Tìm nhóm từ" />
         </label>
       </div>
@@ -114,6 +118,7 @@ export default function ComparePage() {
             <div className="filter-chips" role="group" aria-label="Lọc nhóm từ theo trạng thái">
               {COMPARE_FILTERS.map(([f, label]) => (
                 <button key={f} type="button" className={'chip' + (f === filter ? ' active' : '')} onClick={() => pickFilter(f)}>
+                  {FILTER_ICON[f] && <><Icon name={FILTER_ICON[f]} />{' '}</>}
                   {label}
                   <span className="n">{n[f]}</span>
                 </button>
@@ -122,11 +127,11 @@ export default function ComparePage() {
             <div className="list-actions">
               {reviewCount > 0 && (
                 <Link to="/compare/review" className="btn secondary small">
-                  🔁 Ôn nhóm cần ôn ({reviewCount})
+                  <Icon name="retry" /> Ôn nhóm cần ôn ({reviewCount})
                 </Link>
               )}
               <Link to="/compare/practice" className="btn small">
-                📝 Luyện tập chữ {letter}
+                <Icon name="pencil" /> Luyện tập chữ {letter}
               </Link>
             </div>
           </div>
