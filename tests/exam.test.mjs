@@ -238,10 +238,8 @@ test('attempts: old last/best results become legacy entries once', () => {
   assert.equal(list[1].bestTotal, 60);
   assert.equal(loadAttempts().length, 2);
 });
-test('routes: history and review', () => {
-  assert.equal(_match('/exam/history').page, 'exam-history');
-  const r = _match('/exam/review/abc1');
-  assert.deepEqual([r.page, r.params.id], ['exam-review', 'abc1']);
+test('routes: the old 2.0 history and review pages land on the 3.0 list', () => {
+  for (const p of ['/exam/history', '/exam/review/abc1']) assert.equal(_match(p).page, 'exam3');
 });
 
 import { attemptsToPush, mergeServerAttempts } from '../src/exam.js';

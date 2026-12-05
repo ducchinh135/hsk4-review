@@ -2,7 +2,6 @@
 import { partById } from './listening.js';
 import { partById as readingPartById } from './reading.js';
 import { QUIZ_TYPES } from './quiz.js';
-import { testByNo } from './exam.js';
 import { test3ByNo } from './exam3.js';
 
 // Top-level sections shown in the sidebar. Add an entry here (and its pages below) for a new one.
@@ -14,7 +13,7 @@ export const SECTIONS = [
   { id: 'listening', path: '/listening/p1', icon: 'listening', label: 'Nghe hiểu', group: 'Kỹ năng' },
   { id: 'reading', path: '/reading/p1', icon: 'reading', label: 'Đọc hiểu', group: 'Kỹ năng' },
   { id: 'speaking', path: '/speaking', icon: 'speaking', label: 'Nói & Viết', group: 'Kỹ năng' },
-  { id: 'exam', path: '/exam', icon: 'exam', label: 'Luyện đề', group: 'Thi' },
+  { id: 'exam', path: '/exam3', icon: 'exam', label: 'Thi thử', group: 'Thi' },
   { id: 'mistakes', path: '/mistakes', icon: 'mistakes', label: 'Sổ lỗi sai', group: 'Thi' },
   { id: 'games', path: '/games', icon: 'games', label: 'Game phản xạ', group: 'Khác' },
   { id: 'tree', path: '/tree', icon: 'tree', label: 'Cây chữ Hán', group: 'Tôi' },
@@ -31,7 +30,7 @@ const SINGLE = ['tree', 'badges', 'settings'];
 export const BOTTOM_TABS = [
   { id: 'dashboard', path: '/dashboard', icon: 'home', label: 'Tổng quan' },
   { id: 'learn', icon: 'vocab', label: 'Học' },
-  { id: 'exam', path: '/exam', icon: 'exam', label: 'Phòng thi' },
+  { id: 'exam', path: '/exam3', icon: 'exam', label: 'Thi thử' },
   { id: 'mistakes', path: '/mistakes', icon: 'mistakes', label: 'Sổ lỗi' },
   { id: 'me', icon: 'user', label: 'Tôi' },
 ];
@@ -40,9 +39,9 @@ export const LEARN_SECTIONS = ['vocab', 'grammar', 'compare', 'listening', 'read
 
 export const bottomTabOf = (page) => (page === 'dashboard' ? 'dashboard' : page.startsWith('mistakes') ? 'mistakes' : page.startsWith('exam') ? 'exam' : SINGLE.includes(page) ? 'me' : 'learn');
 // Full-screen or timed pages where a tap on the bar would ruin the run.
-export const showsBottomNav = (page) => page !== 'game-meteor' && page !== 'exam-real';
-// The real exam room takes the whole screen: no sidebar or top bar to tap out of a timed run.
-export const showsShell = (page) => page !== 'exam-real';
+export const showsBottomNav = (page) => page !== 'game-meteor' && page !== 'exam3-run';
+// The exam room takes the whole screen, with its own bar: no sidebar or top bar to tap out of a run.
+export const showsShell = (page) => page !== 'exam3-run';
 // Pages worth offering as "Tiếp tục" on the dashboard.
 export const isResumable = (page) => page !== 'dashboard' && !SINGLE.includes(page) && page !== 'search' && page !== 'word';
 
@@ -93,13 +92,9 @@ export const PAGE_TITLES = {
   'reading-practice': 'Luyện đọc',
   'reading-review': 'Ôn câu đọc sai',
   speaking: 'Nói & Viết',
-  exam: 'Luyện đề',
-  'exam-study': 'Ôn tập đề',
-  'exam-real': 'Thi thật',
-  exam3: 'Luyện đề 3.0',
-  'exam3-run': 'Đề HSK 3.0',
-  'exam-history': 'Lịch sử làm bài',
-  'exam-review': 'Xem lại bài làm',
+  exam3: 'Thi thử HSK 4',
+  'exam3-test': 'Đề thi thử',
+  'exam3-run': 'Phòng thi',
   games: 'Game phản xạ',
   'game-type': 'Gõ từ',
   'game-meteor': 'Bắn thiên thạch',
@@ -135,23 +130,19 @@ function matchCompare(parts) {
   return { page: 'compare', params: {}, path: '/compare' };
 }
 
-// /exam/history (every attempt), /exam/review/<id> (one attempt looked at again),
-// /exam (the list of tests), /exam/<n>/study (practice mode) and /exam/<n>/real (the real-exam mode); an
-// unknown test number or mode lands on the list.
-function matchExam(parts) {
-  const [n, mode, ...rest] = parts;
-  if (n === 'history' && !mode) return { page: 'exam-history', params: {}, path: '/exam/history' };
-  if (n === 'review' && mode && /^[a-z0-9-]+$/i.test(mode) && !rest.length) return { page: 'exam-review', params: { id: mode }, path: `/exam/review/${mode}` };
-  if (n && /^\d+$/.test(n) && testByNo(n) && (mode === 'study' || mode === 'real') && !rest.length) {
-    return { page: 'exam-' + mode, params: { test: Number(n) }, path: `/exam/${Number(n)}/${mode}` };
-  }
-  return { page: 'exam', params: {}, path: '/exam' };
-}
+// HSK 2.0 is no longer examined: every old /exam address (list, /exam/<n>/study|real, history, review) lands on
+// the HSK 3.0 list.
+const matchExam = () => ({ page: 'exam3', params: {}, path: '/exam3' });
 
-// /exam3 (the ten HSK 3.0 tests) and /exam3/<n> (one test); an unknown number lands on the list.
+// /exam3 (the ten HSK 3.0 tests), /exam3/<n> (one test: choose a section, see its attempts) and
+// /exam3/<n>/<part> (the exam room for the whole test or one section); anything unknown lands on the list.
+export const EXAM3_PARTS = ['full', 'listening', 'reading', 'writing'];
 function matchExam3(parts) {
-  const [n, ...rest] = parts;
-  if (n && /^\d+$/.test(n) && test3ByNo(n) && !rest.length) return { page: 'exam3-run', params: { test: Number(n) }, path: `/exam3/${Number(n)}` };
+  const [n, part, ...rest] = parts;
+  if (n && /^\d+$/.test(n) && test3ByNo(n) && !rest.length) {
+    if (!part) return { page: 'exam3-test', params: { test: Number(n) }, path: `/exam3/${Number(n)}` };
+    if (EXAM3_PARTS.includes(part)) return { page: 'exam3-run', params: { test: Number(n), part }, path: `/exam3/${Number(n)}/${part}` };
+  }
   return { page: 'exam3', params: {}, path: '/exam3' };
 }
 
@@ -201,7 +192,7 @@ export function matchRoute(pathname) {
   if (SINGLE.includes(parts[0])) return { page: parts[0], params: {}, path: '/' + parts[0] };
   if (parts[0] === 'listening') return matchParts('listening', partById, parts.slice(1));
   if (parts[0] === 'reading') return matchParts('reading', readingPartById, parts.slice(1));
-  if (parts[0] === 'exam') return matchExam(parts.slice(1));
+  if (parts[0] === 'exam') return matchExam();
   if (parts[0] === 'exam3') return matchExam3(parts.slice(1));
   if (parts[0] === 'games') return matchGames(parts.slice(1));
   if (parts[0] === 'compare') return matchCompare(parts.slice(1));

@@ -66,11 +66,11 @@ export default function WordPage({ hanzi }) {
         <section className="search-group">
           <h2>Câu trong đề <span className="count">{exam.length}</span></h2>
           {exam.map((s, i) => (
-            <Link key={i} to={s.link} className="card search-sentence">
+            <div key={i} className="card search-sentence still">
               <span className="zh han">{s.zh}</span>
               {s.vi && <span className="vi">{s.vi}</span>}
               <span className="sr-src">{testByNo(s.test) ? testName(testByNo(s.test)) : 'Đề ' + s.test} · câu {s.no}</span>
-            </Link>
+            </div>
           ))}
         </section>
       )}

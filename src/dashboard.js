@@ -1,11 +1,10 @@
-// Numbers for the Tổng quan page, from the marks and exam attempts only (no React, unit-tested).
-import { TESTS } from './exam.js';
+// Numbers for the Tổng quan page, from the marks and exam results only (no React, unit-tested).
 import { TESTS3, latestReal3 } from './exam3.js';
 import { ALL_HANZI, ALL_WORDS } from './lessons.js';
 import { store } from './store.js';
 
 const HANZI = new Set(ALL_HANZI);
-const PREFIX = { 'g:': 'grammar', 'c:': 'compare', 'l:': 'listening', 'r:': 'reading', 'x:': 'exam', 'y:': 'exam' };
+const PREFIX = { 'g:': 'grammar', 'c:': 'compare', 'l:': 'listening', 'r:': 'reading', 'y:': 'exam' }; // 2.0 exam marks ("x:") no longer count
 
 // all: { key: { s } } as kept by useMarks.
 export function markSummary(all) {
@@ -52,16 +51,15 @@ export function saveLastPage({ path, title }, storage) {
 }
 
 // One short progress line per section, in sidebar order.
-export function sectionProgress(all, attempts) {
+export function sectionProgress(all) {
   const m = markSummary(all);
-  const tested = new Set((attempts || []).filter((a) => a.mode === 'real').map((a) => a.test)).size;
   return [
     { id: 'vocab', line: `${m.known}/${ALL_HANZI.length} từ đã thuộc` },
     { id: 'grammar', line: `${m.grammar} điểm cần ôn` },
     { id: 'compare', line: `${m.compare} nhóm cần ôn` },
     { id: 'listening', line: `${m.listening} câu cần ôn` },
     { id: 'reading', line: `${m.reading} câu cần ôn` },
-    { id: 'exam', line: `${tested}/${TESTS.length} đề 2.0 · ${latestReal3().tested}/${TESTS3.length} đề 3.0 đã thi thật` },
+    { id: 'exam', line: `${latestReal3().tested}/${TESTS3.length} đề đã thi thật` },
     { id: 'games', line: 'Luyện nhớ từ từ nghĩa' },
   ];
 }

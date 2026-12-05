@@ -7,7 +7,7 @@ import {
   Library, Lightbulb, Link, List, MessageCircle, MessageSquareText, Mic, NotebookPen, Pause, PartyPopper,
   PenLine, Pencil, Pin, Play, RotateCcw, Scale, ScanSearch, Search, Settings, Shuffle, Snowflake, Sparkles,
   Sprout, Square, Target, Timer, Trash2, TreeDeciduous, TriangleAlert, Trophy, User, Volume2, VolumeX, X, Zap,
-  Medal, Gauge, CaseSensitive,
+  Medal, Gauge, CaseSensitive, ChevronLeft, ChevronRight, LogOut, BookOpenText, Hourglass,
 } from 'lucide-react';
 
 export const ICONS = {
@@ -89,6 +89,13 @@ export const ICONS = {
   sparkles: Sparkles,
   gift: Gift,
   heart: Heart,
+  // exam room
+  back: ChevronLeft,
+  forward: ChevronRight,
+  exit: LogOut,
+  layers: Layers,
+  book: BookOpenText,
+  hourglass: Hourglass,
 };
 
 // `fill` paints the shape (a full heart); otherwise icons are outlines.

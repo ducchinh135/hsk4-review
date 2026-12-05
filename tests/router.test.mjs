@@ -194,16 +194,10 @@ test('matchRoute() maps the games pages and sends unknown ones to /games', () =>
   }
 });
 
-test('matchRoute() maps the exam pages and sends anything unknown to the list', () => {
-  const list = { page: 'exam', params: {}, path: '/exam' };
-  assert.deepEqual(matchRoute('/exam'), list);
-  assert.deepEqual(matchRoute('/exam/3/study'), { page: 'exam-study', params: { test: 3 }, path: '/exam/3/study' });
-  assert.deepEqual(matchRoute('/exam/10/real'), { page: 'exam-real', params: { test: 10 }, path: '/exam/10/real' });
-  assert.deepEqual(matchRoute('/exam/21/study'), { page: 'exam-study', params: { test: 21 }, path: '/exam/21/study' });
-  assert.deepEqual(matchRoute('/exam/03/real'), { page: 'exam-real', params: { test: 3 }, path: '/exam/3/real' });
-  for (const p of ['/exam/3', '/exam/0/study', '/exam/22/real', '/exam/abc/study', '/exam/3/x', '/exam/3/study/x']) assert.deepEqual(matchRoute(p), list);
-  assert.equal(sectionOf('exam'), 'exam');
-  for (const p of ['exam-study', 'exam-real']) assert.equal(sectionOf(p), 'exam');
+test('matchRoute(): HSK 2.0 is gone, every /exam address lands on the 3.0 list', () => {
+  const list = { page: 'exam3', params: {}, path: '/exam3' };
+  for (const p of ['/exam', '/exam/3/study', '/exam/10/real', '/exam/history', '/exam/review/x', '/exam/3/x']) assert.deepEqual(matchRoute(p), list, p);
+  assert.equal(sectionOf('exam3'), 'exam');
 });
 
 test('/ and /dashboard open the dashboard', () => {
@@ -232,20 +226,20 @@ test('sections carry their sidebar group', () => {
 
 test('bottom bar: active tab and where it is hidden', () => {
   assert.equal(bottomTabOf('dashboard'), 'dashboard');
-  for (const p of ['exam', 'exam-study', 'exam-history']) assert.equal(bottomTabOf(p), 'exam');
+  for (const p of ['exam3', 'exam3-test', 'exam3-run']) assert.equal(bottomTabOf(p), 'exam');
   for (const p of ['words', 'grammar', 'listening-hub', 'games', 'game-type']) assert.equal(bottomTabOf(p), 'learn');
   assert.equal(showsBottomNav('game-meteor'), false);
-  assert.equal(showsBottomNav('exam-real'), false);
-  assert.equal(showsBottomNav('exam-study'), true);
+  assert.equal(showsBottomNav('exam3-run'), false);
+  assert.equal(showsBottomNav('exam3-test'), true);
   assert.equal(isResumable('dashboard'), false);
   assert.equal(isResumable('grammar'), true);
 });
 
 import { showsShell } from '../src/routes.js';
 
-test('showsShell() hides the sidebar and top bar only in the real exam room', () => {
-  assert.equal(showsShell('exam-real'), false);
-  for (const p of ['exam-study', 'exam', 'review', 'dashboard', 'game-meteor']) assert.equal(showsShell(p), true, p);
+test('showsShell() hides the sidebar and top bar only in the exam room', () => {
+  assert.equal(showsShell('exam3-run'), false);
+  for (const p of ['exam3', 'exam3-test', 'review', 'dashboard', 'game-meteor']) assert.equal(showsShell(p), true, p);
 });
 
 test('the motivation pages: /tree, /badges and /settings, in the "Tôi" sidebar group', () => {

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext.jsx';
-import { loadAttempts, subscribeAttempts } from '../exam.js';
 import { PARTS as LISTENING_PARTS } from '../listening.js';
 import { MISTAKE_KINDS, mistakesOf } from '../mistakes.js';
 import { PARTS as READING_PARTS } from '../reading.js';
@@ -28,9 +27,7 @@ const partRuns = (items, parts, section) =>
 // a link to where it comes from, and a button to practise that kind again.
 export default function MistakesPage() {
   const { marks } = useApp();
-  const [attempts, setAttempts] = useState(loadAttempts);
-  useEffect(() => subscribeAttempts(() => setAttempts(loadAttempts())), []);
-  const all = useMemo(() => mistakesOf(marks.marks, attempts), [marks.marks, attempts]);
+  const all = useMemo(() => mistakesOf(marks.marks), [marks.marks]);
   const total = MISTAKE_KINDS.reduce((n, k) => n + all[k.id].length, 0);
   const firstFull = (MISTAKE_KINDS.find((k) => all[k.id].length) || MISTAKE_KINDS[0]).id;
   const [tab, setTab] = useState(() => {

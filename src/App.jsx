@@ -14,11 +14,9 @@ import PracticeHub from './components/PracticeHub.jsx';
 import ComparePage from './pages/ComparePage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ComparePracticePage from './pages/ComparePracticePage.jsx';
-import ExamHubPage from './pages/ExamHubPage.jsx';
-import ExamHistoryPage from './pages/ExamHistoryPage.jsx';
-import ExamRunPage from './pages/ExamRunPage.jsx';
 import Exam3HubPage from './pages/Exam3HubPage.jsx';
 import Exam3RunPage from './pages/Exam3RunPage.jsx';
+import Exam3TestPage from './pages/Exam3TestPage.jsx';
 import GamesHubPage from './pages/GamesHubPage.jsx';
 import MeteorGamePage from './pages/MeteorGamePage.jsx';
 import TypeGamePage from './pages/TypeGamePage.jsx';
@@ -58,14 +56,9 @@ function Page({ route, viewVersion, onLogin }) {
   if (route.page === 'speaking') return <SpeakingPage />;
   if (route.page === 'badges') return <BadgesPage />;
   if (route.page === 'settings') return <SettingsPage onLogin={onLogin} />;
-  if (route.page === 'exam') return <ExamHubPage key={viewVersion} />;
   if (route.page === 'exam3') return <Exam3HubPage key={viewVersion} />;
-  if (route.page === 'exam3-run') return <Exam3RunPage key={'e3:' + route.params.test + ':' + viewVersion} test={route.params.test} />;
-  if (route.page === 'exam-history') return <ExamHistoryPage key={viewVersion} />;
-  if (route.page === 'exam-review') return <ExamRunPage key={'review:' + route.params.id} attemptId={route.params.id} />;
-  if (route.page === 'exam-study' || route.page === 'exam-real') {
-    return <ExamRunPage key={route.page + route.params.test + ':' + viewVersion} test={route.params.test} mode={route.page === 'exam-real' ? 'real' : 'study'} />;
-  }
+  if (route.page === 'exam3-test') return <Exam3TestPage key={'e3t:' + route.params.test + ':' + viewVersion} test={route.params.test} />;
+  if (route.page === 'exam3-run') return <Exam3RunPage key={'e3:' + route.params.test + ':' + route.params.part + ':' + viewVersion} test={route.params.test} part={route.params.part} />;
   if (route.page === 'games') return <GamesHubPage key={viewVersion} />;
   if (route.page === 'game-type') return <TypeGamePage key={route.params.mode + ':' + viewVersion} mode={route.params.mode} />;
   if (route.page === 'game-meteor') return <MeteorGamePage key={viewVersion} />;

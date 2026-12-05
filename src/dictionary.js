@@ -11,11 +11,12 @@ export const LIMITS = { words: 40, points: 20, pairs: 20, sentences: 30, exam: 1
 
 const fill = (text, word) => String(text).replace('___', word || '');
 
-// Every sentence of the exam papers (reading and listening) as { zh, vi, test, no, section }.
+// Every sentence of the old HSK 2.0 papers (reading and listening) as { zh, vi, test, no, section }: kept as
+// examples only (the 2.0 tests are no longer offered, so there is no page to link to).
 function examSentences(tests) {
   const out = [];
   const seen = new Set();
-  const add = (zh, vi, test, no, section) => zh && !seen.has(test + '|' + zh) && seen.add(test + '|' + zh) && out.push({ zh, vi: vi || '', src: 'exam', test, no, section, link: `/exam/${test}/study` });
+  const add = (zh, vi, test, no, section) => zh && !seen.has(test + '|' + zh) && seen.add(test + '|' + zh) && out.push({ zh, vi: vi || '', src: 'exam', test, no, section, link: null });
   for (const t of tests) {
     const r = t.reading;
     if (r) {

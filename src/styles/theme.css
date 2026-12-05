@@ -3,13 +3,12 @@
 
 /* ---- pressable surfaces ---- */
 .lesson-tab,.fb-opt,.q-num,.mark-btn,a.exercise-card,button.exercise-card,.dash-shortcut,.dash-tree,.letter-tab,.phrase-chip,
-.rd-word,.rd-sent,.order-tile,.e3-mode,.goal-choice,.grade-btn,.word-row,.search-word,.cover,.nav-tab,.chip,.speak-btn.mini{
+.rd-word,.rd-sent,.order-tile,.e3-mode,.goal-choice,.grade-btn,.word-row,.search-word,.nav-tab,.chip,.speak-btn.mini{
   box-shadow:var(--shadow); transition:transform var(--dur),box-shadow var(--dur),background var(--dur),color var(--dur);}
 .lesson-tab:hover,.fb-opt:hover:not(:disabled),.q-num:hover,.mark-btn:hover,a.exercise-card:hover,button.exercise-card:hover,.dash-shortcut:hover,
 .dash-tree:hover,.letter-tab:hover,.phrase-chip:hover,.rd-word:hover:not(:disabled),.rd-sent:hover,.order-tile:hover,.e3-mode:hover,.goal-choice:hover,
 .grade-btn:hover,.nav-tab:hover:not(.off),.chip:hover,.speak-btn.mini:hover{
   transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:none; border-color:var(--border);}
-.cover:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:inset 8px 0 0 rgba(0,0,0,.18);}
 .lesson-tab.active,.nav-tab.active,.chip.active,.goal-choice.on,.q-num.current{
   transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:none;}
 .q-num.current{outline:none; background:var(--ink); color:var(--paper-0);}
@@ -77,15 +76,8 @@ input[type=text],input[type=search],input[type=email],input[type=password],input
 .g-hard{background:var(--gold-wash); color:#8A5A12;}
 .g-good{background:var(--ok-wash); color:var(--ok);}
 
-/* ---- exam covers: red book with an ink outline, mustard title ---- */
-.cover{background:var(--accent-2); border:2px solid var(--border); border-radius:var(--radius); box-shadow:inset 8px 0 0 rgba(0,0,0,.18),var(--shadow-ink);}
-.cover.hanban{background:var(--accent);}
-.cover-title{color:var(--gold);}
-.cover-foot b{background:var(--paper-0); color:var(--ink);}
-.er-top{top:52px;}
-.practice-room > .exercise-top,.er-top{border:2px solid var(--border);}
-@media (max-width:1023px){ .er-top{top:52px;} }
-@media (max-width:767px){ .er-top{top:54px;} }
+/* ---- drill rooms: dark title bar ---- */
+.practice-room > .exercise-top{border:2px solid var(--border);}
 
 /* ---- word list rows ---- */
 .word-hanzi{color:var(--ink);}
@@ -95,3 +87,5 @@ input[type=text],input[type=search],input[type=email],input[type=password],input
 
 /* hanzi read better a touch heavier in the sans fallback */
 .word-hanzi,.study-hanzi,.quiz-prompt.hanzi,.dash-word-han{font-weight:600;}
+
+.search-sentence.still:hover{transform:none; box-shadow:var(--shadow);}

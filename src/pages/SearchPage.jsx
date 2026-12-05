@@ -3,7 +3,7 @@ import { searchAll, getIndex } from '../dictionary.js';
 import { pairTitle } from '../compare.js';
 import { Link, navigate, useSearch } from '../router.jsx';
 
-const SRC = { vocab: 'Từ vựng', grammar: 'Ngữ pháp', exam: 'Đề thi' };
+const SRC = { vocab: 'Từ vựng', grammar: 'Ngữ pháp', exam: 'Đề HSK 2.0 cũ' };
 
 // The text with the query marked, when the query is hanzi.
 function Marked({ text, query }) {
@@ -19,6 +19,9 @@ function Marked({ text, query }) {
 }
 
 // /search?q=… : the results grouped as words, grammar, confusable groups and example sentences.
+// A sentence card: a link to where it comes from, or plain text when that page is gone (old 2.0 tests).
+const Sentence = ({ to, children }) => (to ? <Link to={to} className="card search-sentence">{children}</Link> : <div className="card search-sentence still">{children}</div>);
+
 export default function SearchPage() {
   const params = useSearch();
   const q = (new URLSearchParams(params).get('q') || '').trim();
@@ -82,11 +85,11 @@ export default function SearchPage() {
         <section className="search-group">
           <h2>Câu ví dụ <span className="count">{res.sentences.length}</span></h2>
           {res.sentences.map((s, i) => (
-            <Link key={i} to={s.link} className="card search-sentence">
+            <Sentence key={i} to={s.link}>
               <span className="zh han"><Marked text={s.zh} query={q} /></span>
               {s.vi && <span className="vi">{s.vi}</span>}
               <span className="sr-src">{SRC[s.src]}{s.src === 'exam' ? ` · đề ${s.test} câu ${s.no}` : s.label ? ' · ' + s.label : ''}</span>
-            </Link>
+            </Sentence>
           ))}
         </section>
       )}

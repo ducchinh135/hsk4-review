@@ -1,42 +1,40 @@
 import { useMemo } from 'react';
-import { PASS3, TESTS3, loadResult3 } from '../exam3.js';
+import { PASS3, TESTS3, history3, loadDraft3, loadResult3, minutes3 } from '../exam3.js';
 import { Link } from '../router.jsx';
+import Icon from '../components/Icon.jsx';
 
-// The ten HSK 4 (3.0) tests as covers, with the best score out of 300 of each.
+// Where a test stands, as the small label under its card.
+function status(n) {
+  const draft = loadDraft3(n);
+  if (draft) return { cls: 'doing', text: 'Đang làm dở' };
+  const r = loadResult3(n);
+  if (r && typeof r.best === 'number' && r.total !== undefined) return { cls: r.best >= PASS3 ? 'pass' : 'done', text: `Tốt nhất ${r.best}/300` };
+  if (history3(n).length) return { cls: 'done', text: 'Đã làm từng phần' };
+  return { cls: '', text: 'Chưa làm' };
+}
+
+// "Thi thử HSK 4": the ten HSK 4 (3.0) tests as cards (number tile, questions, minutes, status).
 export default function Exam3HubPage() {
-  const results = useMemo(() => Object.fromEntries(TESTS3.map((t) => [t.test, loadResult3(t.test)])), []);
+  const rows = useMemo(() => TESTS3.map((t) => ({ t, s: status(t.test) })), []);
   return (
-    <div className="exam-hub">
-      <div className="list-filters">
-        <p className="e3-lead">
-          HSK 4 theo chuẩn <b>3.0</b>: 70 câu (Nghe 32 · Đọc 32 · Viết 6), mỗi phần 100 điểm, đạt từ {PASS3}/300.
-        </p>
-        <Link to="/exam" className="btn secondary small">
-          ← Đề chuẩn 2.0
-        </Link>
-      </div>
-      <div className="cover-grid">
-        {TESTS3.map((t) => {
-          const r = results[t.test];
-          return (
-            <Link key={t.test} to={`/exam3/${t.test}`} className="cover e3-cover">
-              <span className="cover-bg han" aria-hidden="true">四</span>
-              <span className="cover-tag">HSK 3.0</span>
-              <span className="cover-title">Đề {t.test}</span>
-              <span className="cover-sub">70 câu · {t.minutes.listening + t.minutes.reading + t.minutes.writing} phút</span>
-              <span className="cover-foot">
-                {r ? (
-                  <>
-                    <span>Gần nhất {r.total}/300</span>
-                    <b className={r.best >= PASS3 ? 'pass' : ''}>Tốt nhất {r.best}</b>
-                  </>
-                ) : (
-                  <span>Chưa làm</span>
-                )}
-              </span>
-            </Link>
-          );
-        })}
+    <div className="mock">
+      <p className="mock-lead">Bộ đề thi thử theo chuẩn HSK 3.0 — làm bài có đồng hồ, chấm điểm như thi thật, xem lại đáp án kèm lời giải.</p>
+      <h1 className="mock-title">
+        <span className="mock-mark">Thi thử HSK 4</span>
+      </h1>
+      <p className="mock-sub">70 câu · Nghe 32 · Đọc 32 · Viết 6 · mỗi phần 100 điểm, đạt từ {PASS3}/300.</p>
+      <div className="mock-grid">
+        {rows.map(({ t, s }) => (
+          <Link key={t.test} to={`/exam3/${t.test}`} className="mock-card">
+            <span className="mock-num">{t.test}</span>
+            <span className="mock-name">Đề {t.test}</span>
+            <span className="mock-meta">
+              <span><Icon name="reading" /> 70 câu</span>
+              <span><Icon name="clock" /> {minutes3(t)} phút</span>
+            </span>
+            <span className={'mock-status ' + s.cls}>{s.text}</span>
+          </Link>
+        ))}
       </div>
     </div>
   );
