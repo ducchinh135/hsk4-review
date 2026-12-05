@@ -1,4 +1,5 @@
 // Quiz questions and pinyin checking. Pure functions; a word is [hanzi, pinyin, meaning, example zh, example vi].
+import { orderTiles, shuffledOrder } from './order.js';
 import { shuffle } from './random.js';
 
 export const QUIZ_TYPES = [
@@ -8,16 +9,17 @@ export const QUIZ_TYPES = [
   ['listen', 'Nghe → chọn từ'],
   ['pinyin', 'Gõ pinyin'],
   ['fill', 'Điền từ vào câu'],
+  ['order', 'Nghe ghép câu'],
 ];
 
 export function variantsForWord(word, type, { canSpeak = true, scope = 'all' } = {}) {
   if (type === 'listen' && !canSpeak) return [];
-  if (type === 'fill') {
+  if (type === 'fill' || type === 'order') {
     const sentences = [[word[3], word[4] || ''], ...(word[6] || [])];
     return sentences
-      .filter(([zh]) => zh && zh.includes(word[0]))
+      .filter(([zh]) => zh && zh.includes(word[0]) && (type === 'fill' || orderTiles(zh)))
       .map(([sentence, sentenceVi]) => ({
-        type: 'fill',
+        type,
         word,
         target: [word[0], word[1], word[2]],
         sentence,
@@ -90,6 +92,11 @@ export function makeQuestion(word, type, lessonWords, allWords, rng = Math.rando
       isPhrase: false,
       isExtended: false,
     };
+  if (type === 'order') {
+    const sentence = v.sentence ?? word[3];
+    const tiles = orderTiles(sentence) || [sentence];
+    return { type, word, target: v.target, isPhrase: false, isExtended: !!v.isExtended, sentence, sentenceVi: v.sentenceVi ?? (word[4] || ''), tiles, start: shuffledOrder(tiles, rng) };
+  }
   if (type === 'pinyin') {
     return { type, word, target: v.target, isPhrase: v.isPhrase, isExtended: !!v.isExtended, answer: v.target[1] };
   }

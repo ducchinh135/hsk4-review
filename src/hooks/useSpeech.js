@@ -58,14 +58,15 @@ export function useSpeech() {
     setSpeakingId(null);
   }, []);
 
-  const speak = useCallback((text, id) => {
+  // opts.rate: speed (default 0.85; lower is slower)
+  const speak = useCallback((text, id, opts) => {
     stopClip();
     if (!TTS || !text) return;
     TTS.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN';
     if (voice.current) u.voice = voice.current;
-    u.rate = 0.85;
+    u.rate = (opts && opts.rate) || 0.85;
     setSpeakingId(id || null);
     if (id) u.onend = u.onerror = () => setSpeakingId((cur) => (cur === id ? null : cur));
     TTS.speak(u);

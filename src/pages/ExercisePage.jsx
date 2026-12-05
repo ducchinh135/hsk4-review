@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import WordChoiceQuestion from '../components/WordChoiceQuestion.jsx';
 import { FILTER_LABELS } from '../components/FilterBar.jsx';
+import ListenOrderQuestion from '../components/ListenOrderQuestion.jsx';
 import PinyinQuestion from '../components/PinyinQuestion.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { useRunXp } from '../hooks/useProgress.js';
@@ -137,7 +138,7 @@ export default function ExercisePage({ type, review = false }) {
       if (!ok) {
         if (getMark(h) !== 'r') setMark(h, 'r');
       }
-      speech.speak(q.type === 'fill' ? sentence : target[0], 'quiz');
+      speech.speak(q.type === 'fill' || q.type === 'order' ? sentence : target[0], 'quiz');
       setState((s) => ({
         ...s,
         answers: { ...s.answers, [index]: { given, ok, result, hanzi: h, type: q.type } },
@@ -155,6 +156,8 @@ export default function ExercisePage({ type, review = false }) {
         </div>
         {q.type === 'pinyin' ? (
           <PinyinQuestion key={index} q={q} answered={answered} onAnswer={answer} />
+        ) : q.type === 'order' ? (
+          <ListenOrderQuestion key={index} q={q} answered={answered} onAnswer={answer} speech={speech} />
         ) : (
           <WordChoiceQuestion key={index} q={q} answered={answered} onAnswer={answer} speech={speech} />
         )}
@@ -169,7 +172,7 @@ export default function ExercisePage({ type, review = false }) {
                 Từ vựng bài: {q.word[0]} · {q.word[1]} · {q.word[2]}
               </div>
             )}
-            {q.type === 'fill' && sentenceVi && (
+            {(q.type === 'fill' || q.type === 'order') && sentenceVi && (
               <div className="quiz-reveal-sub">
                 {sentence} — {sentenceVi}
               </div>

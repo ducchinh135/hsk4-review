@@ -1,3 +1,4 @@
+import { orderEnd, orderTiles } from '../src/order.js';
 // Unit tests for quiz question building and pinyin checking. Run: npm run test:unit
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -98,7 +99,7 @@ test('applicableTypes() drops fill when the word is not in its sentence, and lis
   const all = QUIZ_TYPES.map(([t]) => t);
   const odd = W('法律', 'fǎlǜ', 'luật pháp', '这句话里没有那个词。');
   assert.deepEqual(applicableTypes(odd, all, { canSpeak: true }), ['meaning', 'hanzi', 'pick-pinyin', 'listen', 'pinyin']);
-  assert.deepEqual(applicableTypes(LESSON[0], all, { canSpeak: false }), ['meaning', 'hanzi', 'pick-pinyin', 'pinyin', 'fill']);
+  assert.deepEqual(applicableTypes(LESSON[0], all, { canSpeak: false }), ['meaning', 'hanzi', 'pick-pinyin', 'pinyin', 'fill', 'order']);
 });
 
 test('makeQuestion() pick-pinyin: shows the hanzi, offers 4 distinct pinyin with the right one among them', () => {
@@ -182,6 +183,7 @@ test('variantsForWord(), countQuestions() and buildQuiz() expand phrases and ext
     ],
   ];
   for (const [type] of QUIZ_TYPES) {
+    if (type === 'order') continue; // only sentences that cut into good tiles, see order.test.mjs and below
     assert.equal(variantsForWord(rich[0], type, { canSpeak: true }).length, 3, type);
     assert.equal(countQuestions(rich, type, { canSpeak: true }), 6, type);
     const qs = buildQuiz(rich, { types: [type], count: 'all' }, rich, [...rich, ...ALL], { canSpeak: true, rng: seeded(11) });
@@ -200,6 +202,18 @@ test('all 20 lessons in VOCAB have 3x expanded questions across all 5 exercise t
   for (const l of LESSON_ORDER) {
     const ws = VOCAB[l].words;
     for (const [type] of QUIZ_TYPES) {
+      if (type === 'order') {
+        // a question per example sentence that has the word and cuts into 3–7 tiles
+        const want = ws.reduce((n, w) => n + [w[3], ...(w[6] || []).map((x) => x[0])].filter((zh) => zh && zh.includes(w[0]) && orderTiles(zh)).length, 0);
+        assert.equal(countQuestions(ws, type, { canSpeak: true }), want, `${l} order`);
+        const qs = buildQuiz(ws, { types: [type], count: 'all' }, ws, ALL_WORDS, { canSpeak: true, rng: seeded(19) });
+        assert.equal(qs.length, want);
+        for (const q of qs) {
+          assert.equal(q.tiles.join('') + orderEnd(q.sentence), q.sentence.trim(), `${l} order tiles of ${q.sentence}`);
+          assert.notEqual(q.start.map((i) => q.tiles[i]).join(''), q.tiles.join(''));
+        }
+        continue;
+      }
       assert.equal(countQuestions(ws, type, { canSpeak: true }), ws.length * 3, `${l} ${type}`);
       const qs = buildQuiz(ws, { types: [type], count: 'all' }, ws, ALL_WORDS, { canSpeak: true, rng: seeded(19) });
       assert.equal(qs.length, ws.length * 3, `${l} buildQuiz ${type}`);

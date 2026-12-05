@@ -10,6 +10,7 @@ const DESC = {
   listen: 'Nghe phát âm từ hoặc cụm từ, chọn chữ Hán đúng.',
   pinyin: 'Thấy chữ Hán (từ & cụm từ), gõ pinyin (phải đúng dấu thanh).',
   fill: 'Chọn từ còn thiếu trong các câu ví dụ & bài tập ngữ cảnh.',
+  order: 'Nghe câu ví dụ, bấm các mảnh từ theo đúng thứ tự để ghép lại câu.',
 };
 
 // Pick an exercise type for the words of the chosen lesson and filter.

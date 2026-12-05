@@ -9,7 +9,7 @@ import { loadVocabRuns } from '../vocabRuns.js';
 import Icon from '../components/Icon.jsx';
 import { lessonCounts, lessonName } from './VocabLessonsPage.jsx';
 
-const TYPE_ICON = { meaning: 'vocab', hanzi: 'letters', 'pick-pinyin': 'number', listen: 'listening', pinyin: 'keyboard', fill: 'pencil' };
+const TYPE_ICON = { meaning: 'vocab', hanzi: 'letters', 'pick-pinyin': 'number', listen: 'listening', pinyin: 'keyboard', fill: 'pencil', order: 'dialogue' };
 const ago = (at) => new Date(at).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
 
 // One lesson: flashcards of its words on top, the ways to study it ("Chọn chế độ học", each with where it stands),
