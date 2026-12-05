@@ -1,10 +1,11 @@
 // Numbers for the Tổng quan page, from the marks and exam attempts only (no React, unit-tested).
 import { TESTS } from './exam.js';
+import { TESTS3, latestReal3 } from './exam3.js';
 import { ALL_HANZI, ALL_WORDS } from './lessons.js';
 import { store } from './store.js';
 
 const HANZI = new Set(ALL_HANZI);
-const PREFIX = { 'g:': 'grammar', 'c:': 'compare', 'l:': 'listening', 'r:': 'reading', 'x:': 'exam' };
+const PREFIX = { 'g:': 'grammar', 'c:': 'compare', 'l:': 'listening', 'r:': 'reading', 'x:': 'exam', 'y:': 'exam' };
 
 // all: { key: { s } } as kept by useMarks.
 export function markSummary(all) {
@@ -60,7 +61,7 @@ export function sectionProgress(all, attempts) {
     { id: 'compare', line: `${m.compare} nhóm cần ôn` },
     { id: 'listening', line: `${m.listening} câu cần ôn` },
     { id: 'reading', line: `${m.reading} câu cần ôn` },
-    { id: 'exam', line: `${tested}/${TESTS.length} đề đã thi thật` },
+    { id: 'exam', line: `${tested}/${TESTS.length} đề 2.0 · ${latestReal3().tested}/${TESTS3.length} đề 3.0 đã thi thật` },
     { id: 'games', line: 'Luyện nhớ từ từ nghĩa' },
   ];
 }

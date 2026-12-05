@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { loadLastPage, markSummary, sectionProgress, wordOfDay } from '../dashboard.js';
 import { studyDay } from '../day.js';
 import { latestRealAttempt, loadAttempts, score300, subscribeAttempts } from '../exam.js';
+import { latestReal3 } from '../exam3.js';
 import { ALL_HANZI } from '../lessons.js';
 import { Link } from '../router.jsx';
 import { SECTIONS } from '../routes.js';
@@ -43,7 +44,11 @@ export default function DashboardPage() {
   const lines = useMemo(() => sectionProgress(all, attempts), [all, attempts]);
   const [word] = useState(() => wordOfDay(studyDay(), marks.getMark));
   const [hanzi, pinyin, meaning] = word;
-  const exam = score300(latestRealAttempt(attempts));
+  const real2 = latestRealAttempt(attempts);
+  const exam2 = score300(real2);
+  // the latest real exam of either standard
+  const real3 = useMemo(() => latestReal3().latest, [attempts]); // eslint-disable-line react-hooks/exhaustive-deps
+  const exam = real3 && (!exam2 || real3.at > real2.at) ? { total: real3.total, writing: 1, std: `3.0 · đề ${real3.test}` } : exam2 && { ...exam2, std: '2.0' };
   const others = sum.grammar + sum.compare + sum.listening + sum.reading + sum.exam;
   const user = account.user;
   const mark = marks.getMark(hanzi);
@@ -125,7 +130,7 @@ export default function DashboardPage() {
         </div>
         <div className="card dash-stat">
           <div className="dash-stat-num">{exam ? <>{exam.total}<span className="dash-stat-of">/300</span></> : '—'}</div>
-          <div className="muted">{exam ? 'đề thi thật gần nhất' + (exam.writing === null ? ' (không có Viết)' : '') : 'Chưa thi thật'}</div>
+          <div className="muted">{exam ? `đề thi thật gần nhất (${exam.std})` + (exam.writing === null ? ' (không có Viết)' : '') : 'Chưa thi thật'}</div>
         </div>
         <div className="card dash-stat">
           <div className="dash-stat-num">{others}</div>

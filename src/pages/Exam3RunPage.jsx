@@ -214,7 +214,7 @@ export default function Exam3RunPage({ test: no }) {
       }
     }
     for (const q of test.writing) if (marks3[q.no] === 'no') markWrong(q.no);
-    saveResult3(no, { answers, marks: marks3, texts }, g);
+    saveResult3(no, { answers, marks: marks3, texts, real: mode === 'real' }, g);
     clearDraft3(no);
     xp.finish(mode === 'real' ? { score300: g.total } : {});
     setDone(true);

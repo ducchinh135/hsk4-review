@@ -13,8 +13,8 @@ test('studyDay() starts the day at 4am local time', () => {
 
 test('markSummary() counts known words and needs-review items per kind', () => {
   const all = { 法律: { s: 'k' }, 俩: { s: 'r' }, 'g:1.1': { s: 'r' }, 'g:1.2': { s: 'k' }, 'c:001': { s: 'r' },
-    'l:p1-001': { s: 'r' }, 'r:p3-001.1': { s: 'r' }, 'x:3:58': { s: 'r' }, 印象: { s: '' }, 不是词: { s: 'k' } };
-  assert.deepEqual(markSummary(all), { known: 1, wordReview: 1, grammar: 1, compare: 1, listening: 1, reading: 1, exam: 1 });
+    'l:p1-001': { s: 'r' }, 'r:p3-001.1': { s: 'r' }, 'x:3:58': { s: 'r' }, 'y:2:40': { s: 'r' }, 印象: { s: '' }, 不是词: { s: 'k' } };
+  assert.deepEqual(markSummary(all), { known: 1, wordReview: 1, grammar: 1, compare: 1, listening: 1, reading: 1, exam: 2 });
   assert.deepEqual(markSummary({}), { known: 0, wordReview: 0, grammar: 0, compare: 0, listening: 0, reading: 0, exam: 0 });
 });
 

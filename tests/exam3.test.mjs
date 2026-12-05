@@ -138,6 +138,11 @@ test('draft: a test left half way is kept per test and cleared once handed in', 
   const r = loadResult3(1);
   assert.equal(r.total, 0);
   assert.equal(r.best, 200);
+  assert.equal(r.lastReal, undefined);
+  saveResult3(1, { answers: all, marks: {}, texts: {}, real: true }, gradeTest3(t, all, {}));
+  saveResult3(1, { answers: {}, marks: {}, texts: {}, real: false }, gradeTest3(t, {}, {}));
+  const { latestReal3 } = await import('../src/exam3.js');
+  assert.deepEqual(latestReal3().latest && [latestReal3().latest.test, latestReal3().latest.total, latestReal3().tested], [1, 200, 1]);
 });
 
 test('every audio clip and picture of the 3.0 tests is saved on this site, not linked from elsewhere', () => {

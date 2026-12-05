@@ -64,7 +64,7 @@ export function gradeTest3(test, answers = {}, marks = {}) {
 }
 
 // What was done on each test, kept under one key per test: the last attempt and the best total.
-// { at, answers, marks, texts, scores: { listening, reading, writing }, total, best }
+// { at, answers, marks, texts, scores: { listening, reading, writing }, total, best, lastReal?: { at, total } }
 const key = (n) => `hsk4_exam3_${Number(n)}`;
 export function loadResult3(n) {
   try {
@@ -74,9 +74,12 @@ export function loadResult3(n) {
     return null;
   }
 }
-export function saveResult3(n, { answers, marks, texts }, grade) {
+export function saveResult3(n, { answers, marks, texts, real }, grade) {
   const prev = loadResult3(n);
+  // the last real exam is kept apart, so a practice run after it does not hide it from the dashboard
+  const lastReal = real === undefined ? (prev && prev.lastReal) || undefined : real ? { at: Date.now(), total: grade.total } : (prev && prev.lastReal) || undefined;
   const next = {
+    ...(lastReal ? { lastReal } : {}),
     at: Date.now(),
     answers,
     marks,
@@ -126,4 +129,17 @@ export function clearDraft3(n) {
   } catch {
     /* nothing to clear */
   }
+}
+
+// The latest real (timed) HSK 3.0 exam over all tests: { test, at, total, pass } or null; and how many tests have one.
+export function latestReal3() {
+  let best = null;
+  let tested = 0;
+  for (const t of TESTS3) {
+    const r = loadResult3(t.test);
+    if (!r || !r.lastReal) continue;
+    tested += 1;
+    if (!best || r.lastReal.at > best.at) best = { test: t.test, at: r.lastReal.at, total: r.lastReal.total, pass: r.lastReal.total >= PASS3 };
+  }
+  return { latest: best, tested };
 }
