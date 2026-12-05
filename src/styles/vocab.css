@@ -250,7 +250,7 @@ a.vmode:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:n
 .vmode-status.done{color:var(--ok);}
 
 .vword-list{background:var(--card); border:2px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
-.vword-row{display:grid; grid-template-columns:28px 12px 110px 140px 1fr auto; align-items:center; gap:12px; padding:8px 14px; border-top:1px dashed var(--line);}
+.vword-row{display:grid; grid-template-columns:28px 12px 110px 220px 1fr auto; align-items:center; gap:12px; padding:8px 14px; border-top:1px dashed var(--line);}
 .vword-row:first-child{border-top:none;}
 .vword-i{color:var(--ink-2); font-size:13px; text-align:right;}
 .vword-han{font-size:22px; color:var(--ink); text-decoration:none;}
@@ -285,3 +285,23 @@ a.vmode:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:n
   .vlesson-title{font-size:22px;}
 }
 @media (max-width:640px){ .nav-tab{white-space:nowrap;} }
+
+/* stroke order on /word/<hanzi> */
+.stroke{margin-top:14px;}
+.stroke-title{display:flex; align-items:center; gap:8px; font-size:18px; margin:0 0 10px;}
+.stroke-chars{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
+.stroke-char{font-family:var(--font-han); font-size:22px; width:44px; height:44px; border:2px solid var(--border); border-radius:var(--radius-sm); background:var(--card); color:var(--ink); cursor:pointer;}
+.stroke-char.on{background:var(--ink); color:var(--paper-0);}
+.stroke-body{display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;}
+.stroke-box{width:132px; height:132px; flex:0 0 auto; border:2px solid var(--border); border-radius:var(--radius); background:
+  linear-gradient(var(--grid-strong),var(--grid-strong)) center/100% 1px no-repeat,
+  linear-gradient(var(--grid-strong),var(--grid-strong)) center/1px 100% no-repeat, var(--card);}
+.stroke-box.quiz{box-shadow:var(--shadow-ink); cursor:crosshair; touch-action:none;}
+.stroke-side{flex:1 1 180px; min-width:0;}
+.stroke-btns{display:flex; gap:8px; flex-wrap:wrap;}
+.stroke-hint{font-size:14px; color:var(--ink-2); margin:10px 0 0;}
+
+/* Hán-Việt reading: small caps-like tag after the pinyin */
+.hv{display:inline-block; margin-left:8px; padding:0 6px; font-size:.72em; font-weight:700; letter-spacing:.06em; color:var(--ok); background:var(--ok-wash); border:1px solid var(--ok); border-radius:var(--radius-sm); vertical-align:middle;}
+.deck-hv{margin:6px 0 0; font-size:15px;}
+.vword-py .hv{margin-left:6px;}

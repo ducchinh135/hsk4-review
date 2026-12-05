@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import StrokeOrder from '../components/StrokeOrder.jsx';
 import WordDetail from '../components/WordDetail.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { pairTitle } from '../compare.js';
@@ -40,6 +41,7 @@ export default function WordPage({ hanzi }) {
           {!related && <p className="hint">Chưa có từ điển ngoài; ứng dụng chỉ tra trong dữ liệu HSK4.</p>}
         </div>
       )}
+      <StrokeOrder key={hanzi} word={hanzi} />
       {pairs.length > 0 && (
         <section className="search-group">
           <h2>Từ dễ nhầm</h2>

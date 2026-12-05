@@ -1,3 +1,4 @@
+import { hanViet } from '../hanviet.js';
 import { isV3 } from '../lessons.js';
 import { Link } from '../router.jsx';
 import Icon from './Icon.jsx';
@@ -24,7 +25,10 @@ export default function WordDetail({ word, mark, onMark, speech, pageLink = fals
           </button>
         )}
       </div>
-      <div className="wd-pinyin">{pinyin}</div>
+      <div className="wd-pinyin">
+        {pinyin}
+        {hanViet(hanzi) && <span className="hv">{hanViet(hanzi)}</span>}
+      </div>
       <div className="wd-meaning">{meaning}</div>
       {pageLink && <Link to={'/word/' + encodeURIComponent(hanzi)} className="link-btn">Mở trang từ →</Link>}
       <div className="wd-marks">

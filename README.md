@@ -146,6 +146,8 @@ that when `dist/` has no `404.html`; `/api/*` still goes to the Functions.
 | `public/audio/listening/` | One mp3 per question (`p1-001.mp3`…) and `manifest.json`, made by `scripts/tts.py` |
 | `public/audio/tips/` | One mp3 per example on the listening (`l-…`) and reading (`r-…`) tips pages, named `<l|r>-<part>-<section>-<example>.mp3`, made by `scripts/tts.py` |
 | `scripts/tts.py` | Makes the listening audio with `edge-tts` (see below) |
+| `src/data/hanviet.json` | Hán-Việt reading of each word (717/720), made by `node scripts/build-hanviet.mjs` from the readings on nhaihsk.com's HSK 4 lessons (used with the site owner's permission; the saved pages are in `data-raw/nhaihsk/`, not in git); words nhaihsk lacks are composed from their characters' readings |
+| `src/components/StrokeOrder.jsx` | Stroke order and tracing practice on `/word/<hanzi>` (hanzi-writer, stroke data from its CDN) |
 | `src/data/vocab.json` | The vocabulary, one array per word: `[hanzi, pinyin, meaning, example zh, example vi]` |
 | `src/data/vocab-v3.json` | The 10 HSK 3.0 words per lesson (Bài 1–10) of the 升级指南, rows like `vocab.json` plus `[phrases, sentences]` (exactly 2 each); `lessons.js` appends them to their lesson and `isV3()` flags them ("3.0" badge). Grammar points flagged `v3: true` (ids `N.6`–`N.8`) sit at the end of `grammar.json`; `output-v3.json` holds the speaking and writing prompts (`src/output.js`) |
 | `src/data/practice.json` | Expanded HSK 4 textbook/workbook collocations (`phrases`) and context sentences (`sentences`) per word |

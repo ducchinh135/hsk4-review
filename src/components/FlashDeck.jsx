@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { cardSides } from '../deck.js';
+import { hanViet } from '../hanviet.js';
 import { shuffle } from '../lessons.js';
 import { store } from '../store.js';
 import Icon from './Icon.jsx';
@@ -145,6 +146,7 @@ export default function FlashDeck({ words, speech, marks }) {
         )}
         <div className={'deck-big' + (face.han ? ' han' : '')}>{face.big}</div>
         {face.small && <div className="deck-small">{face.small}</div>}
+        {flipped && !sides.example && hanViet(w[0]) && <div className="deck-hv hv">{hanViet(w[0])}</div>}
         {!flipped && <div className="deck-hint">Bấm thẻ hoặc Space để lật</div>}
       </div>
 

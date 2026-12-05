@@ -1,3 +1,4 @@
+import { hanViet } from '../hanviet.js';
 import { useEffect, useMemo } from 'react';
 import FlashDeck from '../components/FlashDeck.jsx';
 import { useApp } from '../context/AppContext.jsx';
@@ -106,7 +107,10 @@ export default function VocabLessonPage({ lesson }) {
               <Link to={'/word/' + encodeURIComponent(w[0])} className="vword-han han">
                 {w[0]}
               </Link>
-              <span className="vword-py">{w[1]}</span>
+              <span className="vword-py">
+                {w[1]}
+                {hanViet(w[0]) && <span className="hv">{hanViet(w[0])}</span>}
+              </span>
               <span className="vword-mean">
                 {w[2]}
                 {isV3(w[0]) && <span className="badge-v3">3.0</span>}
