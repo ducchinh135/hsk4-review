@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Icon from './Icon.jsx';
+import { sheetOpen } from './Sheet.jsx';
 
 // Vocabulary multiple choice: meaning, hanzi, pinyin, listen and fill questions. Remount (via `key`) per question.
 // Keys 1–4 pick an option; "Không biết" (or 0) gives up, which counts as wrong and shows the answer.
@@ -14,7 +15,7 @@ export default function WordChoiceQuestion({ q, answered, onAnswer, speech }) {
   useEffect(() => {
     if (answered) return undefined;
     const onKey = (e) => {
-      if (e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey || sheetOpen()) return;
       const i = Number(e.key) - 1;
       if (e.key === '0') onAnswer(null, false);
       else if (i >= 0 && i < q.options.length) onAnswer(q.options[i], q.options[i] === q.answer);

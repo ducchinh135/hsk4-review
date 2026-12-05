@@ -9,6 +9,8 @@ import { ALL_WORDS, LESSON_LABELS, WORD_BY_HANZI } from '../lessons.js';
 import { QUIZ_TYPES, buildQuiz } from '../quiz.js';
 import { Link } from '../router.jsx';
 import Icon from '../components/Icon.jsx';
+import { sheetOpen } from '../components/Sheet.jsx';
+import WordSheet from '../components/WordSheet.jsx';
 import { saveVocabRun } from '../vocabRuns.js';
 
 const TYPE_LABEL = Object.fromEntries(QUIZ_TYPES);
@@ -32,6 +34,7 @@ export default function ExercisePage({ type, review = false }) {
     showDone: false,
   });
   const [state, setState] = useState(() => fresh(words));
+  const [detail, setDetail] = useState(null); // hanzi shown in the word sheet
   const restart = (pool) => {
     xp.reset();
     speech.cancel();
@@ -62,7 +65,7 @@ export default function ExercisePage({ type, review = false }) {
   useEffect(() => {
     if (!current) return undefined;
     const onKey = (e) => {
-      if ((e.key !== 'Enter' && e.key !== 'ArrowRight') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.key !== 'Enter' && e.key !== 'ArrowRight') || e.metaKey || e.ctrlKey || e.altKey || sheetOpen()) return;
       // a focused button or link keeps its own Enter (a clicked answer option does not count)
       if (e.target.closest('input,select,textarea,a') || (e.target.closest('button') && !e.target.closest('.fb-opt'))) return;
       e.preventDefault();
@@ -172,6 +175,9 @@ export default function ExercisePage({ type, review = false }) {
                 Từ vựng bài: {q.word[0]} · {q.word[1]} · {q.word[2]}
               </div>
             )}
+            <button type="button" className="link-btn quiz-detail" onClick={() => { speech.cancel(); setDetail(q.word[0]); }}>
+              <Icon name="detail" /> Xem chi tiết từ {q.word[0]} · cách viết →
+            </button>
             {(q.type === 'fill' || q.type === 'order') && sentenceVi && (
               <div className="quiz-reveal-sub">
                 {sentence} — {sentenceVi}
@@ -268,11 +274,12 @@ export default function ExercisePage({ type, review = false }) {
           )}
           {renderGridGroup(
             extIndices,
-            <><Icon name="extra" /> Phần 2: {type === 'fill' ? 'Câu bài tập mở rộng' : 'Từ & cụm từ mở rộng'} (Câu {coreIndices.length + 1} – {n})</>,
-            type === 'fill' ? 'Luyện thêm ngữ cảnh câu mới' : 'Luyện cụm từ ghép theo sách HSK 4'
+            <><Icon name="extra" /> Phần 2: {type === 'fill' || type === 'order' ? 'Câu bài tập mở rộng' : 'Từ & cụm từ mở rộng'} (Câu {coreIndices.length + 1} – {n})</>,
+            type === 'fill' || type === 'order' ? 'Luyện thêm ngữ cảnh câu mới' : 'Luyện cụm từ ghép theo sách HSK 4'
           )}
         </>
       )}
+      <WordSheet hanzi={detail} onClose={() => setDetail(null)} />
     </div>
   );
 }

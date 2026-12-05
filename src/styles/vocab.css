@@ -250,7 +250,11 @@ a.vmode:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:n
 .vmode-status.done{color:var(--ok);}
 
 .vword-list{background:var(--card); border:2px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
-.vword-row{display:grid; grid-template-columns:28px 12px 110px 220px 1fr auto; align-items:center; gap:12px; padding:8px 14px; border-top:1px dashed var(--line);}
+.vword-row{display:grid; grid-template-columns:28px 12px 1fr auto; align-items:center; gap:12px; padding:4px 14px; border-top:1px dashed var(--line);}
+.vword-open{display:grid; grid-template-columns:110px 220px 1fr 18px; align-items:center; gap:12px; padding:6px 8px; margin:0 -8px; border:none; border-radius:var(--radius-sm); background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer;}
+.vword-open:hover{background:var(--paper-1);}
+.vword-open:hover .vword-han{color:var(--accent);}
+.vword-go{color:var(--ink-2); display:inline-flex;}
 .vword-row:first-child{border-top:none;}
 .vword-i{color:var(--ink-2); font-size:13px; text-align:right;}
 .vword-han{font-size:22px; color:var(--ink); text-decoration:none;}
@@ -258,11 +262,10 @@ a.vmode:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:n
 .vword-py{color:var(--ink-2);}
 .vword-mean{display:flex; align-items:center; gap:6px;}
 @media (max-width:640px){
-  .vword-row{grid-template-columns:12px 1fr auto; grid-template-areas:"dot han sp" "dot py sp" "dot mean sp"; row-gap:2px;}
+  .vword-row{grid-template-columns:12px 1fr auto; gap:10px;}
   .vword-i{display:none;}
-  .vword-row .dot{grid-area:dot;}
-  .vword-han{grid-area:han;} .vword-py{grid-area:py;} .vword-mean{grid-area:mean;}
-  .vword-row .speak-btn{grid-area:sp;}
+  .vword-open{grid-template-columns:1fr 18px; grid-template-areas:"han go" "py go" "mean go"; row-gap:2px;}
+  .vword-han{grid-area:han;} .vword-py{grid-area:py;} .vword-mean{grid-area:mean;} .vword-go{grid-area:go;}
   .deck-big.han{font-size:52px;}
   .deck-marks{margin-left:0;}
 }
@@ -293,11 +296,15 @@ a.vmode:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:n
 .stroke-char{font-family:var(--font-han); font-size:22px; width:44px; height:44px; border:2px solid var(--border); border-radius:var(--radius-sm); background:var(--card); color:var(--ink); cursor:pointer;}
 .stroke-char.on{background:var(--ink); color:var(--paper-0);}
 .stroke-body{display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;}
-.stroke-box{width:132px; height:132px; flex:0 0 auto; border:2px solid var(--border); border-radius:var(--radius); background:
+.stroke-box{flex:0 0 auto; border:2px solid var(--border); border-radius:var(--radius); background:
   linear-gradient(var(--grid-strong),var(--grid-strong)) center/100% 1px no-repeat,
   linear-gradient(var(--grid-strong),var(--grid-strong)) center/1px 100% no-repeat, var(--card);}
 .stroke-box.quiz{box-shadow:var(--shadow-ink); cursor:crosshair; touch-action:none;}
 .stroke-side{flex:1 1 180px; min-width:0;}
+/* tracing: the big box on its own row, the buttons under it */
+.stroke.tracing .stroke-body{flex-direction:column; align-items:center;}
+.stroke.tracing .stroke-side{flex:none; width:100%; text-align:center;}
+.stroke.tracing .stroke-btns{justify-content:center;}
 .stroke-btns{display:flex; gap:8px; flex-wrap:wrap;}
 .stroke-hint{font-size:14px; color:var(--ink-2); margin:10px 0 0;}
 
@@ -322,3 +329,15 @@ a.vmode:hover{transform:translate(var(--shadow-x),var(--shadow-y)); box-shadow:n
 .lo-tile:disabled{cursor:default;}
 .lo-end{font-size:22px;}
 .lo-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+
+/* word sheet: links to the full page; on large screens a centred panel */
+.wsheet-more{margin:12px 0 0;}
+.sheet.wide .sheet-title{display:flex; align-items:center; justify-content:space-between; gap:12px; position:sticky; top:-8px; z-index:1; background:var(--paper-0); padding:4px 0;}
+.sheet .stroke{box-shadow:none;}
+.quiz-detail{display:inline-flex; align-items:center; gap:6px; margin-top:6px; font-size:14px;}
+.deck-detail{white-space:nowrap;}
+@media (min-width:768px){
+  .sheet-backdrop.wide{align-items:center; justify-content:center; padding:24px;}
+  .sheet.wide{width:min(720px,100%); max-height:88vh; border-bottom:2px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-lg);}
+  .sheet.wide .sheet-grip{display:none;}
+}

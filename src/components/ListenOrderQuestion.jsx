@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { gradeOrder, orderEnd } from '../order.js';
 import Icon from './Icon.jsx';
+import { sheetOpen } from './Sheet.jsx';
 
 const SLOW = 0.55;
 
@@ -30,7 +31,7 @@ export default function ListenOrderQuestion({ q, answered, onAnswer, speech }) {
   useEffect(() => {
     if (answered) return undefined;
     const onKey = (e) => {
-      if (e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey || sheetOpen()) return;
       if (e.key === 'Backspace') setPlaced((p) => p.slice(0, -1));
       else if (e.key === 'Enter' && full && !e.target.closest('button')) check();
       else if (e.key === '0') onAnswer(null, false, null);

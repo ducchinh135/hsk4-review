@@ -1,5 +1,5 @@
+import { useEffect, useMemo, useState } from 'react';
 import { hanViet } from '../hanviet.js';
-import { useEffect, useMemo } from 'react';
 import FlashDeck from '../components/FlashDeck.jsx';
 import { useApp } from '../context/AppContext.jsx';
 import { VOCAB, isV3 } from '../lessons.js';
@@ -7,6 +7,7 @@ import { QUIZ_TYPES, countQuestions } from '../quiz.js';
 import { Link } from '../router.jsx';
 import { loadVocabRuns } from '../vocabRuns.js';
 import Icon from '../components/Icon.jsx';
+import WordSheet from '../components/WordSheet.jsx';
 import { lessonCounts, lessonName } from './VocabLessonsPage.jsx';
 
 const TYPE_ICON = { meaning: 'vocab', hanzi: 'letters', 'pick-pinyin': 'number', listen: 'listening', pinyin: 'keyboard', fill: 'pencil', order: 'dialogue' };
@@ -16,6 +17,7 @@ const ago = (at) => new Date(at).toLocaleDateString('vi-VN', { day: '2-digit', m
 // then the word list. Opening it makes it the lesson the other vocabulary pages work on.
 export default function VocabLessonPage({ lesson }) {
   const { lesson: active, selectLesson, marks, speech, words: filtered } = useApp();
+  const [detail, setDetail] = useState(null); // hanzi shown in the word sheet
   useEffect(() => {
     if (active !== lesson) selectLesson(lesson);
     // only when the page opens on another lesson
@@ -104,17 +106,20 @@ export default function VocabLessonPage({ lesson }) {
             <div key={w[0]} className="vword-row">
               <span className="vword-i">{i + 1}</span>
               <span className={'dot' + (m ? ' dot-' + m : '')} aria-label={m === 'k' ? 'Đã thuộc' : m === 'r' ? 'Cần ôn' : 'Chưa học'} />
-              <Link to={'/word/' + encodeURIComponent(w[0])} className="vword-han han">
-                {w[0]}
-              </Link>
-              <span className="vword-py">
-                {w[1]}
-                {hanViet(w[0]) && <span className="hv">{hanViet(w[0])}</span>}
-              </span>
-              <span className="vword-mean">
-                {w[2]}
-                {isV3(w[0]) && <span className="badge-v3">3.0</span>}
-              </span>
+              <button type="button" className="vword-open" aria-label={'Chi tiết ' + w[0]} onClick={() => setDetail(w[0])}>
+                <span className="vword-han han">{w[0]}</span>
+                <span className="vword-py">
+                  {w[1]}
+                  {hanViet(w[0]) && <span className="hv">{hanViet(w[0])}</span>}
+                </span>
+                <span className="vword-mean">
+                  {w[2]}
+                  {isV3(w[0]) && <span className="badge-v3">3.0</span>}
+                </span>
+                <span className="vword-go" aria-hidden="true">
+                  <Icon name="forward" />
+                </span>
+              </button>
               {speech.supported && (
                 <button type="button" className={'speak-btn mini' + (speech.speakingId === 'vw' + i ? ' speaking' : '')} aria-label={'Nghe ' + w[0]} onClick={() => speech.speak(w[0], 'vw' + i)}>
                   <Icon name="audio" />
@@ -124,6 +129,7 @@ export default function VocabLessonPage({ lesson }) {
           );
         })}
       </div>
+      <WordSheet hanzi={detail} onClose={() => setDetail(null)} />
     </div>
   );
 }

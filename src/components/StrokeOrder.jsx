@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { strokeChars } from '../hanviet.js';
 import Icon from './Icon.jsx';
 
-const SIZE = 132;
+// box side: watching the strokes, then tracing them (bigger, to draw with a finger); never wider than the card
+const VIEW = 200;
+const TRACE = 340;
 const css = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
 // Stroke order of each character of a word (hanzi-writer, loaded only when this shows up; the stroke data comes
@@ -16,6 +18,12 @@ export default function StrokeOrder({ word }) {
   const boxRef = useRef(null);
   const writerRef = useRef(null);
   const char = chars[Math.min(pick, chars.length - 1)];
+  const cardRef = useRef(null);
+  const [room, setRoom] = useState(TRACE);
+  const tracing = mode === 'quiz' || mode === 'done';
+  const size = Math.max(140, Math.min(tracing ? TRACE : VIEW, room - 4)); // 4: the box border
+  const sizeRef = useRef(size);
+  sizeRef.current = size;
 
   useEffect(() => {
     if (!char || !boxRef.current) return undefined;
@@ -27,9 +35,9 @@ export default function StrokeOrder({ word }) {
     import('hanzi-writer').then(({ default: HanziWriter }) => {
       if (gone) return;
       writerRef.current = HanziWriter.create(boxRef.current, char, {
-        width: SIZE,
-        height: SIZE,
-        padding: 8,
+        width: sizeRef.current,
+        height: sizeRef.current,
+        padding: 10,
         showOutline: true,
         strokeColor: css('--ink', '#2B2B2B'),
         radicalColor: css('--accent', '#BB3A30'),
@@ -47,6 +55,18 @@ export default function StrokeOrder({ word }) {
       writerRef.current = null;
     };
   }, [char]);
+
+  // the room the card has, kept up to date; the writer follows the box size
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => setRoom(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    if (writerRef.current && state === 'ready') writerRef.current.updateDimensions({ width: size, height: size });
+  }, [size, state]);
 
   if (!chars.length) return null;
   const w = writerRef.current;
@@ -71,7 +91,7 @@ export default function StrokeOrder({ word }) {
   };
 
   return (
-    <section className="card stroke" aria-label="Thứ tự nét">
+    <section className={'card stroke' + (tracing ? ' tracing' : '')} aria-label="Thứ tự nét">
       <h2 className="stroke-title">
         <Icon name="pencil" /> Cách viết
       </h2>
@@ -84,8 +104,8 @@ export default function StrokeOrder({ word }) {
           ))}
         </div>
       )}
-      <div className="stroke-body">
-        <div className={'stroke-box' + (mode === 'quiz' ? ' quiz' : '')} ref={boxRef} />
+      <div className="stroke-body" ref={cardRef}>
+        <div className={'stroke-box' + (mode === 'quiz' ? ' quiz' : '')} ref={boxRef} style={{ width: size + 4, height: size + 4 }} />
         <div className="stroke-side">
           {state === 'error' ? (
             <p className="muted">Không tải được nét chữ (cần mạng).</p>
@@ -103,7 +123,7 @@ export default function StrokeOrder({ word }) {
                 {state === 'loading'
                   ? 'Đang tải nét chữ…'
                   : mode === 'quiz'
-                    ? `Vẽ từng nét theo đúng thứ tự vào ô bên cạnh. Sai 2 lần sẽ có gợi ý.${miss ? ` Sai ${miss} lần.` : ''}`
+                    ? `Dùng chuột hoặc ngón tay vẽ từng nét theo đúng thứ tự vào ô. Sai 2 lần sẽ có gợi ý.${miss ? ` Sai ${miss} lần.` : ''}`
                     : mode === 'done'
                       ? miss === 0
                         ? 'Viết đúng hết, không sai nét nào!'

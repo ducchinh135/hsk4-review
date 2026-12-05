@@ -4,6 +4,8 @@ import { hanViet } from '../hanviet.js';
 import { shuffle } from '../lessons.js';
 import { store } from '../store.js';
 import Icon from './Icon.jsx';
+import { sheetOpen } from './Sheet.jsx';
+import WordSheet from './WordSheet.jsx';
 
 const PREFS_KEY = 'hsk4_deck';
 const AUTO_STEP = 3000; // ms a side stays up in "Tự động"
@@ -27,6 +29,7 @@ export default function FlashDeck({ words, speech, marks }) {
   const [pos, setPos] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [auto, setAuto] = useState(false);
+  const [detail, setDetail] = useState(null); // hanzi shown in the word sheet
   const deckRef = useRef(null);
   // speech changes on every word read (its speakingId); a ref keeps the timers below from restarting
   const speechRef = useRef(speech);
@@ -81,7 +84,7 @@ export default function FlashDeck({ words, speech, marks }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.closest('input,select,textarea,[contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest('input,select,textarea,[contenteditable]') || e.metaKey || e.ctrlKey || e.altKey || sheetOpen()) return;
       if (!deckRef.current || !deckRef.current.isConnected) return;
       if (e.key === ' ') setFlipped((f) => !f);
       else if (e.key === 'ArrowRight') go(1);
@@ -167,8 +170,20 @@ export default function FlashDeck({ words, speech, marks }) {
           <button type="button" className={'chip' + (mark === 'k' ? ' active' : '')} aria-pressed={mark === 'k'} onClick={() => marks.toggleMark(w[0], 'k')}>
             <span className="dot dot-k" aria-hidden="true" /> Đã thuộc
           </button>
+          <button
+            type="button"
+            className="chip deck-detail"
+            onClick={() => {
+              setAuto(false);
+              speechRef.current.cancel();
+              setDetail(w[0]);
+            }}
+          >
+            <Icon name="detail" /> Chi tiết · Cách viết
+          </button>
         </span>
       </div>
+      <WordSheet hanzi={detail} onClose={() => setDetail(null)} />
       <div className="bar deck-bar" aria-hidden="true">
         <i style={{ width: ((pos + 1) / n) * 100 + '%' }} />
       </div>
