@@ -1,6 +1,9 @@
 // Turns the raw HSK 4 (3.0) test JSON in data-raw/dragontest/exam-N.json into the compact
 // src/data/exams/hsk3-NN.json the app reads.
 //   node scripts/build-exam3.mjs
+// Audio and pictures are saved on this site (public/audio/exam3/tNN/qQQ.mp3 for a question, pQQ.mp3 for the passage
+// clip that starts at question QQ; public/img/exam3/tNN/wQQ.<ext>). The map from the source URLs to those paths is written
+// to data-raw/dragontest/media.json, which scripts/fetch-exam3-media.mjs downloads.
 // A listening/reading question is { no, part, point, options, answer, ... }; a matching blank (reading parts 1
 // and 3) belongs to a group that shares one word bank (and, in part 3, one passage with numbered blanks).
 import fs from 'node:fs';
@@ -10,6 +13,8 @@ const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const RAW = path.join(ROOT, 'data-raw/dragontest');
 const OUT = path.join(ROOT, 'src/data/exams');
 const L = 'ABCDEF';
+const media = {}; // source URL -> path under public/
+const pad = (n) => String(n).padStart(2, '0');
 const num = (q) => Number(String(q.question).replace(/\D/g, ''));
 const part = (q) => Number(/Part (\d)/.exec(q.partLabel)[1]);
 const clean = (s) => String(s || '').replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').trim();
@@ -30,6 +35,10 @@ for (let n = 1; n <= 10; n++) {
   const listening = [];
   const reading = [];
   const writing = [];
+  const local = (url, rel) => {
+    media[url] = media[url] || rel;
+    return '/' + media[url];
+  };
   for (const q of j.questions) {
     const no = num(q);
     if (q.section === 'LISTENING') {
@@ -37,8 +46,8 @@ for (let n = 1; n <= 10; n++) {
         no,
         part: part(q),
         point: q.point,
-        audio: q.audioUrl,
-        ...(q.listeningPassageAudioUrl ? { passageAudio: q.listeningPassageAudioUrl } : {}),
+        audio: local(q.audioUrl, `audio/exam3/t${pad(n)}/q${pad(no)}.mp3`),
+        ...(q.listeningPassageAudioUrl ? { passageAudio: local(q.listeningPassageAudioUrl, `audio/exam3/t${pad(n)}/p${pad(no)}.mp3`) } : {}),
         options: ['A', 'B', 'C', 'D'].map((k) => q['contentAnswer' + k]),
         answer: 'ABCD'.indexOf(q.correctAnswer),
         transcript: transcript(q.explain),
@@ -75,7 +84,7 @@ for (let n = 1; n <= 10; n++) {
         kind: part(q) === 1 ? 'sentence' : 'essay',
         point: q.point,
         prompt: zh(q.contentQuestions).replace(/\s+/g, ' '),
-        ...(q.imageUrl ? { image: q.imageUrl } : {}),
+        ...(q.imageUrl ? { image: local(q.imageUrl, `img/exam3/t${pad(n)}/w${pad(no)}${path.extname(new URL(q.imageUrl).pathname) || '.jpg'}`) } : {}),
         sample: sample(q.explain),
       });
     }
@@ -84,3 +93,5 @@ for (let n = 1; n <= 10; n++) {
   fs.writeFileSync(path.join(OUT, `hsk3-${String(n).padStart(2, '0')}.json`), JSON.stringify(out) + '\n');
   console.log(`hsk3-${String(n).padStart(2, '0')}.json`, listening.length, reading.length, writing.length);
 }
+fs.writeFileSync(path.join(RAW, 'media.json'), JSON.stringify(media, null, 1) + '\n');
+console.log(Object.keys(media).length, 'media files to fetch (node scripts/fetch-exam3-media.mjs)');

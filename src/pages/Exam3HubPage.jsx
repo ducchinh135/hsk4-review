@@ -9,7 +9,7 @@ export default function Exam3HubPage() {
     <div className="exam-hub">
       <div className="list-filters">
         <p className="e3-lead">
-          HSK 4 theo chuẩn <b>3.0</b>: 70 câu (Nghe 32 · Đọc 32 · Viết 6), mỗi phần 100 điểm, đạt từ {PASS3}/300. Audio phát trực tiếp từ máy chủ nguồn, cần có mạng.
+          HSK 4 theo chuẩn <b>3.0</b>: 70 câu (Nghe 32 · Đọc 32 · Viết 6), mỗi phần 100 điểm, đạt từ {PASS3}/300.
         </p>
         <Link to="/exam" className="btn secondary small">
           ← Đề chuẩn 2.0

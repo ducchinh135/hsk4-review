@@ -92,3 +92,38 @@ export function saveResult3(n, { answers, marks, texts }, grade) {
   }
   return next;
 }
+
+// Mark key of question `no` of test `t` (marks are shared with the notebook of mistakes): "y:<test>:<no>".
+export const examKey3 = (t, no) => `y:${Number(t)}:${no}`;
+export const sectionOf3 = (test, no) => SECTIONS3.find((s) => test[s].some((q) => q.no === no)) || null;
+export const minutes3 = (test) => test.minutes.listening + test.minutes.reading + test.minutes.writing;
+export const mmss3 = (sec) => {
+  const t = Math.max(0, Math.round(sec));
+  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+};
+
+// A test left half way is kept so that a reload or a closed tab carries on where it was:
+// { mode: 'study' | 'real', answers, marks, texts, endAt (real: the time the clock runs out) }.
+const draftKey = (n) => `hsk4_exam3_draft_${Number(n)}`;
+export function loadDraft3(n) {
+  try {
+    const d = JSON.parse(store.getItem(draftKey(n)) || 'null');
+    return d && typeof d === 'object' && (d.mode === 'study' || d.mode === 'real') ? d : null;
+  } catch {
+    return null;
+  }
+}
+export function saveDraft3(n, d) {
+  try {
+    store.setItem(draftKey(n), JSON.stringify(d));
+  } catch {
+    /* storage unavailable: the draft is just not kept */
+  }
+}
+export function clearDraft3(n) {
+  try {
+    store.removeItem(draftKey(n));
+  } catch {
+    /* nothing to clear */
+  }
+}

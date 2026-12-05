@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TESTS3, test3ByNo, blocks3, gradeSection3, gradeTest3, hanCount3, PASS3 } from '../src/exam3.js';
@@ -20,7 +21,7 @@ test('every section is worth 100 points', () => {
 test('listening questions have audio, four options and an answer among them', () => {
   for (const t of TESTS3) {
     for (const q of t.listening) {
-      assert.match(q.audio, /^https:\/\/.+\.mp3$/, `${t.test}/${q.no}`);
+      assert.match(q.audio, new RegExp(`^/audio/exam3/t${String(t.test).padStart(2, '0')}/q\\d+\\.mp3$`), `${t.test}/${q.no}`);
       assert.equal(q.options.length, 4);
       assert.ok(q.options.every((o) => o && o.trim()), `${t.test}/${q.no} option empty`);
       assert.ok(q.answer >= 0 && q.answer < 4);
@@ -60,7 +61,7 @@ test('writing: 65-69 are a word and a picture, 70 is the essay; each has a sampl
     t.writing.forEach((q, i) => {
       assert.equal(q.kind, i < 5 ? 'sentence' : 'essay');
       assert.ok(q.sample.length > 5, `${t.test}/${q.no}`);
-      if (i < 5) assert.match(q.image, /^https:\/\//);
+      if (i < 5) assert.match(q.image, /^\/img\/exam3\/t\d+\/w\d+\.\w+$/);
     });
     assert.ok(hanCount3(t.writing[5].sample) >= 80, `sample essay of test ${t.test}`);
   }
@@ -94,4 +95,63 @@ test('/exam3 routes: the list, one test, anything unknown goes to the list', () 
   for (const p of ['/exam3/0', '/exam3/11', '/exam3/x', '/exam3/2/y']) assert.deepEqual(matchRoute(p), { page: 'exam3', params: {}, path: '/exam3' });
   assert.equal(sectionOf('exam3'), 'exam');
   assert.equal(sectionOf('exam3-run'), 'exam');
+});
+
+test('mistakes: a wrong 3.0 question is a "y:<test>:<no>" mark that lands in the exam tab', async () => {
+  const { examKey3, sectionOf3, mmss3 } = await import('../src/exam3.js');
+  const { mistakesOf } = await import('../src/mistakes.js');
+  assert.equal(examKey3(3, 58), 'y:3:58');
+  assert.equal(sectionOf3(test3ByNo(3), 58), 'reading');
+  assert.equal(sectionOf3(test3ByNo(3), 5), 'listening');
+  assert.equal(sectionOf3(test3ByNo(3), 70), 'writing');
+  assert.equal(sectionOf3(test3ByNo(3), 71), null);
+  const r = (k) => ({ [k]: { s: 'r', t: 1 } });
+  const m = mistakesOf({ ...r('y:3:58'), ...r('y:3:5'), ...r('y:11:1'), ...r('y:3:99'), ...r('y:x:1'), ...r('x:3:58') }, []);
+  const links = m.exam.map((x) => x.link);
+  assert.ok(links.includes('/exam3/3#q58') && links.includes('/exam3/3#q5'));
+  assert.equal(m.exam.length, 3, 'unknown tests and questions are skipped (the 2.0 x:3:58 stays)');
+  assert.deepEqual(m.exam.map((x) => x.key), ['x:3:58', 'y:3:5', 'y:3:58'], '2.0 first, then 3.0 by question');
+  assert.equal(mmss3(4500), '75:00');
+  assert.equal(mmss3(-3), '00:00');
+});
+
+test('draft: a test left half way is kept per test and cleared once handed in', async () => {
+  const mem = new Map();
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  const { loadDraft3, saveDraft3, clearDraft3, saveResult3, loadResult3, gradeTest3 } = await import('../src/exam3.js');
+  assert.equal(loadDraft3(2), null);
+  saveDraft3(2, { mode: 'real', answers: { 1: 2 }, marks: {}, texts: { 70: '你好' }, endAt: 123 });
+  assert.deepEqual(loadDraft3(2).answers, { 1: 2 });
+  assert.equal(loadDraft3(3), null);
+  mem.set('hsk4_exam3_draft_4', '{"mode":"x"}');
+  assert.equal(loadDraft3(4), null, 'a draft with an unknown mode is ignored');
+  mem.set('hsk4_exam3_draft_5', 'not json');
+  assert.equal(loadDraft3(5), null);
+  clearDraft3(2);
+  assert.equal(loadDraft3(2), null);
+  // the best total is kept across attempts
+  const t = test3ByNo(1);
+  const all = {};
+  for (const q of [...t.listening, ...t.reading]) all[q.no] = q.answer;
+  saveResult3(1, { answers: all, marks: {}, texts: {} }, gradeTest3(t, all, {}));
+  saveResult3(1, { answers: {}, marks: {}, texts: {} }, gradeTest3(t, {}, {}));
+  const r = loadResult3(1);
+  assert.equal(r.total, 0);
+  assert.equal(r.best, 200);
+});
+
+test('every audio clip and picture of the 3.0 tests is saved on this site, not linked from elsewhere', () => {
+  const files = new Set();
+  for (const t of TESTS3) {
+    for (const q of t.listening) for (const f of [q.audio, q.passageAudio]) f && files.add(f);
+    for (const q of t.writing) q.image && files.add(q.image);
+  }
+  assert.ok(files.size >= 400, 'about 430 files, got ' + files.size);
+  for (const f of files) {
+    assert.ok(f.startsWith('/'), f);
+    const st = fs.statSync(new URL('../public' + f, import.meta.url));
+    assert.ok(st.size > 1000, `${f} is ${st.size} bytes`);
+  }
+  // 32 question clips per test
+  for (const t of TESTS3) assert.equal(new Set(t.listening.map((q) => q.audio)).size, 32);
 });

@@ -1,6 +1,7 @@
 // The mistakes notebook (every item marked "needs review", by kind) and the exam list's covers. Pure
 // functions over the marks and exam attempts (no React), unit-tested in tests/mistakes.test.mjs.
 import { PAIR_BY_ID, pairTitle } from './compare.js';
+import { SECTION3_NAME, sectionOf3, test3ByNo } from './exam3.js';
 import { TESTS, isRight, score300, sectionQuestions, testByNo, testName } from './exam.js';
 import { POINT_BY_ID } from './grammar.js';
 import { WORD_BY_HANZI } from './lessons.js';
@@ -53,6 +54,17 @@ function examItem(key, attempts) {
   return { key, title: `${testName(test)} · câu ${n}`, sub: `Phần ${section}`, link: latest ? `/exam/review/${latest.id}#q${n}` : `/exam/${test.test}/study`, test: test.test, no: n };
 }
 
+// A 3.0 exam question ("y:<test>:<no>"): sorted after the 2.0 tests, linking to the question in the test's page.
+function exam3Item(key) {
+  const [, t, no] = key.split(':');
+  const test = test3ByNo(t);
+  if (!test || !/^\d+$/.test(no)) return null;
+  const n = Number(no);
+  const section = sectionOf3(test, n);
+  if (!section) return null;
+  return { key, title: `HSK 3.0 · Đề ${test.test} · câu ${n}`, sub: `Phần ${SECTION3_NAME[section]}`, link: `/exam3/${test.test}#q${n}`, test: 100 + test.test, no: n };
+}
+
 // { vocab: [...], grammar, compare, listening, reading, exam }, each item { key, title, sub, link }.
 export function mistakesOf(allMarks, attempts = []) {
   const out = Object.fromEntries(MISTAKE_KINDS.map((k) => [k.id, []]));
@@ -79,6 +91,9 @@ export function mistakesOf(allMarks, attempts = []) {
       if (item) kind = 'reading';
     } else if (p === 'x:') {
       item = examItem(key, attempts);
+      if (item) kind = 'exam';
+    } else if (p === 'y:') {
+      item = exam3Item(key);
       if (item) kind = 'exam';
     }
     if (kind) out[kind].push(item);
